@@ -262,38 +262,62 @@ def cross_check_language(root, lang, reference="zh-CN"):
 
 
 def check_filename_consistency(root):
-    """P3-#10: 检查所有语言目录的文件名是否一致。
+    """检查各语种目录的索引覆盖是否自洽。
 
-    直接比较 locales/<lang>/*.md 的文件名集合，不依赖索引页链接。
-    返回每个缺失/多出文件的列表。
+    文件名可按语言本地化，因此不再跨语种比对字面文件名。改为逐语种
+    核对索引页与其目录：索引列出的文件是否存在（index-missing-file），
+    目录内的文件是否全部被索引收录（index-unlisted-file）。这样中英文
+    各自的本地化文件名都能通过，只有真正的覆盖缺口才报错。
     """
     locales_dir = Path(root) / "locales"
     if not locales_dir.is_dir():
         return []
 
-    lang_files = {}
-    for lang_dir in sorted(locales_dir.iterdir()):
-        if not lang_dir.is_dir():
-            continue
-        files = {f.name for f in lang_dir.glob("*.md")}
-        if files:  # 跳过空目录
-            lang_files[lang_dir.name] = files
-
-    if len(lang_files) < 2:
-        return []
-
-    # 取所有语言目录的文件名并集作为参考集合
-    all_files = set()
-    for files in lang_files.values():
-        all_files |= files
-
     issues = []
-    for lang, files in sorted(lang_files.items()):
-        missing = all_files - files
+    for lang_dir in sorted(p for p in locales_dir.iterdir() if p.is_dir()):
+        # README.md 是索引页本身，不属于被索引条目。
+        files = {path.name for path in lang_dir.glob("*.md") if path.name != "README.md"}
+        if not files:
+            continue
+        listed = set(index_links(lang_dir)) - {"README.md"}
+        missing = sorted(listed - files)
+        unlisted = sorted(files - listed)
         if missing:
             issues.append({
-                "file": lang,
-                "type": "cross-missing-files",
-                "detail": f"缺少 {len(missing)} 个文件：{sorted(missing)[:5]}",
+                "file": lang_dir.name,
+                "type": "index-missing-file",
+                "detail": f"索引列出但目录缺失 {len(missing)} 个：{', '.join(missing[:5])}",
+            })
+        if unlisted:
+            issues.append({
+                "file": lang_dir.name,
+                "type": "index-unlisted-file",
+                "detail": f"目录存在但索引未收录 {len(unlisted)} 个：{', '.join(unlisted[:5])}",
+            })
+    return issues
+
+
+def check_root_docs(root):
+    """检查仓库根级 Markdown 文档：本地 .md 链接可达、代码围栏配对。
+
+    check 默认只扫描 locales/ 下的规范；开启 --include-root 时一并检查
+    根目录 README、CONTRIBUTING、SECURITY 等文档，防止首页断链或漏闭合。
+    """
+    root_dir = Path(root)
+    issues = []
+    for path in sorted(root_dir.glob("*.md")):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            issues.append({"file": path.name, "type": "unreadable", "detail": str(exc)})
+            continue
+        for target in local_md_links(text):
+            if not (root_dir / target).exists():
+                issues.append({"file": path.name, "type": "broken-link", "detail": target})
+        for item in analyze_fences(text)["unclosed"]:
+            issues.append({
+                "file": path.name,
+                "type": "unclosed-code-fence",
+                "detail": f"line {item['line']}",
             })
     return issues

@@ -38,9 +38,10 @@ TERM_MATRIX_TERMS = ("SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD")
 # 变格语言的检索词干。中文与英文均无变格，保留空表以备将来扩展。
 TERM_STEMS = {}
 
-# P2-#19: 版本号 — CLI、MCP server、SKILL.md 共享此值。
-# 更新规则：每次发布时同步修改此处，并在 CHANGELOG.md 中记录变更。
-VERSION = "2.1.0"
+# P2-#19: 版本号 — CLI、MCP server、插件元数据共享此值。
+# 本项目是持续维护的规范手册，版本号固定为 1.0.0，不对外发布版本；
+# 变更按日期记录在 CHANGELOG.md，不随每次修改递增此处。
+VERSION = "1.0.0"
 
 # MCP 协议版本（与 server/discover 的 supportedVersions 一致）。
 PROTOCOL_VERSION = "2026-07-28"

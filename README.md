@@ -17,14 +17,16 @@
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-> **Current status (must read)**: `2.1.0`.
+> **Current status (must read)**: version fixed at `1.0.0` (continuously maintained handbook — no releases, no tags; changes are logged by date).
 >
 > | Item | Measured value |
 > |---|---|
 > | Language editions | **2** (Simplified Chinese, English), each with 68 specifications + 1 index page = 69 `.md` files |
-> | Total specification documents | **138** `.md` files (2 × 69), **15553** lines |
-> | Code | `cli/` + `mcp/` = **1890** lines of Python, **zero third-party dependencies** |
-> | Structural check | `check --lang all` → **138 documents / 0 issues** |
+> | Total specification documents | **138** `.md` files (2 × 69), **15563** lines |
+> | Code | `cli/` + `mcp/` = **2128** lines of Python, **zero third-party dependencies** |
+> | Structural check | `check --lang all --include-root` → **145 documents / 0 issues** (138 specs + 7 root docs) |
+> | Index coverage | `filenames` → **0 issues** |
+> | Tests | `cli` 35 + `mcp` 10 = **45 tests pass** |
 > | Cross-language consistency | `xcheck` → **69 items / 0 issues** |
 > | Glossary matrix | `termcheck` → **0 issues** |
 > | Auto-fix backlog | `optimize` → **planned fixes 0** |
@@ -48,7 +50,7 @@
 
 **One-line positioning**: a specification set you can hand to a team as its working handbook — and it is itself a compliant sample of that same specification set.
 
-**Current version**: `2.1.0` ([`CHANGELOG.md`](./CHANGELOG.md)) ｜ **Maintenance**: active, Chinese and English delivered ｜ **Default branch**: `main` ｜ **License**: MIT
+**Current version**: `1.0.0` (fixed, no releases; changes logged by date in [`CHANGELOG.md`](./CHANGELOG.md)) ｜ **Maintenance**: active, Chinese and English delivered ｜ **Default branch**: `main` ｜ **License**: MIT
 
 ### 1.1 About the name
 
@@ -123,7 +125,7 @@ These share a trait: **none is a technical problem — each is a "do we have a w
 
 | Adapter | Location | Capability |
 |---|---|---|
-| **CLI** | [`cli/sopbook.py`](./cli/sopbook.py) | Eight subcommands: `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` |
+| **CLI** | [`cli/sopbook.py`](./cli/sopbook.py) | Nine subcommands: `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` / `package` |
 | **MCP server** | [`mcp/server.py`](./mcp/server.py) | stdio JSON-RPC 2.0, seven tools, registers with any MCP client |
 | **WorkBuddy Skill** | [`skill/SKILL.md`](./skill/SKILL.md) | One-click document specification optimisation, packaged as [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) |
 | **WorkBuddy Expert package** | [`expert/`](./expert/) | Conversational checking and fixing, with avatar and quick prompts |
@@ -160,11 +162,11 @@ These share a trait: **none is a technical problem — each is a "do we have a w
 
 **Value**: whether the specification set rots is not a matter of human vigilance — CI decides.
 
-**How**: `cli/checkers.py` runs six check classes per language directory — broken links (local `.md` links pointing at missing files), orphans (a non-`README.md` file with no inbound link), missing responsibility statements, unbalanced code fences, index count mismatches, and unregistered placeholders. `.github/workflows/ci.yml` runs all checks on four Python versions and blocks merges on any failure.
+**How**: `cli/checkers.py` runs six check classes per language directory — broken links (local `.md` links pointing at missing files), orphans (a non-`README.md` file with no inbound link), missing responsibility statements, unbalanced code fences, index count mismatches, and unregistered placeholders; `--include-root` additionally checks root-level `.md` files for broken links and unclosed fences. `.github/workflows/ci.yml` runs all checks on four Python versions and blocks merges on any failure.
 
 **Differentiation**: most documentation repositories only run `markdownlint` (whitespace, heading levels, type-setting). They do not check **semantic structure** — is this file referenced anywhere? Does the count in the index match reality? This repository's checker is hand-written, standard-library only, and each check maps directly to one of "the six ways a specification set rots".
 
-**Evidence**: `cli/checkers.py` is 299 lines; all four Python matrix jobs (3.8 / 3.10 / 3.12 / 3.13) pass.
+**Evidence**: `cli/checkers.py` is 323 lines; all four Python matrix jobs (3.8 / 3.10 / 3.12 / 3.13) pass.
 
 ### 4.3 Cross-language structural consistency
 
@@ -194,7 +196,7 @@ These share a trait: **none is a technical problem — each is a "do we have a w
 
 **Differentiation**: the vast majority of MCP servers depend on `@modelcontextprotocol/sdk` (Node) or `mcp` (Python), bringing a dependency tree and version conflicts. This server is 400 lines with the protocol hand-written, which buys "clone and run".
 
-**Evidence**: `find cli mcp -name "*.py" | xargs wc -l` → 1902 lines; no pip install step in CI.
+**Evidence**: `find cli mcp -name "*.py" | xargs wc -l` → 2128 lines; no pip install step in CI.
 
 ### 4.6 Security boundary: path traversal interception
 
@@ -278,15 +280,15 @@ These share a trait: **none is a technical problem — each is a "do we have a w
 
 **Scenario**: `skill/` already holds readable source files, so why also `dist/sopbook-optimize.zip`?
 
-**Approach**: keep the zip (2 files, 6 KB) containing `SKILL.md` + `references/optimization-rules.md`.
+**Approach**: keep the zip (2 files, about 7 KB) containing `SKILL.md` + `references/optimization-rules.md`, built deterministically by `python3 cli/sopbook.py package --path .` (fixed timestamps and order; rebuilding yields identical bytes).
 
-**Reason**: the distribution form of a WorkBuddy Skill is a zip that users download and import, not a repository clone. Keeping source and package side by side means that after editing `skill/SKILL.md` you must repackage — a known manual step, see §15.1 item 3.
+**Reason**: the distribution form of a WorkBuddy Skill is a zip that users download and import, not a repository clone. Keeping source and package side by side means that after editing `skill/SKILL.md` you rerun the `package` subcommand — no longer a manual step.
 
 ### 5.10 Why `optimize`'s auto-fix scope is deliberately conservative
 
 **Scenario**: what can `optimize --fix` repair automatically?
 
-**Approach**: only **structurally safe** problems — adding a missing responsibility statement, correcting index counts, registering placeholders. It does not reword prose, reorder chapters, or touch code-block content.
+**Approach**: only **structurally safe problems with no semantic ambiguity** — tagging bare code fences with `text`. Broken links, responsibility statements, index counts, placeholders and other issues are reported only, never rewritten automatically; humans fix them against the specification.
 
 **Reason**: semantic correctness of prose cannot be judged automatically. A conservative auto-fixer's worst outcome is "did not fix it"; an aggressive auto-fixer's worst outcome is "broke it while you believed it was fixed". CI contains a dedicated "fix preview must be empty" check that reverse-validates `check` for under-reporting.
 
@@ -296,7 +298,7 @@ These share a trait: **none is a technical problem — each is a "do we have a w
 
 **Approach**: yes. This document is the 20-section structure, plus a final "Related Files" section as the specification requires.
 
-**Reason**: this is the same principle as §5.8 — **the only persuasive force comes from being compliant yourself**. The most common mistake a specification set makes is "written beautifully, but does not comply with itself". This repository's CI checks the structure of every `locales/<lang>/*.md` (responsibility statement, related files, fences, index counts) but does not apply the same checks to the root READMEs, so this one relies on discipline — **a known gap**, see §15.1 item 4.
+**Reason**: this is the same principle as §5.8 — **the only persuasive force comes from being compliant yourself**. The most common mistake a specification set makes is "written beautifully, but does not comply with itself". This repository's CI checks the structure of every `locales/<lang>/*.md` (responsibility statement, related files, fences, index counts) and additionally checks root-level `.md` files for broken links and unclosed fences via `check --include-root`.
 
 ---
 
@@ -507,14 +509,15 @@ See §8.5. Defined in `cli/sopbook.py`: `EXIT_OK = 0`, `EXIT_USAGE = 64`, `EXIT_
 
 | Subcommand | Purpose | Key implementation |
 |---|---|---|
-| `check` | Six structural check classes: broken links, orphans, responsibility statements, fences, index counts, placeholders | `checkers.check_language` |
+| `check` | Six structural check classes (broken links, orphans, responsibility statements, fences, index counts, placeholders); `--include-root` adds root-level `.md` checks | `checkers.check_language` + `checkers.check_root_docs` |
 | `optimize` | Safe auto-fix; preview only without `--fix` | `optimize.optimize` |
 | `list` | List all specification files in a language directory | `optimize.list_specs` |
 | `spec` | Print one specification in full | `optimize.get_spec` |
 | `status` | Completion status per language | `optimize.language_status` |
 | `xcheck` | Cross-language structural consistency | `checkers.cross_check_language` |
 | `termcheck` | Glossary matrix self-consistency | `termcheck.term_check_language` |
-| `filenames` | Cross-language file-name consistency | `checkers.check_filename_consistency` |
+| `filenames` | Index coverage consistency per language (file names may be localised) | `checkers.check_filename_consistency` |
+| `package` | Build the Skill package `dist/sopbook-optimize.zip` | `packaging.build_skill_package` |
 
 ### 10.2 MCP tools (7)
 
@@ -534,12 +537,13 @@ See §8.5. Defined in `cli/sopbook.py`: `EXIT_OK = 0`, `EXIT_USAGE = 64`, `EXIT_
 
 | Module | Lines | Responsibility |
 |---|---|---|
-| `checkers.py` | 299 | `check_language` / `cross_check_language` / `check_filename_consistency` / `index_links` |
-| `sopbook.py` | 225 | Command-line entry, argparse subcommand dispatch, exit codes |
-| `optimize.py` | 201 | Fix logic, report output, `get_spec` / `list_specs` / `language_status` |
+| `checkers.py` | 323 | `check_language` / `check_root_docs` / `cross_check_language` / `check_filename_consistency` / `index_links` |
+| `sopbook.py` | 252 | Command-line entry, argparse subcommand dispatch, exit codes |
+| `optimize.py` | 205 | Fix logic, report output, `get_spec` / `list_specs` / `language_status` |
+| `packaging.py` | 55 | `build_skill_package`: deterministic Skill zip builder |
 | `parsing.py` | 174 | `strip_code` / `analyze_fences` / `local_md_links` / `has_purpose` / `has_related` |
 | `termcheck.py` | 134 | Glossary matrix verification |
-| `config.py` | 67 | `TERM_MATRIX_TERMS` / `get_supported_langs` |
+| `config.py` | 56 | `TERM_MATRIX_TERMS` / `get_supported_langs` |
 
 ### 10.4 Core parsing functions (`cli/parsing.py`, shared by CLI and MCP)
 
@@ -568,7 +572,7 @@ See §8.5. Defined in `cli/sopbook.py`: `EXIT_OK = 0`, `EXIT_USAGE = 64`, `EXIT_
 sopbook/
 ├── README.md                    # English entry (this document)
 ├── README.zh-CN.md              # Simplified Chinese entry (master edition)
-├── CHANGELOG.md                 # Keep a Changelog format, 28 lines
+├── CHANGELOG.md                 # Date-based change log (no version numbers, 47 lines)
 ├── LICENSE                      # MIT
 ├── THIRD-PARTY.md               # Third-party statement and asset sources
 │
@@ -580,27 +584,28 @@ sopbook/
 │   │   ├── README标准模板.md
 │   │   ├── 免责声明.md
 │   │   └── …（69 in total）
-│   ├── en-US/                   # English (see en-US/README.md for the full list)
-│   └── en-US/                   # English (same 69 documents)
+│   └── en-US/                   # English (see en-US/README.md for the full list)
 │
-├── cli/                         # Command-line tool, 1332 lines (incl. tests), zero dependencies
-│   ├── sopbook.py               #   225  entry and subcommand dispatch
-│   ├── checkers.py              #   299  check / xcheck / filenames
-│   ├── optimize.py              #   201  optimize / spec / list / status
+├── cli/                         # Command-line tool, 1558 lines (incl. tests), zero dependencies
+│   ├── sopbook.py               #   252  entry and subcommand dispatch
+│   ├── checkers.py              #   323  check / xcheck / filenames / root docs
+│   ├── optimize.py              #   205  optimize / spec / list / status
+│   ├── packaging.py             #    55  deterministic Skill packaging
 │   ├── parsing.py               #   174  fences, links, responsibility, related files
 │   ├── termcheck.py             #   134  glossary matrix
-│   ├── config.py                #    67  glossary and language discovery
+│   ├── config.py                #    56  glossary and language discovery
 │   ├── test_core.py             #   179  23 unit tests
-│   └── test_plugin.py           #    53  plugin integration tests
+│   ├── test_plugin.py           #    53  3 plugin tests
+│   └── test_tools.py            #   127  9 tool tests
 │
 ├── mcp/                         # MCP server, 570 lines (incl. tests), zero dependencies
 │   ├── server.py                #   400  stdio JSON-RPC 2.0, 7 tools
 │   └── test_server.py           #   170  10 unit tests
 │
 ├── skill/                       # WorkBuddy Skill source
-│   ├── SKILL.md                 #   158
+│   ├── SKILL.md                 #   193
 │   └── references/
-│       └── optimization-rules.md  #  95
+│       └── optimization-rules.md  # 106
 │
 ├── expert/                      # WorkBuddy Expert package
 │   ├── README.md                #    47
@@ -608,8 +613,8 @@ sopbook/
 │   ├── avatars/expert.png
 │   └── .codebuddy-plugin/plugin.json
 │
-├── dist/                        # Skill package artifact
-│   └── sopbook-optimize.zip     #    6 KB, 2 files
+├── dist/                        # Skill package artifact (built by the package subcommand)
+│   └── sopbook-optimize.zip     #    about 7 KB, 2 files
 │
 └── .github/workflows/
     └── ci.yml                   # 4-version matrix + MCP smoke test
@@ -619,11 +624,11 @@ sopbook/
 
 | Item | Count |
 |---|---|
-| All files (excluding `.git`) | **868** |
+| Tracked files (git) | **168** |
 | Specification documents (`locales/**/*.md`) | **138** (2 × 69) |
 | Files per language | **69** (68 specifications + 1 index page) |
-| Python code | **1902** lines (`cli` 1332 + `mcp` 570), of which tests are **402** lines (`test_core` 179 + `test_plugin` 53 + `test_server` 170) |
-| Document lines | **15489** lines |
+| Python code | **2128** lines (`cli` 1558 + `mcp` 570), of which tests are **529** lines (`test_core` 179 + `test_plugin` 53 + `test_tools` 127 + `test_server` 170) |
+| Document lines | **15563** lines |
 
 ---
 
@@ -635,11 +640,11 @@ sopbook/
 |---|---|---|
 | `check --lang zh-CN` | 69 documents | < 0.2 s |
 | `check --lang all` | 138 documents | < 1 s |
-| `xcheck --reference zh-CN` | 69 items × 11 languages compared | < 1 s |
+| `xcheck --reference zh-CN` | 69 items × 1 other language compared | < 1 s |
 | `termcheck --lang all` | 2 languages × 6 terms | < 0.5 s |
 | `optimize --lang all` (preview) | 138 documents | < 1 s |
-| `unittest cli.test_core` | 23 tests | < 0.01 s |
-| `unittest mcp.test_server` | 10 tests | 0.13 s |
+| `unittest discover -s cli` | 35 tests | < 0.1 s |
+| `unittest mcp.test_server` | 10 tests | 0.10 s |
 
 **All gates finish within 3 seconds**, so they can be used as a pre-commit hook.
 
@@ -655,7 +660,7 @@ sopbook/
 
 | Dimension | Current | Observed bottleneck |
 |---|---|---|
-| Languages | 12 | None. Adding a language adds a directory, not code |
+| Languages | 2 | None. Adding a language adds a directory, not code |
 | Files per language | 69 | None |
 | Total documents | 138 | Linear scan; `check --lang all` still under 1 s |
 | Single file size | Mostly < 15 KB | No special handling |
@@ -768,12 +773,13 @@ See §6.4. **Minimum 3.8, verified in CI.**
 | # | Issue | Impact | Status |
 |---|---|---|---|
 | 1 | **`has_related` long produced 759 false positives** | CI had been red since 2026-11-29. Root cause: it matched only the Chinese `相关文件` and the English lowercase `Related files`, while actual headings were `Related Files` / `相關檔案` / `関連ファイル` and so on | ✅ **Fixed** (structural detection), plus 6 regression tests |
-| 2 | **`filenames` subcommand output is misleading** | It treats differing translated file names as "missing". In a multilingual project, localised file names are **expected** | ⚠️ Tool works but the reporting semantics need rework; not part of the CI gate |
-| 3 | **`dist/` packaging is a manual step** | After editing `skill/SKILL.md` the zip must be rebuilt by hand, and is easy to forget | ⚠️ Not automated |
-| 4 | **Root READMEs are not covered by the self-check** | `check` scans only `locales/`; the root `README.md` / `README.zh-CN.md` are not structurally verified and rely on discipline | ⚠️ Known gap |
-| 5 | **`CHANGELOG.md` version dates are placeholders** | `[1.1.0] - 2024-XX-XX` has no real date | ⚠️ To be filled |
-| 6 | **`THIRD-PARTY.md` was added in this round** | The repository previously had no THIRD-PARTY.md, contradicting section 1 of its own `third-party-specification.md` | ✅ **Fixed** |
-| 7 | **`optimize --fix` has no idempotency assertion** | CI verifies "fix preview is zero" but not "running fix twice changes nothing" | ⚠️ Not covered |
+| 2 | **`filenames` subcommand output is misleading** | The old implementation treated localised file names as "missing", so the Chinese and English directories each reported 68 missing files | ✅ **Fixed**: now an index coverage check (`index-missing-file` / `index-unlisted-file`) per language; wired into CI |
+| 3 | **`dist/` packaging is a manual step** | After editing `skill/SKILL.md` the zip had to be rebuilt by hand | ✅ **Fixed**: new `package` subcommand (fixed timestamps, reproducible), and the shipped zip was rebuilt with it |
+| 4 | **Root READMEs are not covered by the self-check** | `check` scanned only `locales/`; root `README.md` / `README.zh-CN.md` were not structurally verified | ✅ **Fixed**: `check --include-root` verifies root-level `.md` files for broken links and unclosed fences; wired into CI |
+| 5 | **`CHANGELOG.md` version dates are placeholders** | The old log followed semantic versions and left `[1.1.0] - 2024-XX-XX` as a placeholder date | ✅ **Handled**: the project is now a continuously maintained handbook with version fixed at `1.0.0`, no releases, and changes logged by date |
+| 6 | **`THIRD-PARTY.md` was added in a previous round** | The repository previously had no THIRD-PARTY.md, contradicting section 1 of its own `third-party-specification.md` | ✅ **Fixed** |
+| 7 | **`optimize --fix` has no idempotency assertion** | CI verified "fix preview is zero" but not "running fix twice changes nothing" | ✅ **Fixed**: CI now asserts the second run reports `planned=0`, `changes=[]` |
+| 8 | **Some specifications hard-coded a single way** | Version start, release flow, README section count and topic count each gave one answer, forcing mismatched project shapes into it | ✅ **Fixed (this round)**: versioning mode follows project shape; projects without releases may lock the version and log by date; README sections are trimmable by type; topics are relevance-first with a cap of 20 |
 
 ### 15.2 Content limitations
 
@@ -794,7 +800,6 @@ See §6.4. **Minimum 3.8, verified in CI.**
 | Semantic-level checks | Detect "one concept, two phrasings" |
 | Single-language mode | Check flat repositories with no `locales/` structure |
 | Incremental checking | Check only files touched by `git diff` (currently full scan, but already fast enough) |
-| Automatic Skill packaging | Rebuild `dist/*.zip` after source edits |
 
 ### 15.4 What this project does not do
 
@@ -810,89 +815,45 @@ See §6.4. **Minimum 3.8, verified in CI.**
 
 ## 16. Changelog
 
-The full record is in [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog format, semantic versioning).
+The full record is in [CHANGELOG.md](./CHANGELOG.md). **This project is a continuously maintained specification handbook; its version is fixed at `1.0.0`, with no releases and no tags.** Changes are recorded by date, not by semantic version number.
 
-### `2.1.0` (current)
+### 2026-12-18 (this round)
 
-**Changed**
+**Making the rules adaptive**
 
-- The version-management specification introduces a **two-channel model**: stable releases use plain `MAJOR.MINOR.PATCH`; prereleases restore `-alpha.N` / `-beta.N` / `-rc.N`, and the former "no prerelease suffix" clause is withdrawn
-- The push-and-release specification's tag format becomes plain `MAJOR.MINOR.PATCH`, with a new clause for prerelease tags
-- The changelog specification adds three rules: the `1.0.0` section describes features rather than fixes; each release body is the matching CHANGELOG section verbatim; prerelease entries are listed separately
-- All 34 Chinese and English documents drop the `v` prefix from version examples
+- The version-management specification introduces a choice of versioning modes: semantic versioning for released projects, calendar versioning for high-frequency online services, and a locked `1.0.0` with no releases for continuously maintained documents / specifications / handbooks; prototype projects may start at `0.x` marked experimental
+- Projects without releases are exempt from version bumps, tags, Releases and per-version migration guides; the changelog may use date-sectioned records (clause 10 of the changelog specification)
+- The push-and-release specification states that projects without a release plan may skip tags and Release Notes while pre-push checks and branch protection still apply
+- The README sections specification now treats the 20 sections as the full standard, trimmable per the README category adaptation guide (omitted sections must state why)
+- Topic tags are no longer forced to fill all 20 slots: relevance first, up to 20; the "all lowercase" wording becomes lowercase-English guidance (synced across the naming specification, information collection, review matrix, legacy checklist, README template and README sections, in Chinese and English)
 
-**Removed**
+**Tooling completion**
 
-- The "no suffix" principle and "prereleases live in a separate repository" clause, both in conflict with the two-channel model
+- New `package` subcommand that deterministically rebuilds `dist/sopbook-optimize.zip`
+- `check --include-root` checks root-level `.md` files for broken links and unclosed fences
+- `filenames` is now an index coverage check and no longer reports localised file names as missing
+- CI adds index coverage, root docs and `optimize --fix` idempotency assertions; new `cli/test_tools.py` (9 tests)
+- Skill documentation examples aligned with actual JSON output; Skill package rebuilt
 
-### `2.0.0`
+**Fixes**
 
-**Changed (breaking)**
+- Version locked to `1.0.0`: `VERSION`, `cli/config.py`, `expert/.codebuddy-plugin/plugin.json` and both root READMEs synced
+- Expert README drops the nonexistent registration script and documents the package layout
+- Stale line, file and module counts in the root READMEs corrected; duplicated `en-US` tree row removed
 
-- The whole repository is now under a single MIT licence; layered licensing is no longer supported
-- The third-party statement file is standardised as `THIRD-PARTY.md`; the matching specification is renamed in the Chinese and English editions to `THIRD-PARTY规范` / `third-party-specification.md`
-- `LICENSE specification` section 3 becomes "file layout for a single licence"; the former "layered decision and confirmation workflow" section is removed
-- `THIRD-PARTY specification` section 3 becomes "declaring a single licence"
-- `Open source compliance specification` section 4 now judges compatibility against the root `LICENSE` only
-- `Legacy project alignment checklist` F2 now compares the root `LICENSE` with the `THIRD-PARTY.md` declaration
-
-### `1.1.0`
-
-**Added**
-
-- Localisation into Chinese and English (`zh-CN`, `en-US`)
-- MCP server with 7 tools
-- Expert package (CodeBuddy integration)
-- CLI core parsing unit tests (`cli/test_core.py`)
-- CI Python version matrix: 3.8 / 3.10 / 3.12 / 3.13
-
-**Changed**
-
-- `get_spec()` path traversal fix: resolve symlinks with `os.path.realpath()` before comparison
-- `server/discover`: replaced the non-standard `_meta.io.modelcontextprotocol/serverInfo` with the standard `serverInfo` field
-
-### This round (README normalisation + defect fixes)
-
-**Fixed**
-
-- **`has_related()` made language-agnostic**: the previous implementation recognised only `相关文件` and `Related files`, producing **759 false positives** in the English edition and keeping CI red indefinitely. Replaced with structural detection (a local `.md` link in the last section) plus root-word fallback for both languages, with 6 new regression tests
-- **`THIRD-PARTY.md` added**: previously missing, contradicting section 1 of this repository's own `third-party-specification.md`
-
-**Docs**
-
-- Root `README.md` / `README.zh-CN.md` rewritten to the 20-section specification, corresponding chapter by chapter between Chinese and English
-- New measured status block on the front page (138 documents / 0 issues / 1902 lines of code / 4 versions green)
-- Completed §3 core features, §5 engineering trade-offs (12 items), §9 configuration, §10 API, §12 performance, §13 security, §14 compatibility
-- §15 now lists 7 known issues, including the root cause of the 759 false positives fixed in this round
-
-**Verification results**
-
-```
-check --lang all      → documents: 138, issues: 0
-xcheck                → items checked: 69, issues: 0
-termcheck             → issues: 0
-optimize              → planned fixes: 0
-unittest cli.test_core    → Ran 23 tests ... OK
-unittest mcp.test_server  → Ran 10 tests ... OK
-```
 
 ---
 
 ## 17. Future Roadmap
 
-**All items are non-committal plans, adjusted to actual needs, with no delivery dates.**
+**All items are non-committal plans, adjusted to actual needs, with no delivery dates and no version numbers (the version is fixed at `1.0.0`; this project does not publish releases).**
 
 | Priority | Item | Acceptance criterion |
 |---|---|---|
-| **High** | Correct the `filenames` subcommand's reporting semantics | No longer reports "translated file name differs" as missing; distinguishes "genuinely missing" from "already translated" |
-| **High** | Bring the root READMEs under the self-check | `check --include-root` covers root `README*.md` |
-| Medium | Automatic Skill packaging | None (rebuild `dist/*.zip` after `skill/` changes) |
 | Medium | `manifest.json` generator | `python3 cli/sopbook.py manifest --out manifest.json` produces a manifest MCP can consume directly |
-| Medium | `optimize --fix` idempotency assertion | Two consecutive runs in CI; the second reports `planned=0` |
 | Low | Semantic duplicate detection | Identifies "one concept, two phrasings"; false-positive rate acceptable under manual sampling |
 | Low | Single-language flat repository support | Repositories without `locales/` can be checked directly |
 | Low | Native-speaker review for English | Naturalness confirmed beyond passing structural checks, document by document |
-| Low | Real dates in `CHANGELOG.md` | `2024-XX-XX` for `1.1.0` replaced with the actual date |
 
 **Things we will not do**
 
@@ -900,6 +861,8 @@ unittest mcp.test_server  → Ran 10 tests ... OK
 - No automatic translation (destroys structural fingerprints)
 - No static site (to keep plain Markdown portable)
 - No commitment to timelines for new languages
+- No releases and no tags (this is a continuously maintained handbook; version fixed at `1.0.0`)
+
 
 ---
 
@@ -918,7 +881,7 @@ unittest mcp.test_server  → Ran 10 tests ... OK
 ### 18.2 Contribution flow
 
 1. Read the [contribution guide specification](./locales/en-US/contribution-guide-specification.md) and [hard rules](./locales/en-US/hard-rules.md).
-2. Changing a specification: edit the master under `locales/zh-CN/`, then synchronise all 11 translated editions.
+2. Changing a specification: edit the master under `locales/zh-CN/`, then synchronise `locales/en-US/`.
 3. Changing code: run all gates.
 
 ```bash
@@ -948,7 +911,7 @@ Follow the [code of conduct specification](./locales/en-US/code-of-conduct-speci
 
 | File | Purpose |
 |---|---|
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to take part, branch model, commit format, the six gate commands and a PR self-check list |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to take part, branch model, commit format, the seven gate commands and a PR self-check list |
 | [`SECURITY.md`](./SECURITY.md) | Supported versions, private reporting entry, and an **attack-surface definition** (what counts as a security issue and what does not) |
 | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Our pledge, expected behaviour, four enforcement levels and a reporting channel |
 
@@ -999,7 +962,7 @@ Full statement in [THIRD-PARTY.md](./THIRD-PARTY.md).
 
 ### 20.4 Disclaimer
 
-Specification content is provided "as is" for reference and **does not constitute legal advice or professional consulting**. Evaluate applicability and verify results before use. The English disclaimer is in [`locales/en-US/disclaimer.md`](./locales/en-US/disclaimer.md); the other 11 language directories provide corresponding translations.
+Specification content is provided "as is" for reference and **does not constitute legal advice or professional consulting**. Evaluate applicability and verify results before use. The English disclaimer is in [`locales/en-US/disclaimer.md`](./locales/en-US/disclaimer.md), with the Chinese edition in [`locales/zh-CN/免责声明.md`](./locales/zh-CN/免责声明.md).
 
 ### 20.5 Consistency requirements (self-check)
 
@@ -1026,7 +989,7 @@ Per section 2 of this repository's [`third-party-specification.md`](./locales/en
 - Specification selection guide (read first to scope the set): [`locales/en-US/specification-selection-guide.md`](./locales/en-US/specification-selection-guide.md)
 - Lifecycle mapping table (locate specifications by stage): [`locales/en-US/lifecycle-mapping-table.md`](./locales/en-US/lifecycle-mapping-table.md)
 - README 20-section standard template: [`locales/en-US/readme-standard-template.md`](./locales/en-US/readme-standard-template.md)
-- Contributing (branches, commits, six gates, PR self-check): [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- Contributing (branches, commits, seven gates, PR self-check): [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 - Private vulnerability reporting and attack-surface definition: [`SECURITY.md`](./SECURITY.md)
 - Community code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - Changelog: [`CHANGELOG.md`](./CHANGELOG.md)

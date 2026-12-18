@@ -1,6 +1,6 @@
 {
   "name": "sopbook-docs-optimizer",
-  "version": "2.1.0",
+  "version": "1.0.0",
   "description": "An expert that checks and one-click optimizes Markdown documentation sets against sopbook specifications.",
   "author": {
     "name": "Ntarstudio"

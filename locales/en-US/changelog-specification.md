@@ -4,7 +4,7 @@
 
 ## 1. Specification Clauses
 
-1. The changelog follows the Keep a Changelog structure, and version numbers follow semantic versioning in the [Version Management Specification](./version-management-specification.md).
+1. For released projects, the changelog follows the Keep a Changelog structure and version numbers follow semantic versioning in the [Version Management Specification](./version-management-specification.md); projects that do not publish releases follow clause 10.
 2. Every version must have a release date in the format `YYYY-MM-DD`; unreleased content is placed in the `Unreleased` section.
 3. Entries are grouped into six categories: `Added` / `Changed` / `Deprecated` / `Removed` / `Fixed` / `Security`.
 4. Every change is user-facing, must state the impact and migration method, and must not include internal refactoring details.
@@ -13,6 +13,7 @@
 7. **The `1.0.0` section is a feature introduction, not a fix list**: before the first release there is no "previous version", so entries should be organized around "what this software can do" for a first-time user; the six-category grouping may be reduced to `Added` alone or grouped by capability area. Fix-and-change phrasing starts at `1.0.1`.
 8. **Each release's body is the corresponding section verbatim**: do not write separate marketing copy that drifts from the changelog. The release script should extract that version's section from `CHANGELOG.md` as the Release Notes body.
 9. **Pre-releases listed separately**: entries for `-alpha.N` / `-beta.N` / `-rc.N` go into a "Pre-release" section or stay out of the main sequence, and are merged into the `X.Y.Z` section only when that number ships as a release.
+10. **Projects that do not publish releases** (continuously maintained documents, specifications, handbooks, etc.) may keep a date-sectioned change record without version numbers, tags, or compare links; each entry still states the date and impact, and history stays in reverse chronological order.
 
 ## 2. Changelog Template
 

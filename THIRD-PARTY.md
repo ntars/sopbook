@@ -48,8 +48,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 规范内容按「现状」提供参考，不构成法律意见或专业咨询。使用前应自行评估
-适用性并验证结果。中文免责声明见 locales/zh-CN/免责声明.md，其余 11 种
-语言目录内提供对应译本。
+适用性并验证结果。中文免责声明见 locales/zh-CN/免责声明.md，英文版见
+locales/en-US/disclaimer.md。
 
 
 修改声明

@@ -50,8 +50,11 @@ jobs:
           python -c "import sys; print('Python', sys.version)"
           python -c "import argparse, json, os, re, shutil, sys, pathlib; print('标准库导入正常')"
 
-      - name: 结构检查（断链、孤岛、围栏、索引计数、占位符）
-        run: python cli/sopbook.py check --path . --lang all
+      - name: 结构检查（断链、孤岛、围栏、索引计数、占位符、根级文档）
+        run: python cli/sopbook.py check --path . --lang all --include-root
+
+      - name: 索引覆盖校验
+        run: python cli/sopbook.py filenames --path . --json
 
       - name: 跨语种结构一致性
         run: python cli/sopbook.py xcheck --path . --reference zh-CN --lang all
@@ -80,7 +83,7 @@ jobs:
           assert "fixed" in data, "缺少 fixed 字段"
           assert isinstance(data["fixed"], int), f"fixed 应为整数，实际 {type(data['fixed'])}"
           assert "planned" in data, "缺少 planned 字段"
-          assert isinstance(data["planned"], int), f"planned 应为整数，实际 {type(data['planced'])}"
+          assert isinstance(data["planned"], int), f"planned 应为整数，实际 {type(data['planned'])}"
           assert "changes" in data, "缺少 changes 字段"
           assert isinstance(data["changes"], list), f"changes 应为列表，实际 {type(data['changes'])}"
           print(f"optimize --json 验证通过：fixed={data['fixed']}, planned={data['planned']}")
@@ -106,9 +109,22 @@ jobs:
           done
           echo "回滚测试通过：备份文件存在且与原文件一致"
 
-      # P1-#17: 核心解析函数单元测试（strip_code / analyze_fences / local_md_links）
-      - name: 核心解析函数单元测试
-        run: python -m unittest cli.test_core -v
+      # optimize --fix 幂等性：再次执行不应再产生待修复项。
+      - name: optimize --fix 幂等性
+        run: |
+          python cli/sopbook.py optimize --path . --lang all --fix --backup > /dev/null
+          python cli/sopbook.py optimize --path . --lang all --json > /tmp/idempotent.json
+          python - <<'PY'
+          import json
+          data = json.load(open("/tmp/idempotent.json", encoding="utf-8"))
+          assert data.get("planned") == 0, f"第二次 optimize 仍有待修复项：{data.get('planned')}"
+          assert data.get("changes") == [], f"第二次 optimize 仍报告变更：{data.get('changes')}"
+          print("幂等性验证通过：planned=0, changes=[]")
+          PY
+
+      # 核心解析函数与工具函数单元测试（含索引覆盖、根文档检查、打包）
+      - name: CLI 单元测试
+        run: python -m unittest discover -s cli -p 'test_*.py' -v
 
       # P1-#17: MCP 单元测试（工具声明与全部七个工具的真实调用）
       - name: MCP 单元测试

@@ -409,7 +409,7 @@ The table lists all placeholders appearing in the template body. They are arrang
 | `{{RELEASE_URL}}` | Release page URL | GitHub Releases link | No |
 | `{{仓库描述主语言}}` | Primary-language part of the repository description, ≤120 characters | A lightweight Go CLI tool for JSON processing | Yes |
 | `{{仓库描述第二语言}}` | Secondary-language part of the repository description, ≤120 characters | A lightweight Go CLI for JSON processing | Yes |
-| `{{TOPICS}}` | Topic tags, all 20 lowercase English words joined by `-` | `go cli json command-line developer-tools` | No |
+| `{{TOPICS}}` | Topic tags, lowercase English words chosen by relevance (up to 20), joined by `-` | `go cli json command-line developer-tools` | No |
 | `{{一句话定位}}` | One-line statement of what the project is, who it is for, and what problem it solves | A lightweight Go command-line tool for JSON processing | Yes |
 | `{{语言切换链接}}` | Language switch link | Link text uses the target language's endonym; target path filled according to the actual file name, e.g., `./README.zh-CN.md`, `./README.en.md` | No |
 | `{{背景}}` | The reason the project was created and the problem it solves | Depends on the project | Yes |
@@ -520,7 +520,7 @@ Section 3 provides copyable body text for all 20 chapters. The following are sup
 - [ ] No residual `{{...}}` placeholders.
 - [ ] The first screen includes the repository description [primary language | secondary language] and topic tags, both consistent with repository metadata.
 - [ ] Repository descriptions in both languages are each no more than 120 characters.
-- [ ] All 20 topic tags are lowercase English words joined by `-`.
+- [ ] Topic tags are lowercase English, joined by `-`, genuinely relevant, and no more than 20.
 - [ ] One-line positioning includes a category term, no more than 60 Chinese characters or 25 English words.
 - [ ] Each key feature contains the five-part structure and has verifiable evidence.
 - [ ] Advantages and limitations are listed separately; limitations include scope of impact and workarounds.

@@ -1,7 +1,7 @@
 """sopbook 命令行入口。
 
 零第三方依赖，通过 argparse + subparsers 提供六个子命令：
-check / optimize / list / spec / status / xcheck / termcheck / filenames。
+check / optimize / list / spec / status / xcheck / termcheck / filenames / package。
 
 所有核心逻辑已拆分为独立模块：
   - parsing.py: 围栏代码块与行内代码处理
@@ -13,7 +13,7 @@ check / optimize / list / spec / status / xcheck / termcheck / filenames。
 无需修改本文件或任何核心逻辑。
 
 用法:
-    python cli/sopbook.py check --path . [--lang all] [--json]
+    python cli/sopbook.py check --path . [--lang all] [--include-root] [--json]
     python cli/sopbook.py optimize --path . --fix --backup [--lang all] [--json]
     python cli/sopbook.py list --path . --lang zh-CN [--json]
     python cli/sopbook.py spec --path . --lang zh-CN --name 硬规则.md [--json]
@@ -21,6 +21,7 @@ check / optimize / list / spec / status / xcheck / termcheck / filenames。
     python cli/sopbook.py xcheck --path . --lang all [--reference zh-CN] [--json]
     python cli/sopbook.py termcheck --path . --lang all [--json]
     python cli/sopbook.py filenames --path . [--json]
+    python cli/sopbook.py package --path . [--out dist/sopbook-optimize.zip] [--json]
 
 退出码: 0 = OK, 64 = 用法错误, 65 = 发现问题。
 
@@ -39,9 +40,11 @@ from config import TERM_MATRIX_TERMS, get_supported_langs
 from checkers import (
     check_filename_consistency,
     check_language,
+    check_root_docs,
     cross_check_language,
     index_links,
 )
+from packaging import build_skill_package
 from optimize import (
     fail,
     get_spec,
@@ -79,6 +82,7 @@ def main():
     check = sub.add_parser("check", help="检查文档规范一致性")
     check.add_argument("--path", default=".", help="仓库根目录")
     check.add_argument("--lang", default="all", help="语言码或 all")
+    check.add_argument("--include-root", action="store_true", help="同时检查仓库根级 .md 文档")
     check.add_argument("--json", action="store_true", help="输出 JSON")
 
     optimize_cmd = sub.add_parser("optimize", help="安全优化文档")
@@ -114,9 +118,14 @@ def main():
     termcheck.add_argument("--lang", default="all", help="语言码或 all")
     termcheck.add_argument("--json", action="store_true", help="输出 JSON")
 
-    filenames = sub.add_parser("filenames", help="跨语种文件名一致性检查")
+    filenames = sub.add_parser("filenames", help="索引覆盖一致性检查（索引与文件对应）")
     filenames.add_argument("--path", default=".", help="仓库根目录")
     filenames.add_argument("--json", action="store_true", help="输出 JSON")
+
+    package = sub.add_parser("package", help="构建 Skill 分发包")
+    package.add_argument("--path", default=".", help="仓库根目录")
+    package.add_argument("--out", default=None, help="输出压缩包路径，默认 dist/sopbook-optimize.zip")
+    package.add_argument("--json", action="store_true", help="输出 JSON")
 
     args = parser.parse_args()
     root = os.path.abspath(args.path)
@@ -134,7 +143,17 @@ def main():
             if directory.exists():
                 total_files += len(list(directory.glob("*.md")))
             issues.extend(check_language(root, lang))
-        report = {"kind": "check", "languages": list(langs), "files": total_files, "issues": issues}
+        if args.include_root:
+            root_issues = check_root_docs(root)
+            issues.extend(root_issues)
+            total_files += len(list(Path(root).glob("*.md")))
+        report = {
+            "kind": "check",
+            "languages": list(langs),
+            "files": total_files,
+            "includeRoot": bool(args.include_root),
+            "issues": issues,
+        }
         print_report(report, args.json)
         return EXIT_ISSUES if issues else EXIT_OK
 
@@ -217,6 +236,14 @@ def main():
         }
         print_report(report, args.json)
         return EXIT_ISSUES if issues else EXIT_OK
+
+    if args.command == "package":
+        try:
+            report = build_skill_package(root, args.out)
+        except FileNotFoundError as exc:
+            return fail(str(exc))
+        print_report(report, args.json)
+        return EXIT_OK
 
     return EXIT_USAGE
 

@@ -5,16 +5,19 @@
 ## 1. Specification Clauses
 
 1. Version numbers use three numeric positions: `MAJOR.MINOR.PATCH`.
-2. **The starting point is always `1.0.0`**: the first publishable version is `1.0.0`, never `0.0.1` or `0.1.0`.
+2. **The starting point for released projects is `1.0.0`**: the first publishable version is written `1.0.0`, never `0.0.1` or `0.1.0`; prototype projects without a compatibility promise may start at `0.x` per clause 10.
 3. **Release (正式版) version numbers allow only decimal digits and dots**: no letters, no years or dates, no build serial numbers.
 4. Released version numbers must never be reused.
 5. Breaking changes must be handled centrally in a major version bump, with a migration path provided.
 6. The version number and the tag are identical, and **the tag is written as plain digits**: `1.0.0`, without a `v` prefix (see [Push and Release Specification](./push-and-release-specification.md)).
 7. Wherever a release version number appears (`VERSION` / `package.json` / `pubspec.yaml` / badges / installer metadata / Release title), write plain digits, never `v1.0.0`.
+8. **Choose the versioning mode by project shape**: projects that ship artifacts externally prefer semantic versioning; high-frequency online services may use calendar versioning (`YYYY.MM.PATCH`); continuously maintained documents / specifications / handbooks that do not publish releases may lock the version (default `1.0.0`) permanently.
+9. **Projects that do not publish releases** are not required to bump versions, tag, create Releases, or write per-version migration guides; changes are recorded by date per the [Changelog Specification](./changelog-specification.md), and the version field serves only as an external identifier.
+10. Projects still in prototype exploration without a compatibility promise may start at `0.x`, with the README marked "experimental, interfaces may change"; they move to `1.0.0` once stable.
 
 ## 2. Version Number Format and Increment Basis
 
-This is standard semantic versioning (SemVer), the industry convention for the three positions:
+For released projects, the industry default is standard semantic versioning (SemVer), the convention for the three positions:
 
 | Position | Meaning (plain language) | Increment Condition | Triggering Commit Type | Example |
 | --- | --- | --- | --- | --- |

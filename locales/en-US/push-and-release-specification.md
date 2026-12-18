@@ -26,6 +26,7 @@
 14. Pre-release tags follow the same rule: `1.1.0-beta.1`, created with `git tag -a 1.1.0-beta.1 -m "prerelease: 1.1.0-beta.1"`, flagged as prerelease on GitHub, and followed by a separate `1.1.0` tag once validated.
 15. Tag only after CI is green and Release Notes are ready.
 16. Breaking changes must use `feat!:` or `BREAKING CHANGE:`, and a migration method must be given in the CHANGELOG.
+- Projects that do not publish releases (continuously maintained documents, specifications, handbooks, etc.) may skip tags and Release Notes, but pre-push checks and branch protection still apply; record changes in the CHANGELOG by date.
 
 ## 4. Phase 6 · Post-Push
 

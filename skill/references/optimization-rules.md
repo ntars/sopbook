@@ -4,8 +4,8 @@
 
 | 类型 | 判定依据 | 是否自动修复 |
 | --- | --- | --- |
-| missing-purpose | 文件开头 600 字符内无「本文件解决什么问题」或「What this file solves」 | 否 |
-| missing-related | 无「## 相关文件」或「## Related Files」 | 否 |
+| missing-purpose | 文件开头 600 字符内无 `>` 引用说明块（或未写「本文件解决什么问题」/「What this file solves」） | 否 |
+| missing-related | 末节既不含本地 `.md` 链接，也非「相关文件」类标题（结构判定，语种无关） | 否 |
 | bare-code-fence | 代码围栏开口未标注语言（反引号与波浪线围栏都算） | 是，补 `text` |
 | unclosed-code-fence | 代码围栏未配对（围栏字符须与开口一致，长度不得短于开口） | 否，需人工定位 |
 | broken-link | 站内相对 Markdown 链接目标不存在（外部链接、页内锚点、`//` 协议相对地址不参与校验；围栏代码块内的链接一律不参与校验） | 否 |
@@ -13,6 +13,17 @@
 | index-count | 索引域计数合计与表格条目数不一致 | 否 |
 | index-declaration | 索引声明合计与表格条目数不一致 | 否 |
 | unregistered-placeholder | README 模板正文占位符未登记到对照表 | 否 |
+
+## 索引覆盖检查（`filenames`）
+
+文件名可按语言本地化，因此不跨语种比较字面文件名，只检查每个语种目录的索引页与文件是否互相覆盖：
+
+| 类型 | 判定依据 | 是否自动修复 |
+| --- | --- | --- |
+| index-missing-file | 索引页列出的 `.md` 在本语种目录不存在 | 否 |
+| index-unlisted-file | 目录内的规范文件未被本语种索引页收录（`README.md` 自身不计） | 否 |
+
+根级文档检查（`check --include-root`）只做两类判定：根目录 `.md` 的本地 `.md` 断链（`broken-link`）与未闭合代码围栏（`unclosed-code-fence`）；根文档允许裸围栏（如目录树）。
 
 ## 跨语种问题类型（`xcheck`）
 
@@ -40,7 +51,7 @@
 | cross-missing-reference | 参考语种索引列出了某篇，但参考语种目录里缺这个文件 | 否 |
 | cross-unreadable | 某篇文件存在但读取失败（编码错误、权限不足） | 否 |
 
-注意：`cross-missing-reference` 是参考语种自身的完整性缺陷，因逐语种独立比对，同一个缺失会在 N 个语种上各报一条（12 语种时 11 条）。修复时应改参考语种的索引或文件，不要逐条改目标语种。
+注意：`cross-missing-reference` 是参考语种自身的完整性缺陷，因逐语种独立比对，同一个缺失会在除参考语种外的每个语种上各报一条（N 个语种时报 N−1 条）。修复时应改参考语种的索引或文件，不要逐条改目标语种。
 
 ## 术语矩阵问题类型（termcheck）
 

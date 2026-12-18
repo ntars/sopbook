@@ -1,62 +1,47 @@
-# Changelog
+# 变更记录
 
-All notable changes to this project will be documented in this file.
+本文件记录 sopbook 规范集与工具链的变更。
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+**本项目是持续维护的规范手册，版本号固定为 `1.0.0`：不发布版本、不打 tag、不维护 Release。** 变更按日期倒序记录，不使用语义化版本号；面向使用者的文档变更与工具行为变更均记于此。
 
-## [2.1.0] - 2026-12-10
+## 2026-12-18
 
-### Changed
-- `版本管理规范` / `version-management-specification` 引入**双通道模型**：正式版（release）版本号仍为纯数字 `主.次.修`；预发布版（prerelease）恢复 `-alpha.N` / `-beta.N` / `-rc.N`，用于内测、公测、候选发布。原「禁止预发布后缀」条款作废
-- 正式版与预发布版分列形态、tag、用途三列对照表；明确「正式版一律去后缀」（`1.4.0-rc.3` → `1.4.0`）、预发布不进 CHANGELOG 主序列、破坏性变更须回到 `主+1.0.0`
-- `推送与发布规范` / `push-and-release-specification` tag 格式改为纯数字 `MAJOR.MINOR.PATCH`，去掉 `v` 前缀；新增预发布 tag 条款（`1.1.0-beta.1` + GitHub prerelease 标记）
-- `变更日志规范` / `changelog-specification` 新增三条：`1.0.0` 小节写功能介绍而非修复项；每次 release 正文即 CHANGELOG 对应小节原文；预发布条目单列
-- 全仓中英双版 34 份文档统一去除版本示例的 `v` 前缀（tag、compare 链接、占位符 `{{vX.Y.Z}}`、字段示例表）
+### 规范柔性化（规则随项目形态调整，而非定死单一做法）
 
-### Removed
-- 「无后缀原则」「预发布单开仓库」等与双通道模型冲突的旧条款
+- `版本管理规范`：新增版本模式选择——发布型项目用语义化版本，高频发布的在线服务可用日历版本（`YYYY.MM.PATCH`），持续维护且不发布版本的文档 / 规范 / 手册可锁定版本号（默认 `1.0.0`）且长期不变；原型探索项目允许从 `0.x` 起编并标注实验性。不发布版本的项目免除版本递增、tag、Release 与按版本迁移指南。
+- `变更日志规范`：第 1 条区分发布型与不发布版本两类项目；新增第 10 条，允许不发布版本的项目使用按日期分节的变更记录，省略版本号、tag 与 compare 链接。
+- `推送与发布规范`：明确不发布版本的项目可跳过 tag 与 Release Notes，但推送前检查与分支保护仍须执行。
+- `README章节规范`：20 章改为「标准全量、可按 `README分类适配指南` 裁剪」，省略章节须在 README 说明原因；更新日志章节允许按日期记录。
+- 话题标签不再要求「拉满 20 个、全小写」：改为以相关性为准、英文小写、上限 20 个（`项目命名规范`、`信息采集与模板`、`审核维度矩阵`、`存量项目对齐检查清单`、`README标准模板`、`README章节规范` 中英双版同步）。
+- `项目命名规范`：清除残留的「全小写」硬性措辞，与「小写优先」规则保持一致。
+- 语种范围收敛为简体中文与英文两套，删除 `locales/` 下十个其他语种目录；`cli/config.py` 默认语种回落值为 `zh-CN` / `en-US`，`TERM_STEMS` 置空（机制保留）。
+- README 双语版统一为「主语言 `README.md` + 其他语言 `README.<BCP 47 语言码>.md`」；仓库描述顺序按主语言决定；仓库名大小写由「全小写」改为「小写优先」；`README标准模板` 占位符改为 `{{仓库描述主语言}}` / `{{仓库描述第二语言}}`。
 
-## [2.0.0] - 2026-12-10
+### 工具补全
 
-### Changed (breaking)
-- 全仓统一为单一 MIT 许可。`LICENSE规范` / `license-specification` 第 3 节改为「单一许可的文件布局」
-- 第三方声明文件统一为 `THIRD-PARTY.md`；对应规范在中英两版中分别更名为 `THIRD-PARTY规范` / `third-party-specification.md`，交叉引用同步更新
-- `THIRD-PARTY规范` 第 3 节改为「单一许可下的声明方式」
-- `开源合规规范` 第 4 节「许可证兼容性」：删除两条按许可层判定的条目，改为按根 `LICENSE` 统一判定
-- `存量项目对齐检查清单` F2 判定方法改为「比对根 `LICENSE` 与 THIRD-PARTY.md 声明」
+- 新增 `package` 子命令：确定性地把 `skill/` 打包为 `dist/sopbook-optimize.zip`（固定时间戳与顺序，重复构建字节一致）。
+- `check` 新增 `--include-root`：追加检查仓库根级 `.md` 的本地断链与未闭合代码围栏（根文档允许裸围栏）。
+- `filenames` 改为索引覆盖检查：按语种分别核对索引页与目录文件（`index-missing-file` / `index-unlisted-file`），不再把本地化文件名报为缺失；已纳入 CI。
+- `optimize --fix` 幂等性断言加入 CI：二次执行后 `planned=0`、`changes=[]`。
+- 新增 `cli/test_tools.py`（9 项测试，覆盖索引覆盖、根文档检查、打包与 optimize 修复/备份/幂等）；CI 的 CLI 测试改为发现 `cli/test_*.py` 全部测试（35 项）。
+- 补齐 `CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`（此前仅有模板）；`get_spec()` 路径穿越修复；`server/discover` 改用标准 `serverInfo`。
 
-### Removed
-- 目录级许可路由、逐层 SPDX 表达式与逐层许可依据说明
-- 规范中对 `LICENSE-MIT`、`COPYING` 作为可选布局的推荐（仅保留为反例说明）
+### 修正与同步
 
-## [Unreleased]
+- 版本号锁定为 `1.0.0`：`VERSION`、`cli/config.py`、`expert/.codebuddy-plugin/plugin.json` 与根 README 同步。
+- Skill 文档（`skill/SKILL.md`、`skill/references/optimization-rules.md`）的 JSON 示例与问题类型表对齐真实输出与判定；重建 `dist/sopbook-optimize.zip`。
+- `expert/README.md`：移除不存在的注册脚本说明，补包结构与打包方式。
+- 根 README（中英）：修正过期的文档行数、代码行数、文件数与模块行数统计；删除重复的 `en-US` 目录树行；重写已知问题、更新日志与路线图。
 
-### Changed
-- 语种范围收敛为简体中文与英文两套。删除 `locales/` 下 `zh-TW`、`ja-JP`、`ko-KR`、`fr-FR`、`de-DE`、`es-ES`、`pt-BR`、`ru-RU`、`ar-SA`、`hi-IN` 十个目录（690 个文件）
-- `cli/config.py`：默认语种回落值改为 `zh-CN` / `en-US`；`TERM_STEMS` 清空（中英均无变格），机制保留
-- 删除 `references/rtl-devanagari-guide.md`（仅服务阿拉伯语与印地语，这两种语言已移除）
-- 术语矩阵收敛为两行；README 双语版的语言表、目录树、文档计数（138 篇 / 15489 行）同步更新
-- 仓库名大小写规则由「全小写」改为「小写优先」：默认全小写，品牌名或既有缩写确需大写时须在 README 说明并保持全仓库一致（`项目命名规范`、`信息采集与模板`、`存量项目对齐检查清单` 同步）
-- 仓库描述不再定死「国家语言在前、英文在后」：按项目主语言决定先后（主语言在前），超限时优先压缩第二语言版本；`项目命名规范`、`信息采集与模板`、`README章节规范`、`审核维度矩阵`、`开源推广规范` 同步
-- README 语言版本命名不再定死「中文 `README.md` + `README_EN.md`」：主语言用 `README.md`，其他语言用 `README.<BCP 47 语言码>.md`（如 `README.zh-CN.md`、`README.en.md`）；`存量项目对齐检查清单` B1–B3 改写，`多语言规范` 新增第 5 节，`推送与发布规范`、`开发手册模板规范` 示例同步
-- `README标准模板` 的仓库描述占位符改为 `{{仓库描述主语言}}` / `{{仓库描述第二语言}}`，语言切换链接示例改为根目录文件名写法；全文中英两版同步（138 篇 / 15553 行）
+## 2026-12-10
 
-### Added
-- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` at the repository root — previously the README's chapter 18 only pointed at the templates under `locales/`, so the set had no self-compliant instance of its own three community files
-- Core parsing unit tests (`cli/test_core.py`) covering `strip_code()`, `analyze_fences()`, and `local_md_links()` (P1-#2)
-- CI Python version matrix: 3.8, 3.10, 3.12, 3.13 (P3-#16)
-- `get_spec()`: Path traversal fix using `os.path.realpath()` to resolve symlinks before path comparison (P0-#3)
-- `server/discover`: Replaced non-standard `_meta.io.modelcontextprotocol/serverInfo` with standard `serverInfo` field (P3-#8)
-- Expert README: Filled all `[TODO]` placeholders with actual content (P3-#13)
-- Cleaned `.workbuddy/tools/` development artifacts (P0-#22)
+- 版本管理规范引入「正式版 / 预发布」双通道模型（当时按语义化版本维护；现已改为按项目形态选择版本模式）。
+- 全仓统一为单一 MIT 许可；第三方声明文件统一为 `THIRD-PARTY.md`。
+- 全仓文档去除版本示例的 `v` 前缀。
+- CLI 核心解析单元测试（`cli/test_core.py`）、MCP 单元测试（`mcp/test_server.py`）与四版本 Python CI 矩阵补齐。
 
-## [1.1.0] - 2026-11-18
+## 2026-11-18
 
-### Added
-- Chinese and English locales (zh-CN, en-US)
-- MCP server with 7 tools: check, optimize, list_specs, get_spec, language_status, xcheck, termcheck
-- Expert plugin package with Codebuddy integration
-
-### Changed
-- Initial release of sopbook documentation quality assurance toolset
+- 初始发布：中文（`zh-CN`）与英文（`en-US`）双语规范集。
+- 零依赖 CLI（`check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames`）。
+- MCP 服务器（7 个工具）与 WorkBuddy Skill / Expert 包。

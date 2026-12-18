@@ -27,7 +27,7 @@ cd sopbook
 python3 -c "import argparse, json, os, re, shutil, sys, pathlib; print('标准库导入正常')"
 
 # 本地跑全部门禁
-python3 cli/sopbook.py check --path . --lang all
+python3 cli/sopbook.py check --path . --lang all --include-root
 ```
 
 预期结果：`check` 末行输出问题计数为 0；若不为 0，先看它列出的文件与行号，不要直接改判据。
@@ -55,8 +55,8 @@ fix(cli): has_related 改为结构判定，消除 759 处误报
 
 - [ ] 变更范围单一，且有对应议题或说明。
 - [ ] 提交信息符合上述格式。
-- [ ] 本地执行下方「测试要求」的全部六条命令且全部通过。
-- [ ] 改规范时：先改 `locales/zh-CN/` 母版，再同步全部 11 种译语种，`xcheck` 无差异。
+- [ ] 本地执行下方「测试要求」的全部七条命令且全部通过。
+- [ ] 改规范时：先改 `locales/zh-CN/` 母版，再同步 `locales/en-US/` 英文版，`xcheck` 无差异。
 - [ ] 改判据时：附一条能复现原误报的最小样例，并补回归测试。
 - [ ] 文档随代码同步更新（`README.md` 与 `README.zh-CN.md` 两版章节标题须一一对应）。
 - [ ] 未引入密钥、私钥或敏感信息。
@@ -66,11 +66,12 @@ fix(cli): has_related 改为结构判定，消除 759 处误报
 
 | 检查项 | 命令 | 通过标准 |
 | --- | --- | --- |
-| 结构检查 | `python3 cli/sopbook.py check --path . --lang all` | 断链 0、孤岛 0、围栏 0 缺语言、索引计数一致 |
+| 结构检查 | `python3 cli/sopbook.py check --path . --lang all --include-root` | 断链 0、孤岛 0、围栏 0 缺语言、索引计数一致、根级文档无断链 |
+| 索引覆盖 | `python3 cli/sopbook.py filenames --path .` | 索引与目录文件互相覆盖，无缺失或未收录 |
 | 跨语种结构一致性 | `python3 cli/sopbook.py xcheck --path . --reference zh-CN --lang all` | 无差异输出 |
 | 术语矩阵自洽 | `python3 cli/sopbook.py termcheck --path . --lang all` | 无违规用词 |
 | 修复预览 | `python3 cli/sopbook.py optimize --path . --lang all` | 末行「计划修复：0」 |
-| CLI 单元测试 | `python3 -m unittest cli.test_core -v` | 全部 `ok` |
+| CLI 单元测试 | `python3 -m unittest discover -s cli -p 'test_*.py' -v` | 全部 `ok`（34 项） |
 | MCP 单元测试 | `python3 -m unittest discover -s mcp -p 'test_*.py' -v` | 全部 `ok` |
 
 覆盖率门槛：本项目不设行覆盖率门槛（零依赖、纯标准库），但**每条检查判据必须有对应测试**，新增判据未附测试的 PR 不予合入。

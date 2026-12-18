@@ -22,8 +22,9 @@ agent_created: true
 CLI 位于 `../cli/sopbook.py`，零第三方依赖。
 
 ```bash
-# 只读检查（默认）
+# 只读检查（默认）；加 --include-root 同时检查仓库根级 README/CONTRIBUTING 等
 python3 ../cli/sopbook.py check --path <仓库根目录> --lang all
+python3 ../cli/sopbook.py check --path <仓库根目录> --lang all --include-root
 
 # 输出 JSON，便于程序消费
 python3 ../cli/sopbook.py check --path <仓库根目录> --lang all --json
@@ -49,6 +50,10 @@ python3 ../cli/sopbook.py termcheck --path <仓库根目录> --lang en-US
 python3 ../cli/sopbook.py list --path <仓库根目录> --lang zh-CN
 python3 ../cli/sopbook.py spec --path <仓库根目录> --lang zh-CN --name 硬规则.md
 python3 ../cli/sopbook.py status --path <仓库根目录>
+
+# 索引覆盖校验 / 重建 Skill 分发包
+python3 ../cli/sopbook.py filenames --path <仓库根目录>
+python3 ../cli/sopbook.py package --path <仓库根目录>
 ```
 
 ## 工作流程
@@ -76,7 +81,7 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 
 ## JSON 输出格式
 
-所有命令加 `--json` 时输出结构化 JSON，字段语义与 CLI 文本一致。
+所有命令加 `--json` 时输出结构化 JSON，字段以下为真实输出结构（节选示例值）。
 
 ### check --json
 
@@ -84,31 +89,32 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 {
   "kind": "check",
   "languages": ["zh-CN"],
-  "issueCount": 3,
+  "files": 69,
+  "includeRoot": false,
   "issues": [
     {
-      "file": "locales/zh-CN/check.md",
+      "file": "硬规则.md",
       "type": "broken-link",
-      "detail": "[查看规范](./locales/zh-CN/xcheck.md) → 文件不存在"
+      "detail": "./不存在的文件.md"
     }
   ]
 }
 ```
+
+`--include-root` 时会额外扫描仓库根级 `.md`（README、CONTRIBUTING 等）的本地断链与未闭合围栏，`files` 计入根文档数。
 
 ### optimize --json（预览模式）
 
 ```jsonc
 {
   "kind": "optimize",
-  "lang": "zh-CN",
+  "planned": 1,
   "fixed": 0,
   "changes": [
     {
-      "file": "locales/zh-CN/check.md",
-      "type": "bare-code-fence",
-      "action": "add-language-tag",
-      "old": "```",
-      "new": "```text"
+      "file": "硬规则.md",
+      "line": 12,
+      "fixed": false
     }
   ]
 }
@@ -116,7 +122,7 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 
 ### optimize --json --fix（执行模式）
 
-与预览相同，但 `fixed` 字段反映实际修复数。备份文件以 `.bak` 后缀追加在原文件旁。
+结构同上；`fixed` 为实际写入数，`changes` 中已写入的条目 `"fixed": true`。备份文件以 `.bak` 后缀追加在原文件旁。
 
 ### xcheck --json
 
@@ -124,12 +130,13 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 {
   "kind": "xcheck",
   "reference": "zh-CN",
-  "lang": "en-US",
+  "compared": ["en-US"],
+  "documents": 69,
   "issues": [
     {
-      "file": "locales/en-US/check.md",
-      "axis": "headings",
-      "detail": "参考语种有 H2 第 3 项，目标语种缺失"
+      "file": "hard-rules.md",
+      "type": "cross-heading",
+      "detail": "en-US 5，参考 6"
     }
   ]
 }
@@ -140,12 +147,29 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 ```jsonc
 {
   "kind": "termcheck",
-  "lang": "en-US",
+  "languages": ["zh-CN"],
+  "terms": ["SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD"],
   "issues": [
     {
-      "file": "locales/en-US/termcheck.md",
+      "file": "zh-CN",
       "type": "term-not-in-corpus",
-      "detail": "术语矩阵包含 '断链'，正文未出现"
+      "detail": "MCP 矩阵作「模型上下文协议」，正文未出现"
+    }
+  ]
+}
+```
+
+### filenames --json
+
+```jsonc
+{
+  "kind": "filenames",
+  "languages": ["zh-CN"],
+  "issues": [
+    {
+      "file": "zh-CN",
+      "type": "index-unlisted-file",
+      "detail": "目录存在但索引未收录 1 个：未登记.md"
     }
   ]
 }
@@ -153,6 +177,17 @@ python3 ../cli/sopbook.py status --path <仓库根目录>
 
 ### list / spec / status --json
 
-- `list`: `{"kind": "list", "specs": ["硬规则.md", "检查规范.md"]}`
+- `list`: `{"kind": "list", "specs": ["硬规则.md", "项目命名规范.md"]}`
 - `spec`: `{"kind": "spec", "content": "全文内容"}`
-- `status`: `{"kind": "status", "languages": [{"lang": "zh-CN", "progress": 1.0}]}`
+- `status`: `{"kind": "status", "languages": [{"language": "Simplified Chinese", "code": "zh-CN", "status": "Complete (69 files, master)"}]}`
+
+### package --json
+
+```jsonc
+{
+  "kind": "package",
+  "out": "dist/sopbook-optimize.zip",
+  "files": ["SKILL.md", "references/optimization-rules.md"],
+  "bytes": 6317
+}
+```

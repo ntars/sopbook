@@ -20,7 +20,7 @@ Run the groups in order: metadata, structure, then release. Do not start the nex
 | A1 | Repository name | Compare against the naming formulas and character set | Lowercase preferred (all lowercase by default, exceptions stated), kebab-case, 2–25 characters, no version or filler words |
 | A2 | Bilingual merged description | Read the About section or `gh repo view --json description` | primary language first, secondary language second (`primary language \| secondary language`), with one space on each side of the pipe |
 | A3 | Description length | Count characters for the primary and secondary languages separately | At most 120 characters each, 350 in total |
-| A4 | Topics count and language | `gh repo view --json repositoryTopics` | Exactly 20, English only, lowercase, hyphenated |
+| A4 | Topics count and language | `gh repo view --json repositoryTopics` | Up to 20, lowercase English, hyphenated, genuinely relevant |
 | A5 | Topic coverage | Check the five categories: language, domain, form, ecosystem, scenario | All five covered, none contradicting the stack |
 
 When the limit is exceeded, compress the secondary-language version first, then the primary one; delete modifiers and repeated qualifiers before merging synonymous phrasing.

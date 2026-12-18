@@ -58,9 +58,9 @@ A lightweight Go CLI for JSON processing | 轻量级 Go 命令行 JSON 处理工
 
 ### 5.2 Topics
 
-- Fill all 20 slots (GitHub limit) for full coverage; never leave empty slots.
-- English only — Chinese or any other language is forbidden; all lowercase, joined with `-`, no spaces or special characters.
-- Cover each of the five categories at least once, allocate the slots as in the table below, and make the total exactly 20:
+- Use topics by relevance (GitHub cap: 20): cover the categories the project genuinely has first, then add more as needed — never stuff unrelated words just to fill the quota.
+- Lowercase English, words joined with `-`, no spaces or special characters (GitHub lowercases topics automatically).
+- Understand the five categories through the table below and pick those that actually apply (typically at least one per applicable category; inapplicable categories may be omitted):
 
 | Category | Criterion | Examples |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ A lightweight Go CLI for JSON processing | 轻量级 Go 命令行 JSON 处理工
 
 - Keep one term per meaning: `specification`, `standards`, `engineering-standards`, `best-practices` and `guidelines` form one group — take at most two, so slots are not wasted on repeats.
 - Tag only technologies and capabilities the repository actually has: no topic for a language with no code in it, no `ai-*` without AI access, no `cli` without a command-line entry point.
-- Set them when the repository is created and never leave them empty; re-verify after a rename, a repositioning, or a new language or access method. Check with `gh repo view --json repositoryTopics`; the count must be exactly 20.
+- Set them when the repository is created and never leave them empty; re-verify after a rename, a repositioning, or a new language or access method. Check with `gh repo view --json repositoryTopics`; up to 20 is fine.
 
 ## Related Files
 

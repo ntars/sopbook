@@ -17,14 +17,16 @@
 ![许可证](https://img.shields.io/badge/许可证-MIT-blue?style=flat-square)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-> **当前状态（必须读）**：`2.1.0`。
+> **当前状态（必须读）**：版本固定 `1.0.0`（持续维护手册，不发版、不打 tag；变更按日期记录）。
 >
 > | 项 | 实测值 |
 > |---|---|
 > | 语言版本 | **2**（简体中文、英文），每种 68 篇规范 + 1 个索引页 = 69 个 `.md` |
-> | 规范文档总量 | **138** 个 `.md`（2 × 69），**15553** 行 |
-> | 代码 | `cli/` + `mcp/` 共 **1890** 行 Python，**零第三方依赖** |
-> | 结构校验 | `check --lang all` → **138 文档 / 0 问题** |
+> | 规范文档总量 | **138** 个 `.md`（2 × 69），**15563** 行 |
+> | 代码 | `cli/` + `mcp/` 共 **2128** 行 Python，**零第三方依赖** |
+> | 结构校验 | `check --lang all --include-root` → **145 文档 / 0 问题**（138 规范 + 7 根级文档） |
+> | 索引覆盖 | `filenames` → **0 问题** |
+> | 测试 | `cli` 35 项 + `mcp` 10 项，共 **45 项通过** |
 > | 跨语种一致性 | `xcheck` → **69 篇目 / 0 问题** |
 > | 术语矩阵 | `termcheck` → **0 问题** |
 > | 自动修复余量 | `optimize` → **计划修复 0** |
@@ -48,7 +50,7 @@
 
 **一句话定位**：一份可以直接拿来当「团队作业指导书」用的规范集，同时自己就是这套规范的合格样本。
 
-**当前版本**：`2.1.0`（`CHANGELOG.md`）｜**维护状态**：活跃，中英双语｜**默认分支**：`main`｜**许可**：MIT
+**当前版本**：`1.0.0`（固定不发版，变更按日期记入 [`CHANGELOG.md`](./CHANGELOG.md)）｜**维护状态**：活跃，中英双语｜**默认分支**：`main`｜**许可**：MIT
 
 ### 1.1 名字
 
@@ -123,7 +125,7 @@
 
 | 接入方式 | 位置 | 能力 |
 |---|---|---|
-| **命令行** | [`cli/sopbook.py`](./cli/sopbook.py) | `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` 八个子命令 |
+| **命令行** | [`cli/sopbook.py`](./cli/sopbook.py) | `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` / `package` 九个子命令 |
 | **MCP 服务器** | [`mcp/server.py`](./mcp/server.py) | stdio JSON-RPC 2.0，七个工具，可直接注册到任意 MCP 客户端 |
 | **WorkBuddy Skill** | [`skill/SKILL.md`](./skill/SKILL.md) | 一键优化文档规范，已打包为 [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) |
 | **WorkBuddy 专家包** | [`expert/`](./expert/) | 对话式检查与修复，含头像与快速提示词 |
@@ -160,11 +162,11 @@
 
 **价值**：规范集自己会不会腐化，不靠人盯，靠 CI。
 
-**实现方式**：`cli/checkers.py` 对每个语言目录做六类检查——断链（本地 `.md` 链接指向不存在的文件）、孤岛（非 `README.md` 且无任何入链）、职责句缺失、代码围栏不配对、索引计数不符、占位符未登记。`.github/workflows/ci.yml` 在 4 个 Python 版本上跑全部检查，任一失败即阻断合入。
+**实现方式**：`cli/checkers.py` 对每个语言目录做六类检查——断链（本地 `.md` 链接指向不存在的文件）、孤岛（非 `README.md` 且无任何入链）、职责句缺失、代码围栏不配对、索引计数不符、占位符未登记；`--include-root` 额外检查根级 `.md` 的断链与未闭合围栏。`.github/workflows/ci.yml` 在 4 个 Python 版本上跑全部检查，任一失败即阻断合入。
 
 **差异化**：多数文档仓库只跑 markdownlint（检查空白、标题层级等排版问题），不检查**语义结构**（这个文件有没有被任何地方引用？索引里写的篇数与实际是否一致？）。本仓库的检查器是自己写的，只依赖标准库，且检查项直接对应「规范集腐化的六种方式」。
 
-**证据**：`cli/checkers.py` 299 行；CI 的 4 个 Python 版本矩阵（3.8 / 3.10 / 3.12 / 3.13）全部通过。
+**证据**：`cli/checkers.py` 323 行；CI 的 4 个 Python 版本矩阵（3.8 / 3.10 / 3.12 / 3.13）全部通过。
 
 ### 4.3 跨语种结构一致性
 
@@ -194,7 +196,7 @@
 
 **差异化**：绝大多数 MCP 服务器依赖 `@modelcontextprotocol/sdk`（Node）或 `mcp`（Python），带来依赖树与版本冲突。本仓库的服务器只有 400 行，协议部分手写，换来「clone 下来就能跑」。
 
-**证据**：`find cli mcp -name "*.py" | xargs wc -l` → 1902 行；CI 无 pip install 步骤。
+**证据**：`find cli mcp -name "*.py" | xargs wc -l` → 2128 行；CI 无 pip install 步骤。
 
 ### 4.6 安全边界：路径穿越拦截
 
@@ -278,15 +280,15 @@
 
 **场景**：`skill/` 目录已经是可读的源文件，为什么还要 `dist/sopbook-optimize.zip`？
 
-**处理方式**：保留 zip（2 个文件，6 KB），内容为 `SKILL.md` + `references/optimization-rules.md`。
+**处理方式**：保留 zip（2 个文件，约 7 KB），内容为 `SKILL.md` + `references/optimization-rules.md`；由 `python3 cli/sopbook.py package --path .` 确定性生成（固定时间戳与顺序，重复构建字节一致）。
 
-**原因**：WorkBuddy Skill 的分发形态是 zip 包，用户需要下载后导入，而不是 clone 整个仓库。源文件与打包产物并存，意味着改完 `skill/SKILL.md` 后必须重新打包——这是已知的手工步骤，见 §15.1 第 3 项。
+**原因**：WorkBuddy Skill 的分发形态是 zip 包，用户需要下载后导入，而不是 clone 整个仓库。源文件与打包产物并存，因此改完 `skill/SKILL.md` 后运行一次 `package` 子命令重建即可，不再是手工步骤。
 
 ### 5.10 为什么 `optimize` 的自动修复范围刻意保守
 
 **场景**：`optimize --fix` 能自动修什么？
 
-**处理方式**：只修**结构安全类**问题——补齐职责句、修正索引计数、登记占位符。不改正文措辞，不重排章节，不动代码块内容。
+**处理方式**：只修**结构安全且语义无歧义**的问题——为裸代码围栏补 `text` 语言标识。断链、职责句、索引计数、占位符等其余问题只报告、不自动改写，由人工按规范修正。
 
 **原因**：文档的语义正确性无法自动判断。一个保守的自动修复器，最坏结果是「没修好」；一个激进的自动修复器，最坏结果是「改坏了而你以为修好了」。CI 里专门有一条「修复预览应为空」的检查，反向验证 `check` 没有漏报。
 
@@ -296,7 +298,7 @@
 
 **处理方式**：是。本文档即 20 章结构，末尾加一章「相关文件」（规范要求）。
 
-**原因**：这是 §5.8 同一条原则的延伸——**唯一的说服力来自自身合格**。规范集最容易犯的错是「写得很好，但自己不合规」。本仓库的 CI 会检查每个 `locales/<lang>/*.md` 的结构（职责句、相关文件、围栏、索引计数），但对根目录 README 不做同样检查，所以这一条靠自觉——**这是当前的一个已知缺口**，见 §15.1 第 4 项。
+**原因**：这是 §5.8 同一条原则的延伸——**唯一的说服力来自自身合格**。规范集最容易犯的错是「写得很好，但自己不合规」。本仓库的 CI 会检查每个 `locales/<lang>/*.md` 的结构（职责句、相关文件、围栏、索引计数），并通过 `check --include-root` 额外检查根级 `.md` 的断链与未闭合围栏。
 
 ---
 
@@ -507,14 +509,15 @@ TERM_MATRIX_TERMS = ["SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD"]
 
 | 子命令 | 作用 | 关键实现 |
 |---|---|---|
-| `check` | 六类结构检查：断链、孤岛、职责句、围栏、索引计数、占位符 | `checkers.check_language` |
+| `check` | 六类结构检查（断链、孤岛、职责句、围栏、索引计数、占位符）；`--include-root` 追加根级 `.md` 检查 | `checkers.check_language` + `checkers.check_root_docs` |
 | `optimize` | 安全自动修复；不带 `--fix` 只预览 | `optimize.optimize` |
 | `list` | 列出某语言目录内的全部规范文件 | `optimize.list_specs` |
 | `spec` | 输出单篇规范全文 | `optimize.get_spec` |
 | `status` | 各语言的完成状态 | `optimize.language_status` |
 | `xcheck` | 跨语种结构一致性 | `checkers.cross_check_language` |
 | `termcheck` | 术语矩阵自洽 | `termcheck.term_check_language` |
-| `filenames` | 跨语种文件名一致性 | `checkers.check_filename_consistency` |
+| `filenames` | 各语种索引页与目录文件的覆盖一致性（文件名可按语言本地化） | `checkers.check_filename_consistency` |
+| `package` | 构建 Skill 分发包 `dist/sopbook-optimize.zip` | `packaging.build_skill_package` |
 
 ### 10.2 MCP 工具（7 个）
 
@@ -534,12 +537,13 @@ TERM_MATRIX_TERMS = ["SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD"]
 
 | 模块 | 行数 | 职责 |
 |---|---|---|
-| `checkers.py` | 299 | `check_language` / `cross_check_language` / `check_filename_consistency` / `index_links` |
-| `sopbook.py` | 225 | 命令行入口，argparse 子命令分发，退出码 |
-| `optimize.py` | 201 | 修复逻辑、报告输出、`get_spec` / `list_specs` / `language_status` |
+| `checkers.py` | 323 | `check_language` / `check_root_docs` / `cross_check_language` / `check_filename_consistency` / `index_links` |
+| `sopbook.py` | 252 | 命令行入口，argparse 子命令分发，退出码 |
+| `optimize.py` | 205 | 修复逻辑、报告输出、`get_spec` / `list_specs` / `language_status` |
+| `packaging.py` | 55 | `build_skill_package`：确定性构建 Skill zip |
 | `parsing.py` | 174 | `strip_code` / `analyze_fences` / `local_md_links` / `has_purpose` / `has_related` |
 | `termcheck.py` | 134 | 术语矩阵校验 |
-| `config.py` | 67 | `TERM_MATRIX_TERMS` / `get_supported_langs` |
+| `config.py` | 56 | `TERM_MATRIX_TERMS` / `get_supported_langs` |
 
 ### 10.4 核心解析函数（`cli/parsing.py`，被 CLI 与 MCP 共用）
 
@@ -568,7 +572,7 @@ TERM_MATRIX_TERMS = ["SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD"]
 sopbook/
 ├── README.md                    # 英文入口
 ├── README.zh-CN.md              # 简体中文入口（本文档）
-├── CHANGELOG.md                 # Keep a Changelog 格式，28 行
+├── CHANGELOG.md                 # 按日期记录的变更日志（无版本号，47 行）
 ├── LICENSE                      # MIT
 ├── THIRD-PARTY.md               # 第三方声明与素材来源
 │
@@ -582,24 +586,26 @@ sopbook/
 │   │   └── …（共 69 个）
 │   └── en-US/                   # English（同 69 篇）
 │
-├── cli/                         # 命令行工具，1332 行（含测试），零依赖
-│   ├── sopbook.py               #   225  入口与子命令分发
-│   ├── checkers.py              #   299  check / xcheck / filenames
-│   ├── optimize.py              #   201  optimize / spec / list / status
+├── cli/                         # 命令行工具，1558 行（含测试），零依赖
+│   ├── sopbook.py               #   252  入口与子命令分发
+│   ├── checkers.py              #   323  check / xcheck / filenames / 根级文档
+│   ├── optimize.py              #   205  optimize / spec / list / status
+│   ├── packaging.py             #    55  Skill 确定性打包
 │   ├── parsing.py               #   174  围栏、链接、职责句、相关文件
 │   ├── termcheck.py             #   134  术语矩阵
-│   ├── config.py                #    67  术语表与语言发现
+│   ├── config.py                #    56  术语表与语言发现
 │   ├── test_core.py             #   179  23 项单元测试
-│   └── test_plugin.py           #    53  插件接入测试
+│   ├── test_plugin.py           #    53  3 项插件测试
+│   └── test_tools.py            #   127  9 项工具函数测试
 │
 ├── mcp/                         # MCP 服务器，570 行（含测试），零依赖
 │   ├── server.py                #   400  stdio JSON-RPC 2.0，7 个工具
 │   └── test_server.py           #   170  10 项单元测试
 │
 ├── skill/                       # WorkBuddy Skill 源文件
-│   ├── SKILL.md                 #   158
+│   ├── SKILL.md                 #   193
 │   └── references/
-│       └── optimization-rules.md  #  95
+│       └── optimization-rules.md  # 106
 │
 ├── expert/                      # WorkBuddy 专家包
 │   ├── README.md                #    47
@@ -607,8 +613,8 @@ sopbook/
 │   ├── avatars/expert.png
 │   └── .codebuddy-plugin/plugin.json
 │
-├── dist/                        # Skill 打包产物
-│   └── sopbook-optimize.zip     #    6 KB，2 个文件
+├── dist/                        # Skill 打包产物（由 package 子命令生成）
+│   └── sopbook-optimize.zip     #    约 7 KB，2 个文件
 │
 └── .github/workflows/
     └── ci.yml                   # 4 版本矩阵 + MCP 冒烟
@@ -618,11 +624,11 @@ sopbook/
 
 | 项 | 数量 |
 |---|---|
-| 全仓文件（除 `.git`） | **868** |
+| 全仓文件（git 跟踪） | **168** |
 | 规范文档（`locales/**/*.md`） | **138**（2 × 69） |
 | 单语言文件数 | **69**（68 篇规范 + 1 索引页） |
-| Python 代码 | **1902** 行（`cli` 1332 + `mcp` 570），其中测试 **402** 行（`test_core` 179 + `test_plugin` 53 + `test_server` 170） |
-| 文档行数 | **15489** 行 |
+| Python 代码 | **2128** 行（`cli` 1558 + `mcp` 570），其中测试 **529** 行（`test_core` 179 + `test_plugin` 53 + `test_tools` 127 + `test_server` 170） |
+| 文档行数 | **15563** 行 |
 
 ---
 
@@ -634,11 +640,11 @@ sopbook/
 |---|---|---|
 | `check --lang zh-CN` | 69 文档 | < 0.2 s |
 | `check --lang all` | 138 文档 | < 1 s |
-| `xcheck --reference zh-CN` | 69 篇 × 11 语种比对 | < 1 s |
-| `termcheck --lang all` | 12 语种 × 6 术语 | < 0.5 s |
+| `xcheck --reference zh-CN` | 69 篇 × 1 个其他语种比对 | < 1 s |
+| `termcheck --lang all` | 2 语种 × 6 术语 | < 0.5 s |
 | `optimize --lang all`（预览） | 138 文档 | < 1 s |
-| `unittest cli.test_core` | 23 项 | < 0.01 s |
-| `unittest mcp.test_server` | 10 项 | 0.13 s |
+| `unittest discover -s cli` | 35 项 | < 0.1 s |
+| `unittest mcp.test_server` | 10 项 | 0.10 s |
 
 **全部门禁在 3 秒内跑完**，可以作为 pre-commit hook 使用。
 
@@ -654,7 +660,7 @@ sopbook/
 
 | 维度 | 当前 | 观察到的瓶颈 |
 |---|---|---|
-| 语言数 | 12 | 无。加语言只加目录，不改代码 |
+| 语言数 | 2 | 无。加语言只加目录，不改代码 |
 | 单语言文件数 | 69 | 无 |
 | 文档总量 | 138 | 线性扫描，`check --lang all` 仍在 1 s 内 |
 | 单文件体积 | 多数 < 15 KB | 无特殊处理 |
@@ -767,12 +773,13 @@ sopbook/
 | # | 问题 | 影响 | 状态 |
 |---|---|---|---|
 | 1 | **`has_related` 曾长期误报 759 处** | CI 从 2026-11-29 起为红。根因是只匹配中文「相关文件」与英文小写 `Related files`，而实际标题是 `Related Files` / `相關檔案` / `関連ファイル` 等 | ✅ **已修复**（结构判定），补 6 条回归测试 |
-| 2 | **`filenames` 子命令输出误导** | 它把各语言的不同文件名视为「缺失」。实际是多语言项目**应该**用本语言文件名 | ⚠️ 工具可用但输出口径需调整；当前不在 CI 门禁内 |
-| 3 | **`dist/` 打包是手工步骤** | 改 `skill/SKILL.md` 后需手动重新打包 zip，容易忘 | ⚠️ 无自动化 |
-| 4 | **根目录 README 不被自身检查覆盖** | `check` 只扫 `locales/`，根 `README.md` / `README.zh-CN.md` 不走结构校验，靠自觉 | ⚠️ 已知缺口 |
-| 5 | **`CHANGELOG.md` 版本日期是占位符** | `[1.1.0] - 2024-XX-XX` 未填实际日期 | ⚠️ 待填 |
-| 6 | **`THIRD-PARTY.md` 为本次补齐** | 此前仓库无 THIRD-PARTY.md，与本仓库自己的 `THIRD-PARTY规范` 第 1 节冲突 | ✅ **已修复** |
-| 7 | **`optimize --fix` 无幂等性断言** | CI 只验「修复预览为 0」，未验「重复执行 fix 结果不变」 | ⚠️ 未覆盖 |
+| 2 | **`filenames` 子命令输出误导** | 旧实现把各语言的本地化文件名当作「缺失」，中英文目录互相报缺 68 个文件 | ✅ **已修复**：改为索引覆盖检查（`index-missing-file` / `index-unlisted-file`），按语种各自核对索引与目录；已纳入 CI |
+| 3 | **`dist/` 打包是手工步骤** | 改 `skill/SKILL.md` 后需手动重打 zip，容易忘 | ✅ **已修复**：新增 `package` 子命令（固定时间戳、可重复构建），并据此重建分发包 |
+| 4 | **根目录 README 不被自身检查覆盖** | `check` 只扫 `locales/`，根 `README.md` / `README.zh-CN.md` 不走结构校验 | ✅ **已修复**：新增 `check --include-root`，检查根级 `.md` 的断链与未闭合围栏；已纳入 CI |
+| 5 | **`CHANGELOG.md` 版本日期是占位符** | 旧日志按语义化版本记录，`[1.1.0] - 2024-XX-XX` 为占位日期 | ✅ **已处理**：项目改为持续维护手册，版本号固定 `1.0.0`、不发版，变更按日期记录，不再保留占位版本 |
+| 6 | **`THIRD-PARTY.md` 为前轮补齐** | 此前仓库无 THIRD-PARTY.md，与本仓库自己的 `THIRD-PARTY规范` 第 1 节冲突 | ✅ **已修复** |
+| 7 | **`optimize --fix` 无幂等性断言** | CI 只验「修复预览为 0」，未验「重复执行 fix 结果不变」 | ✅ **已修复**：CI 增加二次执行断言（第二次 `planned=0`、`changes=[]`） |
+| 8 | **部分规范定死单一做法** | 版本起点、发布流程、README 章节数量与话题数量只给一种答案，项目形态不同时被迫套用 | ✅ **已修复（本轮）**：版本模式按项目形态选择；不发布版本的项目可锁定版本号并按日期记日志；README 章节可按类型裁剪；话题以相关性为准、上限 20 个 |
 
 ### 15.2 内容性局限
 
@@ -793,7 +800,6 @@ sopbook/
 | 语义级检查 | 检测「同一概念用了两种说法」 |
 | 单语言模式 | 无 `locales/` 结构的扁平仓库直接检查 |
 | 增量检查 | 只检查 git diff 涉及的文件（当前全量扫描，但已够快） |
-| Skill 自动打包 | 改源文件后自动更新 `dist/*.zip` |
 
 ### 15.4 不做什么
 
@@ -809,89 +815,44 @@ sopbook/
 
 ## 十六、更新日志
 
-完整记录见 [CHANGELOG.md](./CHANGELOG.md)（Keep a Changelog 格式，语义化版本）。
+完整记录见 [CHANGELOG.md](./CHANGELOG.md)。**本项目是持续维护的规范手册，版本号固定为 `1.0.0`，不对外发版、不打 tag**；变更按日期记录，不使用语义化版本号。
 
-### `2.1.0`（当前）
+### 2026-12-18（本轮）
 
-**Changed**
+**规范柔性化**
 
-- 版本管理规范引入**双通道模型**：正式版版本号为纯数字 `主.次.修`；预发布版恢复 `-alpha.N` / `-beta.N` / `-rc.N`，原「禁止预发布后缀」条款作废
-- 推送与发布规范的 tag 格式改为纯数字 `MAJOR.MINOR.PATCH`，新增预发布 tag 条款
-- 变更日志规范新增三条：`1.0.0` 小节写功能介绍、每次 release 正文即 CHANGELOG 对应小节原文、预发布条目单列
-- 全仓中英双版 34 份文档统一去除版本示例的 `v` 前缀
+- 版本管理规范引入版本模式选择：发布型项目用语义化版本，高频在线服务可用日历版本，持续维护的文档 / 规范 / 手册可锁定 `1.0.0` 且不发版；原型项目允许从 `0.x` 起编并标注实验性
+- 不发布版本的项目免除版本递增、tag、Release 与按版本迁移指南；变更日志可用按日期分节的记录（`变更日志规范` 第 10 条）
+- `推送与发布规范` 明确：无发布计划的项目可跳过 tag 与 Release Notes，但推送前检查与分支保护仍须执行
+- `README章节规范` 改为标准全量 20 章、可按 `README分类适配指南` 裁剪（省略的章节须写明原因）
+- 话题标签不再强制拉满 20 个：以相关性为准、上限 20 个；全小写改为英文小写说明（`项目命名规范`、`信息采集与模板`、`审核维度矩阵`、`存量项目对齐检查清单`、`README标准模板`、`README章节规范` 中英同步）
 
-**Removed**
+**工具补全**
 
-- 「无后缀原则」「预发布单开仓库」等与双通道模型冲突的旧条款
+- 新增 `package` 子命令，确定性重建 `dist/sopbook-optimize.zip`
+- `check` 新增 `--include-root`，检查根级 `.md` 的断链与未闭合围栏
+- `filenames` 改为索引覆盖检查，不再把本地化文件名误报为缺失
+- CI 增加索引覆盖、根文档、`optimize --fix` 幂等性断言；新增 `cli/test_tools.py`（9 项测试）
+- Skill 文档示例与实际 JSON 输出对齐；重建 Skill 分发包
 
-### `2.0.0`
+**修正**
 
-**Changed（破坏性）**
-
-- 全仓统一为单一 MIT 许可
-- 第三方声明文件统一为 `THIRD-PARTY.md`，对应规范在简体中文与英文两版中更名为 `THIRD-PARTY规范` / `third-party-specification.md`
-- `LICENSE规范` 第 3 节改为「单一许可的文件布局」，「许可决策与确认流程」整节移除
-- `THIRD-PARTY规范` 第 3 节改为「单一许可下的声明方式」
-- `开源合规规范` 第 4 节的许可兼容性改为按根 `LICENSE` 统一判定
-- `存量项目对齐检查清单` F2 改为比对根 `LICENSE` 与 `THIRD-PARTY.md` 声明
-
-### `1.1.0`
-
-**Added**
-
-- 中英双语本地化（`zh-CN`、`en-US`）
-- MCP 服务器，7 个工具
-- 专家包（CodeBuddy 集成）
-- CLI 核心解析单元测试（`cli/test_core.py`）
-- CI Python 版本矩阵：3.8 / 3.10 / 3.12 / 3.13
-
-**Changed**
-
-- `get_spec()` 路径穿越修复：用 `os.path.realpath()` 解析符号链接后再比对
-- `server/discover`：用标准 `serverInfo` 字段替换非标准的 `_meta.io.modelcontextprotocol/serverInfo`
-
-### 本轮（README 规范化 + 缺陷修复）
-
-**Fixed**
-
-- **`has_related()` 语种无关化**：原实现只认「相关文件」与 `Related files`，导致英文版共 **759 处误报**，CI 长期为红。改为结构判定（末节含本地 `.md` 链接）+ 中英双语词根兜底，并补 6 条回归测试
-- **补齐 `THIRD-PARTY.md`**：此前缺失，与本仓库自身 `THIRD-PARTY规范` 第 1 节冲突
-
-**Docs**
-
-- 根 `README.md` / `README.zh-CN.md` 按 20 章规范重写，中英逐章对应
-- 首屏新增实测状态块（138 文档 / 0 问题 / 1902 行代码 / 4 版本全绿）
-- 补齐 §3 核心功能、§5 工程取舍（12 条）、§9 配置、§10 API、§12 性能、§13 安全、§14 兼容性
-- §15 集中列出 7 项已知问题（含本次修复的 759 误报根因）
-
-**校验结果**
-
-```
-check --lang all      → 文档数：138，问题数：0
-xcheck                → 检查篇目：69，问题数：0
-termcheck             → 问题数：0
-optimize              → 计划修复：0
-unittest cli.test_core    → Ran 23 tests ... OK
-unittest mcp.test_server  → Ran 10 tests ... OK
-```
+- 版本号锁定 `1.0.0`：`VERSION`、`cli/config.py`、`expert/.codebuddy-plugin/plugin.json` 与根 README 同步
+- Expert README 移除不存在的注册脚本说明，补包结构
+- 修正根 README 中过期的行数、文件数与模块行数统计，删去重复的 `en-US` 目录树行
 
 ---
 
 ## 十七、后续路线图
 
-**所有条目均为非承诺计划，按实际需要调整，不设交付日期。**
+**所有条目均为非承诺计划，按实际需要调整，不设交付日期，也不对应版本号（版本号固定 `1.0.0`，不发版）。**
 
 | 优先级 | 事项 | 判据 |
 |---|---|---|
-| **高** | 修正 `filenames` 子命令的输出口径 | 不再把「翻译文件名不同」报为缺失；区分「真缺失」与「已翻译」 |
-| **高** | 把根目录 README 纳入自身结构检查 | `check --include-root` 覆盖根 `README*.md` |
-| 中 | Skill 自动打包 | 无（改 `skill/` 后自动重建 `dist/*.zip`） |
-| 中 | `manifest.json` 生成器 | `python3 cli/sopbook.py manifest --out manifest.json` 产出的清单被 MCP 直接消费 |
-| 中 | `optimize --fix` 幂等性断言 | CI 中连续执行两次，第二次 `planned=0` |
+| 中 | `manifest.json` 生成器 | `python3 cli/sopbook.py manifest --out manifest.json` 产出可被 MCP 直接消费的清单 |
 | 低 | 语义级重复检测 | 识别「同一概念两种说法」，误报率需人工抽样可接受 |
 | 低 | 单语言扁平仓库支持 | 无 `locales/` 结构的仓库可直接检查 |
 | 低 | 英文母语审校 | 结构校验通过之外，表达自然度经母语者逐篇确认 |
-| 低 | `CHANGELOG.md` 补实际日期 | `1.1.0` 的 `2024-XX-XX` 填为真实日期 |
 
 **不做的事**
 
@@ -899,6 +860,8 @@ unittest mcp.test_server  → Ran 10 tests ... OK
 - 不做自动翻译（破坏结构指纹）
 - 不做静态站点（保持纯 Markdown 可移植性）
 - 不承诺具体语言新增时间表
+- 不发布版本、不打 tag（本仓库是持续维护手册，版本号固定 `1.0.0`）
+
 
 ---
 
@@ -917,7 +880,7 @@ unittest mcp.test_server  → Ran 10 tests ... OK
 ### 18.2 贡献流程
 
 1. 读 [`贡献指南规范`](./locales/zh-CN/贡献指南规范.md) 与 [`硬规则`](./locales/zh-CN/硬规则.md)。
-2. 改规范：在 `locales/zh-CN/` 下修改母版，然后同步全部 11 种译语种。
+2. 改规范：在 `locales/zh-CN/` 下修改母版，然后同步 `locales/en-US/` 英文版。
 3. 改代码：跑全部门禁。
 
 ```bash
@@ -947,7 +910,7 @@ python3 -m unittest discover -s mcp -p 'test_*.py' -v
 
 | 文件 | 作用 |
 |---|---|
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 参与方式、分支模型、提交格式、六条门禁命令与 PR 自查表 |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 参与方式、分支模型、提交格式、七条门禁命令与 PR 自查表 |
 | [`SECURITY.md`](./SECURITY.md) | 支持版本、私有上报入口、**攻击面界定**（哪些属于、哪些不属于安全问题） |
 | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 承诺、期望行为、四级处置与举报渠道 |
 
@@ -998,7 +961,7 @@ Copyright © 2026 ntars. Licensed under MIT.
 
 ### 20.4 免责
 
-规范内容按「现状」提供参考，**不构成法律意见或专业咨询**。使用前应自行评估适用性并验证结果。中文免责声明见 [`locales/zh-CN/免责声明.md`](./locales/zh-CN/免责声明.md)，其余 11 种语言目录内提供对应译本。
+规范内容按「现状」提供参考，**不构成法律意见或专业咨询**。使用前应自行评估适用性并验证结果。中文免责声明见 [`locales/zh-CN/免责声明.md`](./locales/zh-CN/免责声明.md)，英文版见 [`locales/en-US/disclaimer.md`](./locales/en-US/disclaimer.md)。
 
 ### 20.5 一致性要求（自查）
 
@@ -1025,7 +988,7 @@ Copyright © 2026 ntars. Licensed under MIT.
 - 规范选用指南（先读这篇定裁剪范围）：[`locales/zh-CN/规范选用指南.md`](./locales/zh-CN/规范选用指南.md)
 - 生命周期映射表（按阶段定位规范）：[`locales/zh-CN/生命周期映射表.md`](./locales/zh-CN/生命周期映射表.md)
 - README 20 章标准模板：[`locales/zh-CN/README标准模板.md`](./locales/zh-CN/README标准模板.md)
-- 参与贡献（分支、提交、六条门禁、PR 自查）：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- 参与贡献（分支、提交、七条门禁、PR 自查）：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
 - 安全漏洞私有上报与攻击面界定：[`SECURITY.md`](./SECURITY.md)
 - 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)

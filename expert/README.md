@@ -26,22 +26,22 @@ Agent 型（单个 AI 专家）
 - 尺寸：512×512 px
 - 大小：单张不超过 500KB
 
+## 包结构
+
+```
+expert/
+├── .codebuddy-plugin/plugin.json   # 插件元数据（名称、版本 1.0.0、分类、入口）
+├── agents/sopbook-docs-optimizer.md # 专家指令
+├── avatars/expert.png               # 头像
+└── README.md
+```
+
 ## 安装
 
-将专家包目录放到专家目录下：
-
-```
-~/.workbuddy/plugins/marketplaces/my-experts/plugins/sopbook-docs-optimizer/
-```
-
-然后运行注册命令使其可见：
-
-```bash
-python3 scripts/register_expert.py <expert-dir>
-```
+将 `expert/` 目录整体复制到宿主 Expert 插件目录即可，元数据以 `.codebuddy-plugin/plugin.json` 为准；本仓库不提供额外的注册脚本，若宿主平台要求打包上传，按下节命令生成压缩包。
 
 ## 打包分享
 
 ```bash
-zip -r sopbook-docs-optimizer.zip sopbook-docs-optimizer/
+zip -r sopbook-docs-optimizer.zip expert/
 ```

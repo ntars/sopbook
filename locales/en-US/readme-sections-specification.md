@@ -1,14 +1,14 @@
 # README Sections Specification
 
-> What this file solves: Defines the 20 sections that the README of each language directory must contain, what each section must include and must not contain, and the standard format for the copyright line.
+> What this file solves: Defines the standard section structure (20 sections in full, trimmable by project type) for the README of each language directory, what each section must include and must not contain, and the standard format for the copyright line.
 
 ## 1. General Section Requirements
 
-All of the following 20 sections must be present, in a fixed order, with a one-to-one correspondence across language versions.
+The full standard is the following 20 sections, in a fixed order, with a one-to-one correspondence across language versions; trim by project type per the [README Category Adaptation Guide](./readme-category-adaptation-guide.md): state in the README why a section is omitted, and never reorder applicable sections.
 
 | No. | Section | Must Include | Must Not Contain |
 | --- | --- | --- | --- |
-| 1 | Project name and positioning | Project name, repository description (bilingual merged format `primary language \| secondary language`, primary language first), topics (all 20, English only), one-sentence positioning, language switch links, current version, maintenance status | Vague adjectives; repository description exceeding 120 characters; mixed capitalization or non-English words in topics |
+| 1 | Project name and positioning | Project name, repository description (bilingual merged format `primary language \| secondary language`, primary language first), topics (lowercase English, chosen by relevance, up to 20), one-sentence positioning, language switch links, current version, maintenance status | Vague adjectives; repository description exceeding 120 characters; non-English words or irrelevant padding in topics |
 | 2 | Project introduction | Background, problem to be solved, core approach, applicable scenarios, inapplicable scenarios, and separately listed advantages and limitations (limitations must include scope of impact and workaround) | A single passing sentence; listing advantages but not limitations |
 | 3 | Core features | Feature items grouped by module, each including a trigger condition and result | Only listing feature names |
 | 4 | Key features | Expanded according to the structure in the [Features and Engineering Trade-offs Writing Guide](./features-and-engineering-tradeoffs-guide.md) | Praise without evidence |
@@ -23,7 +23,7 @@ All of the following 20 sections must be present, in a fixed order, with a one-t
 | 13 | Security and privacy | Data collection and storage, transmission encryption, permission model, vulnerability reporting channel, known risks | Promises of absolute security |
 | 14 | Compatibility | Operating system, runtime, browser, database version matrix, explicitly stating unsupported items | Vague wording |
 | 15 | Known issues and limitations | Known issues (description, scope of impact, temporary workaround, tracking link), current limitations, list of unimplemented features (feature, reason for non-implementation, planned status) | Concealing serious defects; writing unimplemented features as implemented |
-| 16 | Changelog | Follows the Keep a Changelog structure, version numbers follow semantic versioning | Entries without dates |
+| 16 | Changelog | Follows the Keep a Changelog structure; released projects use semantic versioning, projects without releases may record changes by date | Entries without dates |
 | 17 | Future roadmap | Planned items, status, target version, marked "non-commitment" | Promising delivery dates |
 | 18 | Contributing | Development environment setup, branch model, commit specification, PR requirements, code of conduct, issue templates | Only writing "PRs are welcome" |
 | 19 | Copyright and license | Copyright line, license name, SPDX identifier, location of full license text | Missing copyright holder |

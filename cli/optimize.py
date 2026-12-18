@@ -178,11 +178,15 @@ def print_report(report, as_json):
             print(f"{row['code']}\t{row['status']}\t{row['language']}")
     elif kind == "filenames":
         if report["issues"]:
-            print(f"跨语种文件名不一致：{len(report['languages'])} 个语言目录")
+            print(f"索引覆盖不一致：{len(report['languages'])} 个语言目录")
             for item in report["issues"]:
                 print(f"- {item['file']}：{item['detail']}")
         else:
-            print("跨语种文件名一致。")
+            print("索引覆盖一致。")
+    elif kind == "package":
+        print(f"已生成 {report['out']}（{len(report['files'])} 个文件，{report['bytes']} 字节）")
+        for name in report["files"]:
+            print(f"- {name}")
     else:
         raise ValueError(f"未知报告类型：{kind}")
 
