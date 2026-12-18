@@ -6,7 +6,7 @@
 
 > **仓库描述 / Description**
 >
-> `sopbook：工程 SOP 手册——68 篇 SOP 讲清「项目如何做完」，覆盖全生命周期，中英双语，附零依赖 CLI、MCP 服务器与 Skill。 | sopbook: an engineering SOP handbook — how to finish a project in 68 lifecycle SOPs, Chinese and English, with a zero-dependency CLI, MCP server and Skill.`
+> `sopbook: an engineering SOP handbook — how to finish a project in 68 lifecycle SOPs, Chinese and English, with a zero-dependency CLI, MCP server and Skill. | sopbook：工程 SOP 手册——68 篇 SOP 讲清「项目如何做完」，覆盖全生命周期，中英双语，附零依赖 CLI、MCP 服务器与 Skill。`
 >
 > **话题标签 / Topics**（20 个，仅英文）
 >
