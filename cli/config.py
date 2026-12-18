@@ -40,7 +40,7 @@ TERM_STEMS = {}
 
 # P2-#19: 版本号 — CLI、MCP server、SKILL.md 共享此值。
 # 更新规则：每次发布时同步修改此处，并在 CHANGELOG.md 中记录变更。
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 
 # MCP 协议版本（与 server/discover 的 supportedVersions 一致）。
 PROTOCOL_VERSION = "2026-07-28"

@@ -17,13 +17,13 @@
 ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-> **Current status (must read)**: `2.0.0`.
+> **Current status (must read)**: `2.1.0`.
 >
 > | Item | Measured value |
 > |---|---|
-> | Language editions | **12**, each with 68 specifications + 1 index page = 69 `.md` files |
-> | Total specification documents | **138** `.md` files (2 × 69), **15489** lines |
-> | Code | `cli/` + `mcp/` = **1902** lines of Python, **zero third-party dependencies** |
+> | Language editions | **2** (Simplified Chinese, English), each with 68 specifications + 1 index page = 69 `.md` files |
+> | Total specification documents | **138** `.md` files (2 × 69), **15537** lines |
+> | Code | `cli/` + `mcp/` = **1890** lines of Python, **zero third-party dependencies** |
 > | Structural check | `check --lang all` → **138 documents / 0 issues** |
 > | Cross-language consistency | `xcheck` → **69 items / 0 issues** |
 > | Glossary matrix | `termcheck` → **0 issues** |
@@ -48,7 +48,7 @@
 
 **One-line positioning**: a specification set you can hand to a team as its working handbook — and it is itself a compliant sample of that same specification set.
 
-**Current version**: `1.1.0` ([`CHANGELOG.md`](./CHANGELOG.md)) ｜ **Maintenance**: active, Chinese and English delivered ｜ **Default branch**: `main` ｜ **License**: MIT
+**Current version**: `2.1.0` ([`CHANGELOG.md`](./CHANGELOG.md)) ｜ **Maintenance**: active, Chinese and English delivered ｜ **Default branch**: `main` ｜ **License**: MIT
 
 ### 1.1 About the name
 
@@ -812,12 +812,25 @@ See §6.4. **Minimum 3.8, verified in CI.**
 
 The full record is in [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog format, semantic versioning).
 
-### `2.0.0` (current)
+### `2.1.0` (current)
+
+**Changed**
+
+- The version-management specification introduces a **two-channel model**: stable releases use plain `MAJOR.MINOR.PATCH`; prereleases restore `-alpha.N` / `-beta.N` / `-rc.N`, and the former "no prerelease suffix" clause is withdrawn
+- The push-and-release specification's tag format becomes plain `MAJOR.MINOR.PATCH`, with a new clause for prerelease tags
+- The changelog specification adds three rules: the `1.0.0` section describes features rather than fixes; each release body is the matching CHANGELOG section verbatim; prerelease entries are listed separately
+- All 34 Chinese and English documents drop the `v` prefix from version examples
+
+**Removed**
+
+- The "no suffix" principle and "prereleases live in a separate repository" clause, both in conflict with the two-channel model
+
+### `2.0.0`
 
 **Changed (breaking)**
 
 - The whole repository is now under a single MIT licence; layered licensing is no longer supported
-- The third-party statement file is renamed from `THIRD-PARTY.md` to `THIRD-PARTY.md`; the matching specification is renamed in all 12 locales to `THIRD-PARTY规范` / `THIRD-PARTY規範` / `THIRD-PARTY-규범` / `third-party-specification.md`
+- The third-party statement file is standardised as `THIRD-PARTY.md`; the matching specification is renamed in the Chinese and English editions to `THIRD-PARTY规范` / `third-party-specification.md`
 - `LICENSE specification` section 3 becomes "file layout for a single licence"; the former "layered decision and confirmation workflow" section is removed
 - `THIRD-PARTY specification` section 3 becomes "declaring a single licence"
 - `Open source compliance specification` section 4 now judges compatibility against the root `LICENSE` only

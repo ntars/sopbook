@@ -17,13 +17,13 @@
 ![许可证](https://img.shields.io/badge/许可证-MIT-blue?style=flat-square)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-> **当前状态（必须读）**：`2.0.0`。
+> **当前状态（必须读）**：`2.1.0`。
 >
 > | 项 | 实测值 |
 > |---|---|
-> | 语言版本 | **12**，每种 68 篇规范 + 1 个索引页 = 69 个 `.md` |
-> | 规范文档总量 | **138** 个 `.md`（2 × 69），**15489** 行 |
-> | 代码 | `cli/` + `mcp/` 共 **1902** 行 Python，**零第三方依赖** |
+> | 语言版本 | **2**（简体中文、英文），每种 68 篇规范 + 1 个索引页 = 69 个 `.md` |
+> | 规范文档总量 | **138** 个 `.md`（2 × 69），**15537** 行 |
+> | 代码 | `cli/` + `mcp/` 共 **1890** 行 Python，**零第三方依赖** |
 > | 结构校验 | `check --lang all` → **138 文档 / 0 问题** |
 > | 跨语种一致性 | `xcheck` → **69 篇目 / 0 问题** |
 > | 术语矩阵 | `termcheck` → **0 问题** |
@@ -48,7 +48,7 @@
 
 **一句话定位**：一份可以直接拿来当「团队作业指导书」用的规范集，同时自己就是这套规范的合格样本。
 
-**当前版本**：`1.1.0`（`CHANGELOG.md`）｜**维护状态**：活跃，中英双语｜**默认分支**：`main`｜**许可**：MIT
+**当前版本**：`2.1.0`（`CHANGELOG.md`）｜**维护状态**：活跃，中英双语｜**默认分支**：`main`｜**许可**：MIT
 
 ### 1.1 名字
 
@@ -811,12 +811,25 @@ sopbook/
 
 完整记录见 [CHANGELOG.md](./CHANGELOG.md)（Keep a Changelog 格式，语义化版本）。
 
-### `2.0.0`（当前）
+### `2.1.0`（当前）
+
+**Changed**
+
+- 版本管理规范引入**双通道模型**：正式版版本号为纯数字 `主.次.修`；预发布版恢复 `-alpha.N` / `-beta.N` / `-rc.N`，原「禁止预发布后缀」条款作废
+- 推送与发布规范的 tag 格式改为纯数字 `MAJOR.MINOR.PATCH`，新增预发布 tag 条款
+- 变更日志规范新增三条：`1.0.0` 小节写功能介绍、每次 release 正文即 CHANGELOG 对应小节原文、预发布条目单列
+- 全仓中英双版 34 份文档统一去除版本示例的 `v` 前缀
+
+**Removed**
+
+- 「无后缀原则」「预发布单开仓库」等与双通道模型冲突的旧条款
+
+### `2.0.0`
 
 **Changed（破坏性）**
 
 - 全仓统一为单一 MIT 许可
-- 第三方声明文件由 `THIRD-PARTY.md` 更名为 `THIRD-PARTY.md`，对应规范在 12 个语种中更名为 `THIRD-PARTY规范` / `THIRD-PARTY規範` / `THIRD-PARTY-규범` / `third-party-specification.md`
+- 第三方声明文件统一为 `THIRD-PARTY.md`，对应规范在简体中文与英文两版中更名为 `THIRD-PARTY规范` / `third-party-specification.md`
 - `LICENSE规范` 第 3 节改为「单一许可的文件布局」，「许可决策与确认流程」整节移除
 - `THIRD-PARTY规范` 第 3 节改为「单一许可下的声明方式」
 - `开源合规规范` 第 4 节的许可兼容性改为按根 `LICENSE` 统一判定
