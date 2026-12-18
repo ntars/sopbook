@@ -73,7 +73,7 @@ This command lists the file differences between remote and local. For files that
 
 ```bash
 git add -A
-git commit -m "docs: 重建项目文档（README、README_EN、THIRD-PARTY.md）"
+git commit -m "docs: 重建项目文档（README、README.zh-CN.md、THIRD-PARTY.md）"
 git push --force-with-lease origin {{分支名}}
 ```
 

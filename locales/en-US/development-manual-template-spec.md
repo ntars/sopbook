@@ -127,7 +127,7 @@ While filling in the manual, follow these rules:
 1. Eliminate every vague word; give a precise value or a decision rule for every instance.
 2. Design decisions go into the design notes, including the rationale for choices and rejected alternatives, for user review; they are not injected into the local model.
 3. Instructions for the local model are written assuming "it knows nothing about the project background"; all premises are spelled out explicitly.
-4. Compliance baseline: mark licenses that are unclear as "pending confirmation"; mark strong-copyleft solutions with a notice of derivative obligations; modified open-source code retains its original copyright and a modification note; adopted items must keep README, README_EN, THIRD-PARTY.md, and LICENSE in sync, with the sync written as an explicit step and acceptance content of the corresponding task card.
+4. Compliance baseline: mark licenses that are unclear as "pending confirmation"; mark strong-copyleft solutions with a notice of derivative obligations; modified open-source code retains its original copyright and a modification note; adopted items must keep README (including all language versions, e.g. README.zh-CN.md), THIRD-PARTY.md, and LICENSE in sync, with the sync written as an explicit step and acceptance content of the corresponding task card.
 5. Documentation format rules reference the corresponding specifications in this repository; do not copy specification text into the manual.
 
 ## 10. Phase Status and Working Window

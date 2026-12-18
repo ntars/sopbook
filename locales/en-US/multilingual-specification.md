@@ -6,7 +6,7 @@
 
 1. The `README.md` in the repository root serves only as the project front page and language navigation, and does not carry the body text of specific specifications.
 2. Specific specifications are laid out flat in `locales/<language-code>/` directories by language code, for example `locales/zh-CN/角色与职责.md` and `locales/en-US/roles-and-responsibilities.md`.
-3. Language codes follow the BCP 47 style, for example `zh-CN`, `en-US`, `ja-JP`, `ko-KR`; the language code appears only in the directory name and is never embedded in file names.
+3. Language codes follow the BCP 47 style, for example `zh-CN`, `en-US`, `ja-JP`, `ko-KR`; specification file names carry no language code, and other-language versions of the root README follow Section 5.
 4. **File names must use the language itself**: the Chinese directory uses Chinese file names (`角色与职责.md`), the English directory uses lowercase hyphenated English file names (`roles-and-responsibilities.md`), and other languages follow the same rule; Chinese file names must not be reused in non-Chinese directories.
 5. File names across language directories are not required to match character by character, but they must map one to one: the same specification has the same responsibility in every language directory, and the mapping is recorded in the `paths` field of the manifest (see [Machine-Readable Metadata Specification](./machine-readable-metadata-specification.md)).
 6. Simplified Chinese and English are the first completed versions; other languages are marked "to be supplemented" or "completed" in the language table of the root `README.md`, and languages without an established directory must not provide empty links.
@@ -34,6 +34,13 @@
 1. THIRD-PARTY.md is provided in Chinese by default; legal text involving original license text, copyright notices, and disclaimers retains the original English text and is neither translated nor rewritten.
 2. Legal text requiring Chinese-English comparison must display the original and the translation side by side, marked "the translation is for reference only; the original text prevails".
 3. The language handling of legal text is in the [THIRD-PARTY.md Specification](./third-party-specification.md) and the [Disclaimer](./disclaimer.md).
+
+## 5. Multilingual Versions of the Root README
+
+1. The primary-language version uses `README.md`; the primary language is determined by the project's main audience and distribution context, and may differ from the translation master language.
+2. Other language versions use `README.<language-code>.md`, with the language code in BCP 47 form, for example `README.zh-CN.md` for Simplified Chinese and `README.en.md` for English.
+3. The first line of each language version must provide switch links to the other language versions, with link text in the target language's endonym.
+4. Root README file naming, switch-link order and repository-description order follow one rule: primary language first, other languages after.
 
 ## Related Files
 

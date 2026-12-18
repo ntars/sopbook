@@ -22,7 +22,7 @@
 > | Item | Measured value |
 > |---|---|
 > | Language editions | **2** (Simplified Chinese, English), each with 68 specifications + 1 index page = 69 `.md` files |
-> | Total specification documents | **138** `.md` files (2 × 69), **15537** lines |
+> | Total specification documents | **138** `.md` files (2 × 69), **15553** lines |
 > | Code | `cli/` + `mcp/` = **1890** lines of Python, **zero third-party dependencies** |
 > | Structural check | `check --lang all` → **138 documents / 0 issues** |
 > | Cross-language consistency | `xcheck` → **69 items / 0 issues** |

@@ -37,6 +37,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `cli/config.py`：默认语种回落值改为 `zh-CN` / `en-US`；`TERM_STEMS` 清空（中英均无变格），机制保留
 - 删除 `references/rtl-devanagari-guide.md`（仅服务阿拉伯语与印地语，这两种语言已移除）
 - 术语矩阵收敛为两行；README 双语版的语言表、目录树、文档计数（138 篇 / 15489 行）同步更新
+- 仓库名大小写规则由「全小写」改为「小写优先」：默认全小写，品牌名或既有缩写确需大写时须在 README 说明并保持全仓库一致（`项目命名规范`、`信息采集与模板`、`存量项目对齐检查清单` 同步）
+- 仓库描述不再定死「国家语言在前、英文在后」：按项目主语言决定先后（主语言在前），超限时优先压缩第二语言版本；`项目命名规范`、`信息采集与模板`、`README章节规范`、`审核维度矩阵`、`开源推广规范` 同步
+- README 语言版本命名不再定死「中文 `README.md` + `README_EN.md`」：主语言用 `README.md`，其他语言用 `README.<BCP 47 语言码>.md`（如 `README.zh-CN.md`、`README.en.md`）；`存量项目对齐检查清单` B1–B3 改写，`多语言规范` 新增第 5 节，`推送与发布规范`、`开发手册模板规范` 示例同步
+- `README标准模板` 的仓库描述占位符改为 `{{仓库描述主语言}}` / `{{仓库描述第二语言}}`，语言切换链接示例改为根目录文件名写法；全文中英两版同步（138 篇 / 15553 行）
 
 ### Added
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` at the repository root — previously the README's chapter 18 only pointed at the templates under `locales/`, so the set had no self-compliant instance of its own three community files

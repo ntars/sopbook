@@ -54,7 +54,7 @@
   [![version](https://img.shields.io/badge/version-{{VERSION}}-blue?style=flat-square)]({{RELEASE_URL}})
   [![license](https://img.shields.io/badge/license-{{LICENSE_SPDX}}-blue?style=flat-square)](./LICENSE)
 
-  **仓库描述**：【{{仓库描述中文}} | {{REPO_DESCRIPTION_EN}}】
+  **仓库描述**：【{{仓库描述主语言}} | {{仓库描述第二语言}}】
 
   **话题标签**：{{TOPICS}}
 
@@ -407,11 +407,11 @@ Copyright © {{年份}} {{著作权人}}. Licensed under {{SPDX 标识符}}.
 | `{{VERSION}}` | 当前版本号 | `1.2.0` | 否 |
 | `{{LICENSE_SPDX}}` | 许可证 SPDX 标识 | `MIT` | 是 |
 | `{{RELEASE_URL}}` | 发布页 URL | GitHub Releases 链接 | 否 |
-| `{{仓库描述中文}}` | 仓库描述中文部分，≤120 字符 | `轻量级 Go 命令行 JSON 处理工具` | 是 |
-| `{{REPO_DESCRIPTION_EN}}` | 仓库描述英文部分，≤120 字符 | `A lightweight Go CLI for JSON processing` | 是 |
+| `{{仓库描述主语言}}` | 仓库描述主语言版本，≤120 字符 | `轻量级 Go 命令行 JSON 处理工具` | 是 |
+| `{{仓库描述第二语言}}` | 仓库描述第二语言版本，≤120 字符 | `A lightweight Go CLI for JSON processing` | 是 |
 | `{{TOPICS}}` | 话题标签，拉满 20 个小写英文词，用 `-` 连接 | `go cli json command-line developer-tools` | 否 |
 | `{{一句话定位}}` | 一句话说明项目是什么、给谁用、解决什么问题 | `轻量级的 Go 命令行 JSON 处理工具` | 是 |
-| `{{语言切换链接}}` | 多语言版本切换链接 | 链接文本 `English`，目标路径按实际语言目录填写，如 `../en-US/README.md` | 否 |
+| `{{语言切换链接}}` | 多语言版本切换链接 | 链接文本用目标语言自称，目标路径按实际文件名填写，如 `./README.zh-CN.md`、`./README.en.md` | 否 |
 | `{{背景}}` | 项目产生的原因与要解决的问题 | 依项目而定 | 是 |
 | `{{核心思路}}` | 采用的关键方法或设计取舍 | 依项目而定 | 是 |
 | `{{适用场景一}}` / `{{适用场景二}}` | 适合使用的情况 | `需要快速处理小型 JSON 文件` | 是 |
@@ -518,8 +518,8 @@ Copyright © {{年份}} {{著作权人}}. Licensed under {{SPDX 标识符}}.
 ## 6. 交付前自检清单
 
 - [ ] 无残留 `{{...}}` 占位符。
-- [ ] 首屏含仓库描述【中文 | 英文】与话题标签，两者与仓库元数据一致。
-- [ ] 仓库描述中文与英文各不超过 120 字符。
+- [ ] 首屏含仓库描述【主语言 | 第二语言】与话题标签，两者与仓库元数据一致。
+- [ ] 仓库描述两种语言各不超过 120 字符。
 - [ ] 话题标签拉满 20 个，全小写英文，用 `-` 连接。
 - [ ] 一句话定位含品类词，中文不超过 60 字、英文不超过 25 词。
 - [ ] 核心特性每条含五段结构且有可复核证据。

@@ -17,21 +17,21 @@ Run the groups in order: metadata, structure, then release. Do not start the nex
 
 | ID | Check | Method | Pass criteria |
 | --- | --- | --- | --- |
-| A1 | Repository name | Compare against the naming formulas and character set | Lowercase kebab-case, 2–25 characters, no version or filler words |
-| A2 | Bilingual merged description | Read the About section or `gh repo view --json description` | `national language \| English` with one space on each side of the pipe |
-| A3 | Description length | Count characters per language | At most 120 characters each, 350 in total |
+| A1 | Repository name | Compare against the naming formulas and character set | Lowercase preferred (all lowercase by default, exceptions stated), kebab-case, 2–25 characters, no version or filler words |
+| A2 | Bilingual merged description | Read the About section or `gh repo view --json description` | primary language first, secondary language second (`primary language \| secondary language`), with one space on each side of the pipe |
+| A3 | Description length | Count characters for the primary and secondary languages separately | At most 120 characters each, 350 in total |
 | A4 | Topics count and language | `gh repo view --json repositoryTopics` | Exactly 20, English only, lowercase, hyphenated |
 | A5 | Topic coverage | Check the five categories: language, domain, form, ecosystem, scenario | All five covered, none contradicting the stack |
 
-When the limit is exceeded, compress the English version first, then the Chinese one; delete modifiers and repeated qualifiers before merging synonymous phrasing.
+When the limit is exceeded, compress the secondary-language version first, then the primary one; delete modifiers and repeated qualifiers before merging synonymous phrasing.
 
 ### 2.2 File naming (see [Multilingual Specification](./multilingual-specification.md))
 
 | ID | Check | Method | Pass criteria |
 | --- | --- | --- | --- |
-| B1 | Primary README names | List the directory | `README.md` for Chinese, `README_EN.md` for English |
-| B2 | Other languages | List the directory | `README_<UPPERCASE LANGUAGE>.md`, e.g. `README_JA.md` |
-| B3 | No legacy names | Search the repository | No `README.en.md` or `README.ja.md` remains |
+| B1 | Primary README names | List the directory | The primary language uses `README.md`; other languages use `README.<language-code>.md`, e.g. `README.zh-CN.md` |
+| B2 | Other languages | List the directory | `README.<BCP 47 language-code>.md`, e.g. `README.zh-CN.md`, `README.en.md`; no underscore-uppercase form |
+| B3 | No legacy names | Search the repository | No underscore-uppercase legacy names such as `README_EN.md` or `README_ZH.md` remain, and no region-less forms such as `README.zh.md` |
 | B4 | References updated | Search for old names | Navigation links, tree examples and script allow-lists updated |
 | B5 | Language switch | Open the first line of each version | Every version can switch to all the others |
 

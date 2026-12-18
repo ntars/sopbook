@@ -6,8 +6,8 @@
 
 | Rule | Requirement | Counterexample |
 | --- | --- | --- |
-| Character set | Only `a-z`, `0-9`, `-` | `My_Proj`, `我的项目` |
-| Case | All lowercase | `MyProject` |
+| Character set | Only English letters, `0-9`, `-` (uppercase handled as an exception in the Case row) | `My_Proj`, `我的项目` |
+| Case | Lowercase preferred: all-lowercase by default; uppercase may be kept only when a brand name or established abbreviation genuinely requires it, with a note in the README and consistent use across the repository | `MyProject` (no stated reason) |
 | Word splitting | kebab-case, joined with `-` | `myproject`, `my_project` |
 | Length | 2–25 characters | An excessively long concatenated name |
 | Ending | A noun or ending with a morphological suffix | Ending with `-project`, `-test` |
@@ -35,7 +35,7 @@
 2. Take the core noun + form from that sentence and apply any formula from section 2.
 3. Generate 3 candidates and check each for name collisions.
 4. Choose the one that is most understandable without reading the README.
-5. Do not write the Chinese name into the repository name; place it after the first-line title in the README.
+5. Do not write a non-ASCII display name into the repository name; place it after the first-line title in the README.
 
 ## 5. Accompanying Metadata
 
@@ -44,14 +44,15 @@
 - Shares the same origin as the repository name and states three things: what it is (delivery form), for whom (target audience), and what it yields (a verifiable result). A description missing any of the three is incomplete.
 - State the scope of applicability: when a specification, template or framework project applies to any technology stack, say "universal" or "stack-agnostic" outright, so readers can judge whether it fits instead of guessing.
 - Numbers must be reproducible: specification, language and feature counts must match the repository and be reproducible from files or commands; unimplemented capabilities must not appear in the description — planned work belongs in the README roadmap.
-- Bilingual merged format: `national language | English` — write the national-language version first, then a half-width vertical bar with one space on each side, then the English version. Example for a Chinese project:
+- Bilingual merged format: the primary-language version comes first and the other language second, separated by a half-width vertical bar with one space on each side. The primary language is determined by the project's main audience and distribution context, and may differ from the translation master language. Examples (first: Chinese as primary language; second: English as primary language):
 
 ```text
 轻量级 Go 命令行 JSON 处理工具 | A lightweight Go CLI for JSON processing
+A lightweight Go CLI for JSON processing | 轻量级 Go 命令行 JSON 处理工具
 ```
 
-- Length: the national language and English versions are each no more than 120 characters, with a combined total of no more than 350 characters (GitHub limit).
-- Trade-off when the combined total exceeds the limit: compress the English version first rather than the national-language version — Chinese carries higher information density, so trimming it loses more meaning; when compressing, first drop modifiers and repeated qualifiers, then merge synonymous phrasing, and finally keep an intact subject–predicate structure in both language versions.
+- Length: the two language versions are each no more than 120 characters, with a combined total of no more than 350 characters (GitHub limit).
+- Trade-off when the combined total exceeds the limit: compress the secondary-language version first and the primary-language version last — the primary language serves the main audience, so trimming it loses more; when compressing, first drop modifiers and repeated qualifiers, then merge synonymous phrasing, and finally keep an intact subject–predicate structure in both language versions.
 - No line breaks, Markdown syntax, or emoji; end-of-sentence punctuation style must be consistent across the two languages (either always or never).
 - Three places must agree: the "Repository Information" block at the top of the README, the repository About field, and the opening section of each language edition. Change one and update the rest with it; verify with `gh repo view --json description`.
 
