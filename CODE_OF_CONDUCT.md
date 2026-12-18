@@ -50,7 +50,7 @@
 
 ## 相关文件
 
-- 本仓库对外说明：[`README.md`](./README.md)、[`README_EN.md`](./README_EN.md)
+- 本仓库对外说明：[`README.md`](./README.md)、[`README.zh-CN.md`](./README.zh-CN.md)
 - 贡献流程：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
 - 安全漏洞上报：[`SECURITY.md`](./SECURITY.md)
 - 行为准则的规则依据：[`locales/zh-CN/行为准则规范.md`](./locales/zh-CN/行为准则规范.md)

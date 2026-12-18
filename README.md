@@ -1,1032 +1,1033 @@
-# sopbook（工程 SOP 手册）
+# sopbook (Engineering SOP Handbook)
 
-[English](./README_EN.md) | **简体中文**
+**English** | [简体中文](./README.zh-CN.md)
 
-**一套与技术栈无关的工程 SOP 手册：从立项、需求、架构、开发、测试、部署到运维迭代，68 篇 SOP 分门别类、按需查阅，提供简体中文与英文两套。附带零依赖 CLI、MCP 服务器、Skill 与专家包四种程序化接入方式。它是一份可裁剪的作业手册，不是唯一标准——每个团队可以按自己的情况取舍、改写。**
+**A stack-agnostic engineering SOP handbook: 68 SOPs covering the entire project lifecycle — initiation, requirements, architecture, development, testing, deployment, operations, iteration — classified for on-demand reference, in Chinese and English editions. Ships with four zero-dependency programmatic adapters: CLI, MCP server, Skill, and Expert package. It is a handbook to adapt, not a single standard — every team may keep, change or drop what does not fit.**
 
-> **仓库描述 / Description**
+> **Repository Description**
 >
 > `sopbook：工程 SOP 手册——68 篇 SOP 讲清「项目如何做完」，覆盖全生命周期，中英双语，附零依赖 CLI、MCP 服务器与 Skill。 | sopbook: an engineering SOP handbook — how to finish a project in 68 lifecycle SOPs, Chinese and English, with a zero-dependency CLI, MCP server and Skill.`
 >
-> **话题标签 / Topics**（20 个，仅英文）
+> **Topics** (20, English only)
 >
 > `ai-agents`、`ai-coding`、`cli`、`code-review`、`documentation`、`engineering-standards`、`github`、`markdown`、`mcp`、`mcp-server`、`multilingual`、`open-source`、`project-management`、`python`、`readme`、`sdlc`、`software-development`、`sop`、`specification`、`templates`
 
 ![CI](https://github.com/ntars/sopbook/actions/workflows/ci.yml/badge.svg)
-![状态](https://img.shields.io/badge/status-中英双语已交付-brightgreen?style=flat-square)
-![许可证](https://img.shields.io/badge/许可证-MIT-blue?style=flat-square)
+![Status](https://img.shields.io/badge/status-Chinese%20and%20English%20delivered-brightgreen?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 
-> **当前状态（必须读）**：`2.1.0`。
+> **Current status (must read)**: `2.1.0`.
 >
-> | 项 | 实测值 |
+> | Item | Measured value |
 > |---|---|
-> | 语言版本 | **2**（简体中文、英文），每种 68 篇规范 + 1 个索引页 = 69 个 `.md` |
-> | 规范文档总量 | **138** 个 `.md`（2 × 69），**15537** 行 |
-> | 代码 | `cli/` + `mcp/` 共 **1890** 行 Python，**零第三方依赖** |
-> | 结构校验 | `check --lang all` → **138 文档 / 0 问题** |
-> | 跨语种一致性 | `xcheck` → **69 篇目 / 0 问题** |
-> | 术语矩阵 | `termcheck` → **0 问题** |
-> | 自动修复余量 | `optimize` → **计划修复 0** |
-> | CI | 4 个 Python 版本（3.8 / 3.10 / 3.12 / 3.13）全绿 |
+> | Language editions | **2** (Simplified Chinese, English), each with 68 specifications + 1 index page = 69 `.md` files |
+> | Total specification documents | **138** `.md` files (2 × 69), **15537** lines |
+> | Code | `cli/` + `mcp/` = **1890** lines of Python, **zero third-party dependencies** |
+> | Structural check | `check --lang all` → **138 documents / 0 issues** |
+> | Cross-language consistency | `xcheck` → **69 items / 0 issues** |
+> | Glossary matrix | `termcheck` → **0 issues** |
+> | Auto-fix backlog | `optimize` → **planned fixes 0** |
+> | CI | 4 Python versions (3.8 / 3.10 / 3.12 / 3.13) all green |
 >
-> **本仓库是这套规范集的第一个实现案例**：本 README 与 `locales/`、`cli/`、`mcp/`、`skill/`、`expert/` 下的全部文档均按本规范集编写，并通过其结构校验。
+> **This repository is the first implementation case of its own specification set**: this README and every document under `locales/`, `cli/`, `mcp/`, `skill/`, and `expert/` are written according to this specification set and pass its structural checks.
 
 ---
 
-## 一、项目名称与定位
+## 1. Project Name and Positioning
 
-**是什么**：一套**关于「项目如何做完」的书面规范**，不是一个框架，不是一组代码模板，也不是一个代码检查器。它把软件项目的全生命周期切成 68 个可独立查阅的规范条目，每条讲清「这一环要产出什么、字段有哪些、填错的典型样子是什么」。
+**What it is**: a set of **written specifications about "how to finish a project"**. It is not a framework, not a set of code templates, and not a code linter. It cuts the software project lifecycle into 68 independently consultable specification entries; each entry states what this stage must produce, which fields are required, and what getting it wrong typically looks like.
 
-| 维度 | 定位 |
+| Dimension | Positioning |
 |---|---|
-| **对象** | 软件项目的工程过程本身：立项、需求、架构、开发、测试、部署、运维、迭代 |
-| **形态** | 68 篇独立 Markdown，按七大域导航，按需取用，不要求通读 |
-| **技术栈** | **无关**。不假设任何语言、框架、部署形态 |
-| **不产出** | 不生成代码，不替代团队决策，不构成法律意见 |
-| **附加** | 零依赖 CLI + MCP 服务器 + Skill + 专家包，四种程序化接入方式 |
+| **Subject** | The engineering process itself: initiation, requirements, architecture, development, testing, deployment, operations, iteration |
+| **Form** | 68 standalone Markdown files, navigable via seven domains, consumed on demand, no linear reading required |
+| **Tech stack** | **Irrelevant**. Assumes no language, framework, or deployment model |
+| **Does not produce** | No code generation, no substitute for team decisions, no legal advice |
+| **Extras** | Zero-dependency CLI + MCP server + Skill + Expert package — four programmatic adapters |
 
-**一句话定位**：一份可以直接拿来当「团队作业指导书」用的规范集，同时自己就是这套规范的合格样本。
+**One-line positioning**: a specification set you can hand to a team as its working handbook — and it is itself a compliant sample of that same specification set.
 
-**当前版本**：`2.1.0`（`CHANGELOG.md`）｜**维护状态**：活跃，中英双语｜**默认分支**：`main`｜**许可**：MIT
+**Current version**: `2.1.0` ([`CHANGELOG.md`](./CHANGELOG.md)) ｜ **Maintenance**: active, Chinese and English delivered ｜ **Default branch**: `main` ｜ **License**: MIT
 
-### 1.1 名字
+### 1.1 About the name
 
-`sopbook` = SOP（Standard Operating Procedure，标准作业程序）+ book，指「一套作业手册」。
+`sopbook` = SOP (Standard Operating Procedure) + book: a working handbook.
 
-之所以叫 SOP 而不叫「规范」：每个团队的规范不一样，这里收录的是一套可参考、可裁剪的作业手册，不是唯一正确答案；团队应按自己的规模、技术栈和流程取舍、改写。
+It is called SOP rather than "standard" on purpose: every team works differently. What is collected here is a handbook to consult and adapt, not the one right answer; teams keep, change or drop what does not fit their size, stack and process.
 
-同一个词也是命令行入口（`cli/sopbook.py`）、MCP 服务器（`sopbook-mcp`）、Skill（`sopbook-optimize`）与专家包（`sopbook-docs-optimizer`）的共同前缀。
+The same word is the shared prefix of the CLI entry (`cli/sopbook.py`), the MCP server (`sopbook-mcp`), the Skill (`sopbook-optimize`) and the expert package (`sopbook-docs-optimizer`).
 
-### 1.2 语言版本
+### 1.2 Language editions
 
-| 语言 | 代码 | 状态 | 入口 |
+| Language | Code | Status | Entry |
 |---|---|---|---|
-| 简体中文 | zh-CN | 完整（69 篇，母版） | [打开](./locales/zh-CN/README.md) |
-| English | en-US | 完整（69 篇） | [打开](./locales/en-US/README.md) |
+| Simplified Chinese | zh-CN | Complete (69 files, master) | [Open](./locales/zh-CN/README.md) |
+| English | en-US | Complete (69 files) | [Open](./locales/en-US/README.md) |
 
-新增一种语言只需新建语言目录并按同一套规范翻译，**不改任何现有语言的文件**——这也是 `xcheck` 能把两套正文当作结构指纹逐一比对的前提。
+Adding a language only requires creating a directory and translating per the same specifications, **without changing any existing language's files** — which is precisely the precondition for `xcheck` to compare Chinese and English by structural fingerprint.
 
 ---
 
-## 二、项目简介
+## 2. Project Introduction
 
-### 2.1 背景
+### 2.1 Background
 
-一个项目「做不完」很少是因为写不出代码。更常见的原因在过程里：
+A project rarely fails to finish because the code cannot be written. More often the failure lives in the process:
 
-- 立项时没人写清「不做什么」，做到一半范围失控
-- README 写了三大段技术亮点，却没有一行「怎么装、怎么跑」
-- 提交信息是 `update`、`fix bug`，三个月后没人知道改了什么
-- LICENSE 与 THIRD-PARTY.md 缺失或矛盾，开源合规审查卡住发布
-- 出事故时没有回滚步骤，只能现场判断
+- Nobody wrote down what is **out of scope** at initiation, so scope drifts midway
+- The README has three paragraphs of technical highlights but not one line about how to install or run it
+- Commit messages read `update` and `fix bug`; three months later nobody knows what changed
+- LICENSE and THIRD-PARTY.md are missing or contradict each other, so open-source compliance review blocks the release
+- When an incident happens there is no rollback procedure, so decisions are improvised
 
-这些问题有共同点：**它们都不是技术难题，而是「有没有一份写清楚的规范」的问题。** 而现成的答案通常是「去看某个大厂的开源规范」——那是一份针对特定组织、特定技术栈、特定规模的文档，直接套用会水土不服。
+These share a trait: **none is a technical problem — each is a "do we have a written specification" problem.** The usual answer is "go read some large company's open-source standard" — a document aimed at a specific organisation, stack, and scale, which does not transplant cleanly.
 
-### 2.2 要解决的问题
+### 2.2 Problems addressed
 
-| 问题 | 常见现状 | 本规范集的做法 |
+| Problem | Common state | What this specification set does |
 |---|---|---|
-| 规范散落各处 | 一部分在 wiki，一部分在某人的笔记里 | 68 篇独立文件，统一命名、统一结构、统一索引 |
-| 规范太长读不完 | 一份几百页的手册 | 一文件一职责，按需查阅，单篇一般 100 行内 |
-| 规范与技术栈耦合 | 「用 Maven 时这样做」 | 与语言、框架无关，只谈过程与产出物 |
-| 规范无法被程序读取 | 只有自然语言段落 | 稳定文件名 + 语言码路径 + 机器可读元数据规范 |
-| 规范自己不合规 | 写规范却不遵守规范 | **本仓库自身通过全部结构校验**（0 问题） |
+| Specifications scattered | Partly in a wiki, partly in someone's notes | 68 standalone files with unified naming, structure, and index |
+| Specifications too long to read | A several-hundred-page manual | One file, one responsibility; consult on demand; typically under 100 lines each |
+| Specifications coupled to a stack | "When using Maven, do this" | Stack-agnostic; talks only about process and artifacts |
+| Specifications unreadable by programs | Natural-language prose only | Stable file names + language-code paths + a machine-readable metadata specification |
+| Specifications that violate themselves | Writing rules without following them | **This repository passes all its own structural checks** (0 issues) |
 
-### 2.3 与相近事物的区别
+### 2.3 How it differs from similar things
 
-| 不是 | 区别 |
+| Not this | Difference |
 |---|---|
-| 不是 awesome-list | 每篇有字段定义、填写说明与完整示例，不是链接清单 |
-| 不是脚手架 / 模板仓库 | 只有少数可复制模板，主体是规范文本 |
-| 不是 linter | CLI 检查的是**文档结构**（断链、孤岛、围栏、索引计数），不是代码风格 |
-| 不是合规认证 | 参考开源合规要求，但不构成法律意见 |
+| Not an awesome-list | Every entry has field definitions, filling instructions, and complete examples — not a link list |
+| Not a scaffold / template repository | Only nine copy-ready templates; the bulk is specification text |
+| Not a linter | The CLI checks **document structure** (broken links, orphans, code fences, index counts), not code style |
+| Not a compliance certification | References open-source compliance requirements but constitutes no legal advice |
 
 ---
 
-## 三、核心功能
+## 3. Core Features
 
-### 3.1 规范集本体
+### 3.1 The specification set itself
 
-| 域 | 篇数 | 覆盖内容 |
+| Domain | Documents | Coverage |
 |---|---|---|
-| 一、总纲与治理 | 10 | 生命周期映射、规范选用指南、角色职责、执行流程、硬规则、禁止事项、术语表、贡献指南、行为准则、免责声明 |
-| 二、规划与立项 | 3 | 立项与需求、路线图、信息采集与模板 |
-| 三、命名与文档 | 21 | 项目命名、文档矩阵、README 七篇（章节 / 模板 / 调研 / 视觉 / 徽章 / 分类适配 / 元数据）、写作规范、多语言、特性写法、变更日志、API 文档、Issue 与 PR 模板，以及四类可复制模板 |
-| 四、开发与工程 | 12 | 代码风格、Git 工作流、提交信息、代码审查、测试、依赖管理、架构设计、API 设计、数据库设计、CI 工作流、代码所有权、可访问性 |
-| 五、质量与合规 | 9 | 审核维度、质量门禁、质量度量、开源合规、THIRD-PARTY.md、LICENSE、安全与隐私、审核报告格式、需求追踪矩阵 |
-| 六、发布与运维 | 10 | 推送与发布、版本管理、部署与回滚、可观测性、事故响应、开源推广、迁移指南、故障排查、迭代回顾、存量项目对齐检查 |
-| 七、AI 与机器适配 | 4 | 机器可读元数据、Skill 编写、MCP 工具、Agent 调用与提示词 |
-| **合计** | **68**（另加 `README.md` 索引页，共 69 个文件） | |
+| 1. Governance | 10 | Lifecycle mapping, specification selection guide, roles and responsibilities, execution process, hard rules, prohibited practices, glossary, contribution guide, code of conduct, disclaimer |
+| 2. Planning | 3 | Project initiation and requirements, roadmap, information collection and templates |
+| 3. Naming and documentation | 21 | Project naming, document matrix, seven README documents (sections / template / research / visual layout / badges / category adaptation / metadata), writing standards, multilingual, feature writing, changelog, API documentation, Issue and PR templates, plus four copy-ready templates |
+| 4. Development and engineering | 12 | Code style, Git workflow, commit messages, code review, testing, dependency management, architecture design, API design, database design, CI workflow, code ownership, accessibility |
+| 5. Quality and compliance | 9 | Review dimensions, quality gates, quality metrics, open-source compliance, THIRD-PARTY.md, LICENSE, security and privacy, audit report format, requirements traceability matrix |
+| 6. Release and operations | 10 | Push and release, version management, deployment and rollback, observability, incident response, open-source promotion, migration guide, troubleshooting, iteration retrospective, legacy project alignment checklist |
+| 7. AI and machine adaptation | 4 | Machine-readable metadata, Skill authoring, MCP tools, agent invocation and prompts |
+| **Total** | **68** (plus the `README.md` index page = 69 files) | |
 
-### 3.2 四种程序化接入
+### 3.2 Four programmatic adapters
 
-| 接入方式 | 位置 | 能力 |
+| Adapter | Location | Capability |
 |---|---|---|
-| **命令行** | [`cli/sopbook.py`](./cli/sopbook.py) | `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` 八个子命令 |
-| **MCP 服务器** | [`mcp/server.py`](./mcp/server.py) | stdio JSON-RPC 2.0，七个工具，可直接注册到任意 MCP 客户端 |
-| **WorkBuddy Skill** | [`skill/SKILL.md`](./skill/SKILL.md) | 一键优化文档规范，已打包为 [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) |
-| **WorkBuddy 专家包** | [`expert/`](./expert/) | 对话式检查与修复，含头像与快速提示词 |
+| **CLI** | [`cli/sopbook.py`](./cli/sopbook.py) | Eight subcommands: `check` / `optimize` / `list` / `spec` / `status` / `xcheck` / `termcheck` / `filenames` |
+| **MCP server** | [`mcp/server.py`](./mcp/server.py) | stdio JSON-RPC 2.0, seven tools, registers with any MCP client |
+| **WorkBuddy Skill** | [`skill/SKILL.md`](./skill/SKILL.md) | One-click document specification optimisation, packaged as [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) |
+| **WorkBuddy Expert package** | [`expert/`](./expert/) | Conversational checking and fixing, with avatar and quick prompts |
 
-### 3.3 可复制模板（9 份）
+### 3.3 Copy-ready templates (9)
 
-| 模板 | 用途 | 配套规范 |
+| Template | Purpose | Companion specification |
 |---|---|---|
-| [README标准模板](./locales/zh-CN/README标准模板.md) | 覆盖 20 章的项目首页 | README章节规范 |
-| [免责声明模板](./locales/zh-CN/免责声明模板.md) | 界定责任边界与不担保条款 | 免责声明 |
-| [贡献指南模板](./locales/zh-CN/贡献指南模板.md) | 外部贡献者的参与流程 | 贡献指南规范 |
-| [行为准则模板](./locales/zh-CN/行为准则模板.md) | 社区行为准则与处置机制 | 行为准则规范 |
-| [SECURITY模板](./locales/zh-CN/SECURITY模板.md) | 漏洞上报渠道与响应时限 | 安全与隐私规范 |
-| [信息采集与模板](./locales/zh-CN/信息采集与模板.md) | 立项前一次性采集字段与待确认事项 | 项目立项与需求规范 |
-| [审核报告格式](./locales/zh-CN/审核报告格式.md) | 推送前逐维度证据与放行结论 | 质量门禁 |
-| [迁移指南规范](./locales/zh-CN/迁移指南规范.md) | 破坏性变更的分版本迁移步骤 | 变更日志规范 |
-| [Issue与PR模板规范](./locales/zh-CN/Issue与PR模板规范.md) | 结构化 Issue 表单与 PR 自查清单 | 贡献指南规范 |
+| [README standard template](./locales/en-US/readme-standard-template.md) | Project front page covering 20 sections | README sections specification |
+| [Disclaimer template](./locales/en-US/disclaimer-template.md) | Responsibility boundaries and warranty disclaimer | Disclaimer |
+| [Contribution guide template](./locales/en-US/contribution-guide-template.md) | Participation process for external contributors | Contribution guide specification |
+| [Code of conduct template](./locales/en-US/code-of-conduct-template.md) | Community conduct rules and enforcement | Code of conduct specification |
+| [SECURITY template](./locales/en-US/security-template.md) | Vulnerability reporting channels and response timelines | Security and privacy specification |
+| [Information collection and templates](./locales/en-US/information-collection-and-templates.md) | One-time field collection before initiation | Project initiation and requirements specification |
+| [Audit report format](./locales/en-US/audit-report-format.md) | Per-dimension evidence and release decision before push | Quality gates |
+| [Migration guide specification](./locales/en-US/migration-guide-specification.md) | Per-version migration steps for breaking changes | Changelog specification |
+| [Issue and PR template specification](./locales/en-US/issue-and-pr-template-specification.md) | Structured Issue forms and PR checklists | Contribution guide specification |
 
 ---
 
-## 四、核心特性
+## 4. Key Features
 
-### 4.1 一文件一职责
+### 4.1 One file, one responsibility
 
-**价值**：需要哪条规范就去读那一篇，不必为一句话翻三百页。
+**Value**: read the one document you need instead of paging through three hundred for a single sentence.
 
-**实现方式**：`locales/<lang>/` 下每个 `.md` 独立对应一条规范，文件名即规范名（如 `提交信息规范.md`）。每篇开头有一段 `>` 引出的「本文件解决什么问题」，声明唯一职责；末尾有「相关文件」列出上下游。`check` 子命令校验这两项是否齐备。
+**How**: under `locales/<lang>/`, each `.md` file corresponds to exactly one specification and the file name is the specification name (e.g. `commit-message-specification.md`). Each file opens with a `>`-quoted "what problem this file solves" block declaring its single responsibility, and ends with a "Related Files" section listing upstream and downstream documents. The `check` subcommand verifies both are present.
 
-**差异化**：对比《Google 工程实践文档》（单页长文，靠锚点跳转）与各类「开发手册」（按章节线性组织，必须顺读）。本仓库把粒度切到「一条规范 = 一个文件」，代价是文件数多（68 篇 × 2 语言 = 136 个），收益是任何一条都能被单独引用、单独翻译、单独校验。
+**Differentiation**: compared with the *Google Engineering Practices* documentation (single long page navigated by anchors) and various "developer handbooks" (organised linearly by chapter, requiring sequential reading). This repository cuts granularity to "one specification = one file". The cost is file count (68 × 2 = 136); the gain is that any single item can be referenced, translated, and verified in isolation.
 
-**证据**：`python3 cli/sopbook.py check --path . --lang all` → `文档数：138，问题数：0`。
+**Evidence**: `python3 cli/sopbook.py check --path . --lang all` → `documents: 138, issues: 0`.
 
-### 4.2 结构可机器校验，CI 阻断
+### 4.2 Machine-verifiable structure, CI-blocking
 
-**价值**：规范集自己会不会腐化，不靠人盯，靠 CI。
+**Value**: whether the specification set rots is not a matter of human vigilance — CI decides.
 
-**实现方式**：`cli/checkers.py` 对每个语言目录做六类检查——断链（本地 `.md` 链接指向不存在的文件）、孤岛（非 `README.md` 且无任何入链）、职责句缺失、代码围栏不配对、索引计数不符、占位符未登记。`.github/workflows/ci.yml` 在 4 个 Python 版本上跑全部检查，任一失败即阻断合入。
+**How**: `cli/checkers.py` runs six check classes per language directory — broken links (local `.md` links pointing at missing files), orphans (a non-`README.md` file with no inbound link), missing responsibility statements, unbalanced code fences, index count mismatches, and unregistered placeholders. `.github/workflows/ci.yml` runs all checks on four Python versions and blocks merges on any failure.
 
-**差异化**：多数文档仓库只跑 markdownlint（检查空白、标题层级等排版问题），不检查**语义结构**（这个文件有没有被任何地方引用？索引里写的篇数与实际是否一致？）。本仓库的检查器是自己写的，只依赖标准库，且检查项直接对应「规范集腐化的六种方式」。
+**Differentiation**: most documentation repositories only run `markdownlint` (whitespace, heading levels, type-setting). They do not check **semantic structure** — is this file referenced anywhere? Does the count in the index match reality? This repository's checker is hand-written, standard-library only, and each check maps directly to one of "the six ways a specification set rots".
 
-**证据**：`cli/checkers.py` 299 行；CI 的 4 个 Python 版本矩阵（3.8 / 3.10 / 3.12 / 3.13）全部通过。
+**Evidence**: `cli/checkers.py` is 299 lines; all four Python matrix jobs (3.8 / 3.10 / 3.12 / 3.13) pass.
 
-### 4.3 跨语种结构一致性
+### 4.3 Cross-language structural consistency
 
-**价值**：中英两版不会因为翻译而悄悄变形（少一节、多一个代码块、数字不一致）。
+**Value**: the Chinese and English editions cannot silently deform through translation — a missing section, an extra code block, a mismatched number.
 
-**实现方式**：`cli/sopbook.py xcheck --reference zh-CN` 以简体中文为基准，提取每篇的**结构指标**——章号形态（`## 一、` 与 `## 1.` 先归一化）、标题数、代码围栏数、表格数、占位符与数字集合——逐篇比对全部译语种。
+**How**: `cli/sopbook.py xcheck --reference zh-CN` uses Simplified Chinese as the baseline and extracts per-file **structural metrics** — chapter numbering form (`## 一、` and `## 1.` normalised first), heading count, code-fence count, table count, placeholder and number sets — then compares every translated edition document by document.
 
-**差异化**：翻译项目的常见做法是「靠译者自觉保持结构」，或用 `diff` 比原文（但不同语言的正文必然全不相同，diff 无意义）。本仓库比的是**结构指纹**而非文本，才能在中英两版时仍然可自动校验。
+**Differentiation**: the usual approach in translation projects is "trust the translator to preserve structure", or to `diff` against the source (meaningless, because prose in different languages necessarily differs entirely). This repository compares a **structural fingerprint**, not text — which is what makes automated verification feasible across both editions.
 
-**证据**：`python3 cli/sopbook.py xcheck --path . --reference zh-CN --lang all` → `检查篇目：69，问题数：0`。
+**Evidence**: `python3 cli/sopbook.py xcheck --path . --reference zh-CN --lang all` → `items checked: 69, issues: 0`.
 
-### 4.4 术语矩阵自洽
+### 4.4 Self-consistent glossary matrix
 
-**价值**：同一概念在中英两版里不会出现两种译名，也不会在正文里用与矩阵不一致的词。
+**Value**: one concept never acquires two translations across Chinese and English, and the prose never uses a term that contradicts the matrix.
 
-**实现方式**：`cli/termcheck.py` 校验六类跨语言保留术语（`SemVer`、`ADR`、`CoC`、`CI/CD`、`MCP`、`TBD`）在术语矩阵中的译名是否见于正文，以及登记过词干的变格语言（当前中英双语均无变格，该机制保留以备扩展）词干是否自洽。
+**How**: `cli/termcheck.py` verifies that six cross-language reserved terms (`SemVer`, `ADR`, `CoC`, `CI/CD`, `MCP`, `TBD`) appear in prose as rendered in the glossary matrix, and that languages with a registered stem in `TERM_STEMS` keep it consistent (neither Chinese nor English inflects, so the table is empty today; the mechanism stays for future editions).
 
-**差异化**：常见做法是维护一份「术语对照表」但无人校验它是否被遵循。本仓库把术语表变成**断言**：矩阵里写了什么，正文就必须出现什么。
+**Differentiation**: the common practice is to maintain a glossary that nobody verifies is followed. This repository turns the glossary into an **assertion**: whatever the matrix says must appear in the prose.
 
-**证据**：`python3 cli/sopbook.py termcheck --path . --lang all` → `问题数：0`。
+**Evidence**: `python3 cli/sopbook.py termcheck --path . --lang all` → `issues: 0`.
 
-### 4.5 零第三方依赖
+### 4.5 Zero third-party dependencies
 
-**价值**：CI 不装任何包，无供应链风险，且 Python 3.8 到 3.13 都能跑。
+**Value**: CI installs nothing, there is no supply-chain risk, and everything runs from Python 3.8 through 3.13.
 
-**实现方式**：`cli/` 与 `mcp/server.py` 只用标准库（`argparse`、`json`、`os`、`re`、`shutil`、`sys`、`pathlib`）。MCP 服务器手写 stdio JSON-RPC 2.0，不引入官方 SDK。CI 里没有 `pip install` 步骤，只有一行 `python -c "import argparse, json, os, re, shutil, sys, pathlib"` 确认标准库可用。
+**How**: `cli/` and `mcp/server.py` use only the standard library (`argparse`, `json`, `os`, `re`, `shutil`, `sys`, `pathlib`). The MCP server implements stdio JSON-RPC 2.0 by hand with no official SDK. CI contains no `pip install` step — only a one-liner `python -c "import argparse, json, os, re, shutil, sys, pathlib"` to confirm the standard library is available.
 
-**差异化**：绝大多数 MCP 服务器依赖 `@modelcontextprotocol/sdk`（Node）或 `mcp`（Python），带来依赖树与版本冲突。本仓库的服务器只有 400 行，协议部分手写，换来「clone 下来就能跑」。
+**Differentiation**: the vast majority of MCP servers depend on `@modelcontextprotocol/sdk` (Node) or `mcp` (Python), bringing a dependency tree and version conflicts. This server is 400 lines with the protocol hand-written, which buys "clone and run".
 
-**证据**：`find cli mcp -name "*.py" | xargs wc -l` → 1902 行；CI 无 pip install 步骤。
+**Evidence**: `find cli mcp -name "*.py" | xargs wc -l` → 1902 lines; no pip install step in CI.
 
-### 4.6 安全边界：路径穿越拦截
+### 4.6 Security boundary: path traversal interception
 
-**价值**：MCP 工具接受文件名参数，必须有边界，否则一个 `../../etc/passwd` 就能读任意文件。
+**Value**: MCP tools accept a file-name argument and must have a boundary; otherwise `../../etc/passwd` reads an arbitrary file.
 
-**实现方式**：`mcp/server.py` 的 `get_spec()` 先用 `os.path.realpath()` 解析符号链接，再与允许的语言目录做前缀比对；非法文件名返回「非法文件名」而非文件内容。CI 里有一条专门的路径穿越测试，断言输出不含 `root:` 且含拒绝信息。
+**How**: `get_spec()` in `mcp/server.py` resolves symlinks with `os.path.realpath()` first, then prefix-compares against the allowed language directory's real path; an illegal file name returns "illegal file name" instead of file content. CI contains a dedicated path-traversal test asserting the output contains no `root:` and does contain a rejection message.
 
-**差异化**：很多本地 MCP 服务器把「参数是文件名」当作可信输入。本仓库把它当不可信输入处理，并在 CI 里持续验证。
+**Differentiation**: many local MCP servers treat "the parameter is a file name" as trusted input. This repository treats it as untrusted and keeps verifying that in CI.
 
-**证据**：`.github/workflows/ci.yml` 的「路径穿越应被拒绝」步骤；`CHANGELOG.md` 记为 `P0-#3`。
+**Evidence**: the "path traversal must be rejected" step in `.github/workflows/ci.yml`; recorded as `P0-#3` in [`CHANGELOG.md`](./CHANGELOG.md).
 
 ---
 
-## 五、设计细节与工程取舍
+## 5. Design Details and Engineering Trade-offs
 
-### 5.1 为什么用独立文件而不是一篇长文档
+### 5.1 Why separate files instead of one long document
 
-**场景**：68 条规范，若合成一篇会是数千行。
+**Scenario**: 68 specifications would be several thousand lines if merged into one document.
 
-**处理方式**：一文件一职责，`locales/<lang>/` 下平铺。
+**Approach**: one file per responsibility, flat under `locales/<lang>/`.
 
-**原因**：长文档的问题不是长，是**引用不稳定**——`#section-12` 这类锚点会随章节调整失效，而文件名不会。程序化接入（MCP 的 `get_spec`）需要一个稳定标识，文件名恰好就是。代价是文件数膨胀到 138 个，但这类膨胀对 git 与文件系统都不是负担。
+**Reason**: the problem with a long document is not its length but **unstable referencing** — anchors like `#section-12` break whenever chapters move, while file names do not. Programmatic adapters (MCP `get_spec`) need a stable identifier, and the file name is exactly that. The cost is 138 files, but that kind of growth is no burden to git or the filesystem.
 
-### 5.2 为什么翻译不改文件名结构，但要改文件名词干
+### 5.2 Why translations keep the file structure but change the file-name stem
 
-**场景**：`提交信息规范.md` 译成英文后该叫什么？
+**Scenario**: what should `提交信息规范.md` be called once translated into English?
 
-**处理方式**：中文版用中文文件名（`提交信息规范.md`），英文版用英文文件名（`commit-message-specification.md`），但**在索引页中的出现顺序必须一一对应**。
+**Approach**: the Chinese edition keeps Chinese file names (`提交信息规范.md`), the English edition uses English file names (`commit-message-specification.md`), but **the order of appearance in the index page must correspond one-to-one**.
 
-**原因**：文件名用本语言，是因为中文文件名对英文读者没有意义；顺序必须对应，是因为 `xcheck` 靠索引页的链接顺序建立跨语言映射。
+**Reason**: localised file names exist because a Chinese file name means nothing to an English reader. Order must correspond because `xcheck` builds the cross-language mapping from the link order in the index page.
 
-### 5.3 为什么基准语言是简体中文而不是英语
+### 5.3 Why the baseline language is Simplified Chinese, not English
 
-**场景**：`xcheck --reference zh-CN` 硬编码了中文为基准。
+**Scenario**: `xcheck --reference zh-CN` hard-codes Chinese as the baseline.
 
-**处理方式**：可以改成任意语言，但默认且唯一维护的基准是 `zh-CN`。
+**Approach**: it can be pointed at any language, but the only maintained and default baseline is `zh-CN`.
 
-**原因**：这套规范的中文版是**母版**——所有条目先写中文，再翻译。把基准设成英文会让「英文版漏了一节」与「中文版多了一节」无法区分。**基准应该是最先写出来的那一版，不是最国际化的那一版。**
+**Reason**: the Chinese edition is the **master** — every entry is written in Chinese first and then translated. Setting the baseline to English would make "the English edition is missing a section" indistinguishable from "the Chinese edition has an extra section". **The baseline should be the edition written first, not the most international one.**
 
-### 5.4 为什么 `has_related` 用结构判定而不是字面量匹配
+### 5.4 Why `has_related` uses structural detection instead of literal matching
 
-**场景**：这项检查原本只匹配两个字符串：`相关文件` 和 `Related files`。
+**Scenario**: this check originally matched two strings only: `相关文件` and `Related files`.
 
-**处理方式**：改为「文档末节标题之后含本地 `.md` 链接」的**结构判定**，辅以中英双语的「文件 / 文档」词根兜底。
+**Approach**: replaced with a **structural test** — "there is a local `.md` link after the last level-2 heading" — plus root-word fallbacks for "file / document" in both languages.
 
-**原因**：旧实现导致 759 个误报——英文版标题是 `## Related Files`（大写 F），不匹配小写 `files`；其余十种语言用 `相關檔案`、`関連ファイル`、`관련 파일`、`Fichiers associés` 等，一个都不匹配。**CI 从 2026-11-29 起一直是红的，而问题不在文档，在检查器自己。** 教训：任何「按字面量判断自然语言」的检查，本质上都是把翻译当成 bug 来源。此修复已补 6 条回归测试（`cli/test_core.py::TestHasRelated`）。
+**Reason**: the old implementation produced 759 false positives. The English heading is `## Related Files` (capital F), which does not match lowercase `files`; the other ten languages use `相關檔案`, `関連ファイル`, `관련 파일`, `Fichiers associés`, and so on — none matched. **CI had been red since 2026-11-29, and the problem was not in the documents but in the checker itself.** The lesson: any check that adjudicates natural language by literal matching is, in effect, treating translation as a source of bugs. The fix ships with six regression tests (`cli/test_core.py::TestHasRelated`).
 
-### 5.5 为什么 MCP 服务器手写协议而不引 SDK
+### 5.5 Why the MCP server hand-writes the protocol instead of importing an SDK
 
-**场景**：官方有 `mcp` Python 包，用它能省掉协议实现。
+**Scenario**: an official `mcp` Python package exists and would save the protocol work.
 
-**处理方式**：手写 stdio JSON-RPC 2.0，400 行。
+**Approach**: hand-written stdio JSON-RPC 2.0, 400 lines.
 
-**原因**：MCP 的 stdio 传输本质是「逐行读 JSON、逐行写 JSON」，协议面很窄（`initialize` / `tools/list` / `tools/call` / 错误码）。引入 SDK 会带来依赖树、版本兼容问题，以及在 Python 3.8 上可能需要降级依赖。手写 400 行换来「任何 Python 3.8+ 都能直接 `python3 mcp/server.py`」，对「clone 下来就能用」这个目标更划算。
+**Reason**: MCP's stdio transport is essentially "read a JSON line, write a JSON line", and the protocol surface is narrow (`initialize` / `tools/list` / `tools/call` / error codes). Importing the SDK brings a dependency tree, version compatibility problems, and possibly a downgraded dependency on Python 3.8. 400 hand-written lines buy "any Python 3.8+ can run `python3 mcp/server.py` directly", which is the better trade for the "clone and use" goal.
 
-### 5.6 为什么 CI 矩阵包含已停止维护的 Python 3.8
+### 5.6 Why the CI matrix includes end-of-life Python 3.8
 
-**场景**：Python 3.8 已于 2024-10 停止维护。
+**Scenario**: Python 3.8 reached end of life in October 2024.
 
-**处理方式**：保留 3.8，并显式钉住 `ubuntu-24.04`（因为 `ubuntu-latest` 已滚动到 26.04，装不上 3.8）。
+**Approach**: keep 3.8 and explicitly pin `ubuntu-24.04` (because `ubuntu-latest` has rolled to 26.04, where 3.8 cannot be installed).
 
-**原因**：README 声明的**最低支持版本是 3.8**。如果 CI 不跑 3.8，这个声明就只是文字——某次提交用了 3.9 的语法（如 `dict | dict`），声明立刻变成假话而无人察觉。**声明了最低版本就必须在最低版本上跑。**
+**Reason**: the README declares **3.8 as the minimum supported version**. If CI does not run 3.8, that declaration is just words — the moment a commit uses 3.9 syntax (e.g. `dict | dict`), the declaration becomes false and nobody notices. **If you declare a minimum version, you must run on the minimum version.**
 
-### 5.7 为什么检查编号（`P0-#3`、`P1-#15`）出现在提交信息与代码注释里
+### 5.7 Why check IDs (`P0-#3`, `P1-#15`) appear in commit messages and code comments
 
-**场景**：`CHANGELOG.md` 与 `ci.yml` 里出现 `P3-#18`、`P0-#3` 这类编号。
+**Scenario**: `CHANGELOG.md` and `ci.yml` contain identifiers like `P3-#18` and `P0-#3`.
 
-**处理方式**：保留编号，并在 `CHANGELOG.md` 中与具体改动对应。
+**Approach**: keep the IDs and map each to a concrete change in `CHANGELOG.md`.
 
-**原因**：这些编号来自一次系统性自查（按优先级 P0–P3 分组的问题清单）。保留编号是为了让「这条测试为什么要存在」可追溯——`ci.yml` 里的「optimize --json 合法性验证」标注 `P3-#18`，未来有人想删掉它时能看到它对应一个曾经漏掉的检查项。**测试的价值不只在断言本身，还在「它为什么被写出来」。**
+**Reason**: these IDs come from a systematic self-audit (a problem list grouped by priority P0–P3). Keeping them makes "why does this test exist" traceable — the "optimize --json validity" check in `ci.yml` is tagged `P3-#18`, so anyone tempted to delete it can see it corresponds to a check that was once missing. **A test's value is not only in its assertion but in why it was written.**
 
-### 5.8 为什么 `THIRD-PARTY.md` 在无第三方依赖时也要存在
+### 5.8 Why `THIRD-PARTY.md` exists even with zero third-party dependencies
 
-**场景**：本仓库零第三方运行时依赖，按理不需要 THIRD-PARTY.md。
+**Scenario**: there are no third-party runtime dependencies, so by the usual logic no THIRD-PARTY.md is needed.
 
-**处理方式**：仍然提供完整 `THIRD-PARTY.md`，含七部分（项目声明、第三方清单、素材来源、免责、修改声明、待确认事项）。
+**Approach**: ship a complete `THIRD-PARTY.md` anyway, with seven parts (project statement, third-party inventory, asset sources, disclaimer, modification statement, items to confirm).
 
-**原因**：这是本仓库自己的 [`THIRD-PARTY规范`](./locales/zh-CN/THIRD-PARTY规范.md) 第 1 节的要求——「THIRD-PARTY.md 独立成文件，不得与 README 合并」。**规范集自己不遵守自己的规范，是最致命的失效模式**：读者会发现「你说的和你做的不是一回事」，然后整套规范的可信度归零。
+**Reason**: this is the requirement of section 1 of this repository's own [`third-party-specification.md`](./locales/en-US/third-party-specification.md) — "THIRD-PARTY.md must be a standalone file and must not be merged into the README". **A specification set that does not follow its own specifications is the most fatal failure mode**: readers discover that what you say and what you do are not the same thing, and the credibility of the whole set drops to zero.
 
-### 5.9 为什么 `dist/` 里存了一个 zip
+### 5.9 Why `dist/` contains a zip
 
-**场景**：`skill/` 目录已经是可读的源文件，为什么还要 `dist/sopbook-optimize.zip`？
+**Scenario**: `skill/` already holds readable source files, so why also `dist/sopbook-optimize.zip`?
 
-**处理方式**：保留 zip（2 个文件，6 KB），内容为 `SKILL.md` + `references/optimization-rules.md`。
+**Approach**: keep the zip (2 files, 6 KB) containing `SKILL.md` + `references/optimization-rules.md`.
 
-**原因**：WorkBuddy Skill 的分发形态是 zip 包，用户需要下载后导入，而不是 clone 整个仓库。源文件与打包产物并存，意味着改完 `skill/SKILL.md` 后必须重新打包——这是已知的手工步骤，见 §15.1 第 3 项。
+**Reason**: the distribution form of a WorkBuddy Skill is a zip that users download and import, not a repository clone. Keeping source and package side by side means that after editing `skill/SKILL.md` you must repackage — a known manual step, see §15.1 item 3.
 
-### 5.10 为什么 `optimize` 的自动修复范围刻意保守
+### 5.10 Why `optimize`'s auto-fix scope is deliberately conservative
 
-**场景**：`optimize --fix` 能自动修什么？
+**Scenario**: what can `optimize --fix` repair automatically?
 
-**处理方式**：只修**结构安全类**问题——补齐职责句、修正索引计数、登记占位符。不改正文措辞，不重排章节，不动代码块内容。
+**Approach**: only **structurally safe** problems — adding a missing responsibility statement, correcting index counts, registering placeholders. It does not reword prose, reorder chapters, or touch code-block content.
 
-**原因**：文档的语义正确性无法自动判断。一个保守的自动修复器，最坏结果是「没修好」；一个激进的自动修复器，最坏结果是「改坏了而你以为修好了」。CI 里专门有一条「修复预览应为空」的检查，反向验证 `check` 没有漏报。
+**Reason**: semantic correctness of prose cannot be judged automatically. A conservative auto-fixer's worst outcome is "did not fix it"; an aggressive auto-fixer's worst outcome is "broke it while you believed it was fixed". CI contains a dedicated "fix preview must be empty" check that reverse-validates `check` for under-reporting.
 
-### 5.11 为什么本 README 也用这套 20 章结构
+### 5.11 Why this README also uses the 20-section structure
 
-**场景**：规范集自身的 README 是否需要遵守自己的 [README章节规范](./locales/zh-CN/README章节规范.md)？
+**Scenario**: must the specification set's own README obey its [README sections specification](./locales/en-US/readme-sections-specification.md)?
 
-**处理方式**：是。本文档即 20 章结构，末尾加一章「相关文件」（规范要求）。
+**Approach**: yes. This document is the 20-section structure, plus a final "Related Files" section as the specification requires.
 
-**原因**：这是 §5.8 同一条原则的延伸——**唯一的说服力来自自身合格**。规范集最容易犯的错是「写得很好，但自己不合规」。本仓库的 CI 会检查每个 `locales/<lang>/*.md` 的结构（职责句、相关文件、围栏、索引计数），但对根目录 README 不做同样检查，所以这一条靠自觉——**这是当前的一个已知缺口**，见 §15.1 第 4 项。
+**Reason**: this is the same principle as §5.8 — **the only persuasive force comes from being compliant yourself**. The most common mistake a specification set makes is "written beautifully, but does not comply with itself". This repository's CI checks the structure of every `locales/<lang>/*.md` (responsibility statement, related files, fences, index counts) but does not apply the same checks to the root READMEs, so this one relies on discipline — **a known gap**, see §15.1 item 4.
 
 ---
 
-## 六、技术栈与依赖清单
+## 6. Tech Stack and Dependency List
 
-### 6.1 技术栈
+### 6.1 Tech stack
 
-| 层 | 技术 | 说明 |
+| Layer | Technology | Notes |
 |---|---|---|
-| 文档 | **纯 Markdown** | 无静态站点生成器，无自定义语法扩展 |
-| CLI | **Python 3.8+**，标准库 | `argparse` / `json` / `os` / `re` / `shutil` / `sys` / `pathlib` |
-| MCP 服务器 | **Python 3.8+**，标准库 | 手写 stdio JSON-RPC 2.0，不引 SDK |
-| 测试 | **unittest** | 标准库，`cli/test_core.py` + `mcp/test_server.py` |
-| CI | **GitHub Actions** | 4 个 Python 版本矩阵 |
+| Documents | **Plain Markdown** | No static site generator, no custom syntax extensions |
+| CLI | **Python 3.8+**, standard library | `argparse` / `json` / `os` / `re` / `shutil` / `sys` / `pathlib` |
+| MCP server | **Python 3.8+**, standard library | Hand-written stdio JSON-RPC 2.0, no SDK |
+| Tests | **unittest** | Standard library, `cli/test_core.py` + `mcp/test_server.py` |
+| CI | **GitHub Actions** | 4-version Python matrix |
 
-### 6.2 依赖清单
+### 6.2 Dependency list
 
-| 类别 | 依赖 | 说明 |
+| Category | Dependency | Notes |
 |---|---|---|
-| 运行时第三方依赖 | **无** | 全仓无 `requirements.txt`、无 `package.json`、无 `pyproject.toml` |
-| Python 标准库 | `argparse`、`json`、`os`、`re`、`shutil`、`sys`、`pathlib` | CLI 与 MCP 全部逻辑 |
-| CI Action | `actions/checkout@v4`、`actions/setup-python@v5` | 均为官方 Action，MIT 许可，不写入仓库 |
+| Third-party runtime dependencies | **None** | No `requirements.txt`, no `package.json`, no `pyproject.toml` anywhere |
+| Python standard library | `argparse`, `json`, `os`, `re`, `shutil`, `sys`, `pathlib` | All CLI and MCP logic |
+| CI Actions | `actions/checkout@v4`, `actions/setup-python@v5` | Official Actions, MIT, not vendored into the repository |
 
-### 6.3 外部服务（仅徽章引用，不影响使用）
+### 6.3 External services (badges only, not required for use)
 
-| 服务 | 用途 | 是否必需 |
+| Service | Purpose | Required |
 |---|---|---|
-| GitHub Actions | CI 徽章 | 否 |
-| shields.io | 状态与许可证徽章 | 否 |
+| GitHub Actions | CI badge | No |
+| shields.io | Status and license badges | No |
 
-**三个徽章都是外部图片链接，clone 后完全离线可用。**
+**All three badges are external image links; the repository is fully usable offline after cloning.**
 
-### 6.4 版本支持矩阵（CI 实测）
+### 6.4 Version support matrix (measured in CI)
 
-| Python | 状态 |
+| Python | Status |
 |---|---|
-| 3.8 | ✅ 通过（`ubuntu-24.04`） |
-| 3.10 | ✅ 通过（`ubuntu-24.04`） |
-| 3.12 | ✅ 通过（`ubuntu-24.04`） |
-| 3.13 | ✅ 通过（`ubuntu-latest`） |
+| 3.8 | ✅ Pass (`ubuntu-24.04`) |
+| 3.10 | ✅ Pass (`ubuntu-24.04`) |
+| 3.12 | ✅ Pass (`ubuntu-24.04`) |
+| 3.13 | ✅ Pass (`ubuntu-latest`) |
 
 ---
 
-## 七、安装与部署
+## 7. Installation and Deployment
 
-### 7.1 前置条件
+### 7.1 Prerequisites
 
-- **Python 3.8+**（仅标准库，无需 pip install）
-- **Git**（仅使用规范文本时不需要）
-- 无需 Node、无需 Docker、无需数据库
+- **Python 3.8+** (standard library only, no pip install)
+- **Git** (not required if you only read the specification text)
+- No Node, no Docker, no database
 
-### 7.2 安装
+### 7.2 Install
 
 ```bash
 git clone https://github.com/ntars/sopbook.git
 cd sopbook
 ```
 
-**没有安装步骤。** 不装包、不编译、不初始化。
+**There is no installation step.** Nothing to install, nothing to compile, nothing to initialise.
 
-### 7.3 验证安装
+### 7.3 Verify the installation
 
 ```bash
-# 结构检查（中英双语，138 文档）
+# Structural check (Chinese and English, 138 documents)
 python3 cli/sopbook.py check --path . --lang all
 
-# 单元测试
+# Unit tests
 python3 -m unittest cli.test_core -v
 python3 -m unittest discover -s mcp -p 'test_*.py' -v
 ```
 
-期望：`文档数：138，问题数：0`；`Ran 23 tests ... OK`；`Ran 10 tests ... OK`。
+Expected: `documents: 138, issues: 0`; `Ran 23 tests ... OK`; `Ran 10 tests ... OK`.
 
-### 7.4 部署（作为 CI 门禁接入你自己的仓库）
+### 7.4 Deploy (as a CI gate in your own repository)
 
-把 `cli/` 复制进你的仓库，或在 CI 里 checkout 本仓库后调用：
+Copy `cli/` into your repository, or check out this repository in CI and invoke it:
 
 ```yaml
-- name: 文档规范结构检查
+- name: Documentation structure check
   run: python3 path/to/cli/sopbook.py check --path . --lang all
 ```
 
-**说明**：`--path` 指向**你自己的仓库根目录**，它会在该目录下找 `locales/<lang>/`。若你的仓库不是多语言结构，只用单语言时去掉 `--lang all` 改为具体语言码，或按 [`多语言规范`](./locales/zh-CN/多语言规范.md) 建立目录。
+**Note**: `--path` points at **your own repository root**, where it looks for `locales/<lang>/`. If your repository is single-language with no `locales/`, either drop `--lang all` for a concrete language code, or create the directories per the [multilingual specification](./locales/en-US/multilingual-specification.md).
 
-### 7.5 作为 MCP 服务器接入
+### 7.5 Register as an MCP server
 
-写入 MCP 客户端的 `mcpServers`：
+Write into your MCP client's `mcpServers`:
 
 ```json
 {
   "sopbook": {
     "command": "python3",
-    "args": ["/绝对路径/sopbook/mcp/server.py"]
+    "args": ["/absolute/path/sopbook/mcp/server.py"]
   }
 }
 ```
 
-**注意**：路径必须是**绝对路径**；服务器通过 stdio 通信，不要加 `--port` 之类的参数。
+**Note**: the path must be **absolute**; the server communicates over stdio, so do not add a `--port` style argument.
 
-### 7.6 作为 WorkBuddy Skill 接入
+### 7.6 Install as a WorkBuddy Skill
 
-下载 [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) 并导入 WorkBuddy（Skill 管理 → 导入 zip）。
+Download [`dist/sopbook-optimize.zip`](./dist/sopbook-optimize.zip) and import it into WorkBuddy (Skill management → import zip).
 
 ---
 
-## 八、快速开始
+## 8. Quick Start
 
-### 8.1 只想查一条规范
+### 8.1 Look up a single specification
 
 ```bash
-ls locales/zh-CN/                        # 68 篇规范 + README 索引
-python3 cli/sopbook.py list --lang zh-CN --path .   # 列出全部文件名
-python3 cli/sopbook.py spec --lang zh-CN --path . --name 提交信息规范.md
+ls locales/en-US/                                   # 68 specifications + README index
+python3 cli/sopbook.py list --lang en-US --path .   # list all file names
+python3 cli/sopbook.py spec --lang en-US --path . --name commit-message-specification.md
 ```
 
-### 8.2 从零开始一个项目
+### 8.2 Start a project from zero
 
-1. 读 [`规范选用指南`](./locales/zh-CN/规范选用指南.md)，按项目类型与团队规模选组合方案。最小可用组合 10 篇，标准公开组合 26 篇，完整合规组合 68 篇。
-2. 按 [`生命周期映射表`](./locales/zh-CN/生命周期映射表.md) 定位当前阶段需要的规范。阶段之间无强制前后依赖，但**退出门禁不可跳过**。
-3. 复制 [`README标准模板`](./locales/zh-CN/README标准模板.md)，逐章替换 `{{占位符}}`。
-4. 提交前按 [`推送与发布规范`](./locales/zh-CN/推送与发布规范.md) 走一遍自检。
+1. Read the [specification selection guide](./locales/en-US/specification-selection-guide.md) and pick a combination by project type and team size. Minimal usable = 10 documents, standard public = 26 documents, full compliance = 68 documents.
+2. Use the [lifecycle mapping table](./locales/en-US/lifecycle-mapping-table.md) to locate the specifications for the current stage. Stages have no mandatory ordering, but **exit gates cannot be skipped**.
+3. Copy the [README standard template](./locales/en-US/readme-standard-template.md) and replace `{{PLACEHOLDERS}}` section by section.
+4. Before pushing, walk the self-check in the [push and release specification](./locales/en-US/push-and-release-specification.md).
 
-### 8.3 给已有项目做体检
+### 8.3 Health-check an existing project
 
 ```bash
-# 结构问题（断链、孤岛、围栏、索引、占位符）
+# Structural issues (broken links, orphans, fences, index, placeholders)
 python3 cli/sopbook.py check --path . --lang all --json
 
-# 跨语种结构一致性
+# Cross-language structural consistency
 python3 cli/sopbook.py xcheck --path . --reference zh-CN
 
-# 术语矩阵
+# Glossary matrix
 python3 cli/sopbook.py termcheck --path .
 
-# 自动修复预览（不加 --fix 只预览）
+# Auto-fix preview (no --fix means preview only)
 python3 cli/sopbook.py optimize --path . --lang all
 
-# 确认无误后修复（带备份）
+# Apply after confirming (with backups)
 python3 cli/sopbook.py optimize --path . --lang all --fix --backup
 ```
 
-**`optimize` 不加 `--fix` 是只读预览**，可安全执行。加 `--backup` 会在原文件旁生成 `.bak`。
+**`optimize` without `--fix` is a read-only preview** and safe to run. Adding `--backup` writes `.bak` files alongside the originals.
 
-### 8.4 新增一种语言
+### 8.4 Add a language
 
 ```bash
 mkdir locales/xx-XX
-# 按 locales/zh-CN/ 的 69 个文件逐个翻译，文件名用该语言书写
-# 索引页 README.md 中的链接顺序必须与基准语言一一对应
+# Translate the 69 files from locales/en-US/ (or zh-CN/), naming files in that language
+# The link order in the index page README.md must correspond one-to-one with the baseline
 python3 cli/sopbook.py xcheck --path . --reference zh-CN
 ```
 
-**关键**：`xcheck` 靠索引页链接顺序建立跨语言映射。顺序错了会被报为「结构不一致」，而不是「漏译」。
+**Key point**: `xcheck` builds the cross-language mapping from the index page's link order. A wrong order is reported as "structural inconsistency", not as "missing translation".
 
-### 8.5 检查退出码
+### 8.5 Exit codes
 
-| 退出码 | 含义 |
+| Exit code | Meaning |
 |---|---|
 | `0` | OK |
-| `64` | 用法错误（参数不对） |
-| `65` | 发现问题 |
+| `64` | Usage error (bad arguments) |
+| `65` | Issues found |
 
-CI 用 `65` 阻断合入。脚本里判断时不要只判非零——`64` 是配置错误，需要人工看；`65` 是文档问题，可以自动修。
+CI uses `65` to block merges. In scripts, do not test for "non-zero" only — `64` is a configuration error needing a human, `65` is a documentation issue that can be auto-fixed.
 
 ---
 
-## 九、配置说明
+## 9. Configuration
 
-### 9.1 无配置文件
+### 9.1 No configuration file
 
-本仓库**没有配置文件**。语言列表由 `locales/` 下的目录自动发现（`cli/config.py` 的 `get_supported_langs()`），术语矩阵硬编码在 `cli/config.py` 的 `TERM_MATRIX_TERMS`。
+This repository **has no configuration file**. The language list is discovered from directories under `locales/` (`get_supported_langs()` in `cli/config.py`), and the glossary matrix is hard-coded as `TERM_MATRIX_TERMS` in `cli/config.py`.
 
-### 9.2 CLI 参数
+### 9.2 CLI arguments
 
-| 参数 | 适用子命令 | 说明 |
+| Argument | Applies to | Notes |
 |---|---|---|
-| `--path` | 全部 | 仓库根目录，默认当前目录 |
-| `--lang` | `check` / `optimize` / `list` / `spec` / `xcheck` / `termcheck` | 语言码，或 `all` |
-| `--reference` | `xcheck` | 基准语言，默认 `zh-CN` |
-| `--name` | `spec` | 规范文件名（含 `.md`） |
-| `--json` | 全部 | 输出结构化 JSON 而非人类可读文本 |
-| `--fix` | `optimize` | 实际执行修复（不带则只预览） |
-| `--backup` | `optimize` | 修复前生成 `.bak` 备份 |
+| `--path` | All | Repository root, defaults to the current directory |
+| `--lang` | `check` / `optimize` / `list` / `spec` / `xcheck` / `termcheck` | A language code, or `all` |
+| `--reference` | `xcheck` | Baseline language, defaults to `zh-CN` |
+| `--name` | `spec` | Specification file name (with `.md`) |
+| `--json` | All | Emit structured JSON instead of human-readable text |
+| `--fix` | `optimize` | Actually apply fixes (omit for preview) |
+| `--backup` | `optimize` | Write `.bak` backups before fixing |
 
-### 9.3 术语矩阵（`cli/config.py`）
+### 9.3 Glossary matrix (`cli/config.py`)
 
 ```python
 TERM_MATRIX_TERMS = ["SemVer", "ADR", "CoC", "CI/CD", "MCP", "TBD"]
 ```
 
-这六个术语**在所有语言中保留原文**，不翻译。`termcheck` 校验它们在正文中的出现形式是否与矩阵一致。
+These six terms **stay in their original form in every language** and are never translated. `termcheck` verifies how they appear in prose against the matrix.
 
-**为什么是这六个**：它们是跨语言的行业缩写，翻译后反而不可检索。例如 `ADR`（Architecture Decision Record）若译成「架构决策记录」，英文读者搜 `ADR` 会搜不到。
+**Why these six**: they are cross-language industry abbreviations whose translations become unsearchable. If `ADR` (Architecture Decision Record) is rendered as "architecture decision record" in prose, an English reader searching `ADR` finds nothing.
 
-### 9.4 退出码
+### 9.4 Exit codes
 
-见 §8.5。定义在 `cli/sopbook.py`：`EXIT_OK = 0`、`EXIT_USAGE = 64`、`EXIT_ISSUES = 65`。
+See §8.5. Defined in `cli/sopbook.py`: `EXIT_OK = 0`, `EXIT_USAGE = 64`, `EXIT_ISSUES = 65`.
 
-### 9.5 CI 环境变量
+### 9.5 CI environment variables
 
-**无自定义环境变量。** CI 只依赖 `GITHUB_TOKEN`（由 Actions 自动注入，权限 `contents: read`）。
+**No custom environment variables.** CI depends only on `GITHUB_TOKEN` (injected by Actions, permission `contents: read`).
 
 ---
 
-## 十、API 与模块说明
+## 10. API and Module Reference
 
-### 10.1 CLI 子命令
+### 10.1 CLI subcommands
 
-| 子命令 | 作用 | 关键实现 |
+| Subcommand | Purpose | Key implementation |
 |---|---|---|
-| `check` | 六类结构检查：断链、孤岛、职责句、围栏、索引计数、占位符 | `checkers.check_language` |
-| `optimize` | 安全自动修复；不带 `--fix` 只预览 | `optimize.optimize` |
-| `list` | 列出某语言目录内的全部规范文件 | `optimize.list_specs` |
-| `spec` | 输出单篇规范全文 | `optimize.get_spec` |
-| `status` | 各语言的完成状态 | `optimize.language_status` |
-| `xcheck` | 跨语种结构一致性 | `checkers.cross_check_language` |
-| `termcheck` | 术语矩阵自洽 | `termcheck.term_check_language` |
-| `filenames` | 跨语种文件名一致性 | `checkers.check_filename_consistency` |
+| `check` | Six structural check classes: broken links, orphans, responsibility statements, fences, index counts, placeholders | `checkers.check_language` |
+| `optimize` | Safe auto-fix; preview only without `--fix` | `optimize.optimize` |
+| `list` | List all specification files in a language directory | `optimize.list_specs` |
+| `spec` | Print one specification in full | `optimize.get_spec` |
+| `status` | Completion status per language | `optimize.language_status` |
+| `xcheck` | Cross-language structural consistency | `checkers.cross_check_language` |
+| `termcheck` | Glossary matrix self-consistency | `termcheck.term_check_language` |
+| `filenames` | Cross-language file-name consistency | `checkers.check_filename_consistency` |
 
-### 10.2 MCP 工具（7 个）
+### 10.2 MCP tools (7)
 
-| 工具名 | 对应 CLI | 参数 |
+| Tool name | Maps to CLI | Arguments |
 |---|---|---|
-| `sopbook_check` | `check` | `lang`（默认 `all`）、`path` |
-| `sopbook_optimize` | `optimize` | `lang`、`path`、`fix`、`backup` |
-| `sopbook_list_specs` | `list` | `lang`、`path` |
-| `sopbook_get_spec` | `spec` | `lang`、`name`、`path` |
+| `sopbook_check` | `check` | `lang` (default `all`), `path` |
+| `sopbook_optimize` | `optimize` | `lang`, `path`, `fix`, `backup` |
+| `sopbook_list_specs` | `list` | `lang`, `path` |
+| `sopbook_get_spec` | `spec` | `lang`, `name`, `path` |
 | `sopbook_language_status` | `status` | `path` |
-| `sopbook_xcheck` | `xcheck` | `reference`、`lang`、`path` |
-| `sopbook_termcheck` | `termcheck` | `lang`、`path` |
+| `sopbook_xcheck` | `xcheck` | `reference`, `lang`, `path` |
+| `sopbook_termcheck` | `termcheck` | `lang`, `path` |
 
-**协议**：stdio JSON-RPC 2.0，支持 `initialize`、`tools/list`、`tools/call`。非法消息返回 `-32600`，不抛异常退出。
+**Protocol**: stdio JSON-RPC 2.0 supporting `initialize`, `tools/list`, `tools/call`. An invalid message returns `-32600` instead of throwing and exiting.
 
-### 10.3 核心模块（`cli/`）
+### 10.3 Core modules (`cli/`)
 
-| 模块 | 行数 | 职责 |
+| Module | Lines | Responsibility |
 |---|---|---|
 | `checkers.py` | 299 | `check_language` / `cross_check_language` / `check_filename_consistency` / `index_links` |
-| `sopbook.py` | 225 | 命令行入口，argparse 子命令分发，退出码 |
-| `optimize.py` | 201 | 修复逻辑、报告输出、`get_spec` / `list_specs` / `language_status` |
+| `sopbook.py` | 225 | Command-line entry, argparse subcommand dispatch, exit codes |
+| `optimize.py` | 201 | Fix logic, report output, `get_spec` / `list_specs` / `language_status` |
 | `parsing.py` | 174 | `strip_code` / `analyze_fences` / `local_md_links` / `has_purpose` / `has_related` |
-| `termcheck.py` | 134 | 术语矩阵校验 |
+| `termcheck.py` | 134 | Glossary matrix verification |
 | `config.py` | 67 | `TERM_MATRIX_TERMS` / `get_supported_langs` |
 
-### 10.4 核心解析函数（`cli/parsing.py`，被 CLI 与 MCP 共用）
+### 10.4 Core parsing functions (`cli/parsing.py`, shared by CLI and MCP)
 
-| 函数 | 作用 |
+| Function | Purpose |
 |---|---|
-| `strip_code(text)` | 移除围栏代码块与行内代码，只留可扫描正文 |
-| `analyze_fences(text)` | 返回 `{"bare_open": [...], "unclosed": [...]}`，检测围栏配对 |
-| `local_md_links(text)` | 提取本地 `.md` 链接目标，过滤外部链接与锚点 |
-| `has_purpose(text)` | 判断是否有职责说明块（首个二级标题前的 `>` 引出段落） |
-| `has_related(text)` | 判断是否有「相关文件」末节（结构判定，语种无关） |
+| `strip_code(text)` | Remove fenced code blocks and inline code, leaving only scannable prose |
+| `analyze_fences(text)` | Return `{"bare_open": [...], "unclosed": [...]}` to detect fence pairing |
+| `local_md_links(text)` | Extract local `.md` link targets, filtering external links and anchors |
+| `has_purpose(text)` | Detect a responsibility statement block (a `>`-quoted paragraph before the first level-2 heading) |
+| `has_related(text)` | Detect a trailing "Related Files" section (structural, language-agnostic) |
 
-### 10.5 MCP 服务器（`mcp/server.py`，400 行）
+### 10.5 MCP server (`mcp/server.py`, 400 lines)
 
-| 组成 | 说明 |
+| Component | Notes |
 |---|---|
-| 传输 | stdio，逐行读 JSON、逐行写 JSON |
-| 方法 | `initialize` / `tools/list` / `tools/call` |
-| 安全 | `get_spec()` 用 `os.path.realpath()` 解析符号链接后再做前缀比对，拦截 `../` 穿越 |
-| 错误 | 非对象消息 → `-32600`；未知方法 → `-32601`；未知工具 → 错误响应，均不退出进程 |
+| Transport | stdio; read a JSON line, write a JSON line |
+| Methods | `initialize` / `tools/list` / `tools/call` |
+| Security | `get_spec()` resolves symlinks with `os.path.realpath()` before prefix comparison, intercepting `../` traversal |
+| Errors | Non-object message → `-32600`; unknown method → `-32601`; unknown tool → error response; the process never exits |
 
 ---
 
-## 十一、目录结构
+## 11. Directory Structure
 
 ```
 sopbook/
-├── README.md                    # 简体中文入口（本文档）
-├── README_EN.md                 # 英文入口
-├── CHANGELOG.md                 # Keep a Changelog 格式，28 行
+├── README.md                    # English entry (this document)
+├── README.zh-CN.md              # Simplified Chinese entry (master edition)
+├── CHANGELOG.md                 # Keep a Changelog format, 28 lines
 ├── LICENSE                      # MIT
-├── THIRD-PARTY.md               # 第三方声明与素材来源
+├── THIRD-PARTY.md               # Third-party statement and asset sources
 │
-├── locales/                     # 2 种语言 × 69 个 .md = 138 个文件
-│   ├── zh-CN/                   # 简体中文（母版，xcheck 基准）
-│   │   ├── README.md            #   索引页，69 条链接
-│   │   ├── 硬规则.md             #   以下 68 篇规范
+├── locales/                     # 2 languages × 69 .md = 138 files
+│   ├── zh-CN/                   # Simplified Chinese (master, xcheck baseline)
+│   │   ├── README.md            #   index page, 69 links
+│   │   ├── 硬规则.md             #   the following are the 68 specifications
 │   │   ├── 提交信息规范.md
 │   │   ├── README标准模板.md
 │   │   ├── 免责声明.md
-│   │   └── …（共 69 个）
-│   └── en-US/                   # English（同 69 篇）
+│   │   └── …（69 in total）
+│   ├── en-US/                   # English (see en-US/README.md for the full list)
+│   └── en-US/                   # English (same 69 documents)
 │
-├── cli/                         # 命令行工具，1332 行（含测试），零依赖
-│   ├── sopbook.py               #   225  入口与子命令分发
+├── cli/                         # Command-line tool, 1332 lines (incl. tests), zero dependencies
+│   ├── sopbook.py               #   225  entry and subcommand dispatch
 │   ├── checkers.py              #   299  check / xcheck / filenames
 │   ├── optimize.py              #   201  optimize / spec / list / status
-│   ├── parsing.py               #   174  围栏、链接、职责句、相关文件
-│   ├── termcheck.py             #   134  术语矩阵
-│   ├── config.py                #    67  术语表与语言发现
-│   ├── test_core.py             #   179  23 项单元测试
-│   └── test_plugin.py           #    53  插件接入测试
+│   ├── parsing.py               #   174  fences, links, responsibility, related files
+│   ├── termcheck.py             #   134  glossary matrix
+│   ├── config.py                #    67  glossary and language discovery
+│   ├── test_core.py             #   179  23 unit tests
+│   └── test_plugin.py           #    53  plugin integration tests
 │
-├── mcp/                         # MCP 服务器，570 行（含测试），零依赖
-│   ├── server.py                #   400  stdio JSON-RPC 2.0，7 个工具
-│   └── test_server.py           #   170  10 项单元测试
+├── mcp/                         # MCP server, 570 lines (incl. tests), zero dependencies
+│   ├── server.py                #   400  stdio JSON-RPC 2.0, 7 tools
+│   └── test_server.py           #   170  10 unit tests
 │
-├── skill/                       # WorkBuddy Skill 源文件
+├── skill/                       # WorkBuddy Skill source
 │   ├── SKILL.md                 #   158
 │   └── references/
 │       └── optimization-rules.md  #  95
 │
-├── expert/                      # WorkBuddy 专家包
+├── expert/                      # WorkBuddy Expert package
 │   ├── README.md                #    47
 │   ├── agents/sopbook-docs-optimizer.md   # 46
 │   ├── avatars/expert.png
 │   └── .codebuddy-plugin/plugin.json
 │
-├── dist/                        # Skill 打包产物
-│   └── sopbook-optimize.zip     #    6 KB，2 个文件
+├── dist/                        # Skill package artifact
+│   └── sopbook-optimize.zip     #    6 KB, 2 files
 │
 └── .github/workflows/
-    └── ci.yml                   # 4 版本矩阵 + MCP 冒烟
+    └── ci.yml                   # 4-version matrix + MCP smoke test
 ```
 
-### 11.1 数量核对
+### 11.1 Count verification
 
-| 项 | 数量 |
+| Item | Count |
 |---|---|
-| 全仓文件（除 `.git`） | **868** |
-| 规范文档（`locales/**/*.md`） | **138**（2 × 69） |
-| 单语言文件数 | **69**（68 篇规范 + 1 索引页） |
-| Python 代码 | **1902** 行（`cli` 1332 + `mcp` 570），其中测试 **402** 行（`test_core` 179 + `test_plugin` 53 + `test_server` 170） |
-| 文档行数 | **15489** 行 |
+| All files (excluding `.git`) | **868** |
+| Specification documents (`locales/**/*.md`) | **138** (2 × 69) |
+| Files per language | **69** (68 specifications + 1 index page) |
+| Python code | **1902** lines (`cli` 1332 + `mcp` 570), of which tests are **402** lines (`test_core` 179 + `test_plugin` 53 + `test_server` 170) |
+| Document lines | **15489** lines |
 
 ---
 
-## 十二、性能表现
+## 12. Performance
 
-### 12.1 检查耗时（实测，Apple M5 Max）
+### 12.1 Check timings (measured, Apple M5 Max)
 
-| 命令 | 规模 | 耗时 |
+| Command | Scale | Time |
 |---|---|---|
-| `check --lang zh-CN` | 69 文档 | < 0.2 s |
-| `check --lang all` | 138 文档 | < 1 s |
-| `xcheck --reference zh-CN` | 69 篇 × 11 语种比对 | < 1 s |
-| `termcheck --lang all` | 12 语种 × 6 术语 | < 0.5 s |
-| `optimize --lang all`（预览） | 138 文档 | < 1 s |
-| `unittest cli.test_core` | 23 项 | < 0.01 s |
-| `unittest mcp.test_server` | 10 项 | 0.13 s |
+| `check --lang zh-CN` | 69 documents | < 0.2 s |
+| `check --lang all` | 138 documents | < 1 s |
+| `xcheck --reference zh-CN` | 69 items × 11 languages compared | < 1 s |
+| `termcheck --lang all` | 2 languages × 6 terms | < 0.5 s |
+| `optimize --lang all` (preview) | 138 documents | < 1 s |
+| `unittest cli.test_core` | 23 tests | < 0.01 s |
+| `unittest mcp.test_server` | 10 tests | 0.13 s |
 
-**全部门禁在 3 秒内跑完**，可以作为 pre-commit hook 使用。
+**All gates finish within 3 seconds**, so they can be used as a pre-commit hook.
 
-### 12.2 CI 耗时
+### 12.2 CI timings
 
-| 作业 | 耗时 |
+| Job | Time |
 |---|---|
-| `spec-check`（单 Python 版本） | 约 25–30 s |
-| `mcp-smoke` | 约 15 s |
-| **全流程（4 版本并行）** | **约 30 s** |
+| `spec-check` (single Python version) | ~25–30 s |
+| `mcp-smoke` | ~15 s |
+| **Full pipeline (4 versions in parallel)** | **~30 s** |
 
-### 12.3 规模上限
+### 12.3 Scale limits
 
-| 维度 | 当前 | 观察到的瓶颈 |
+| Dimension | Current | Observed bottleneck |
 |---|---|---|
-| 语言数 | 12 | 无。加语言只加目录，不改代码 |
-| 单语言文件数 | 69 | 无 |
-| 文档总量 | 138 | 线性扫描，`check --lang all` 仍在 1 s 内 |
-| 单文件体积 | 多数 < 15 KB | 无特殊处理 |
+| Languages | 12 | None. Adding a language adds a directory, not code |
+| Files per language | 69 | None |
+| Total documents | 138 | Linear scan; `check --lang all` still under 1 s |
+| Single file size | Mostly < 15 KB | No special handling |
 
-### 12.4 无基准对比
+### 12.4 No benchmark comparison
 
-**没有与其他文档检查工具的吞吐对比。** 理由：`markdownlint`、`vale` 等工具检查的是**排版与文风**，本仓库检查的是**跨文件结构一致性**（孤岛、索引计数、跨语种映射），任务不同，比较无意义。
-
----
-
-## 十三、安全与隐私
-
-### 13.1 数据
-
-| 项 | 状态 |
-|---|---|
-| 用户数据收集 | **无** |
-| 遥测 / 上报 | **无** |
-| 网络请求 | **无**。CLI 与 MCP 服务器全部离线运行，`grep -rn "urllib\|requests\|socket\|http" cli mcp` 为空 |
-| 读取范围 | 仅 `--path` 指定目录下的 `locales/**/*.md` |
-| 写入范围 | 仅在 `optimize --fix` 时写 `locales/` 内文件，且 `--backup` 会先写 `.bak` |
-
-### 13.2 路径穿越防护
-
-`mcp/server.py` 的 `get_spec(lang, name)`：
-
-1. 用 `os.path.realpath()` 解析符号链接（防 `symlink → /etc/passwd`）
-2. 与 `locales/<lang>/` 的真实路径做前缀比对
-3. 不符则返回「非法文件名」，不读文件
-
-**CI 有专门测试**：传入 `../../etc/passwd`，断言输出不含 `root:` 且含拒绝信息。
-
-### 13.3 供应链
-
-| 项 | 状态 |
-|---|---|
-| 运行时第三方包 | 无 |
-| CI Action | 2 个官方 Action（`checkout@v4`、`setup-python@v5`） |
-| `pip install` | **CI 中不存在** |
-| 锁文件 | 不需要（无依赖） |
-
-### 13.4 隐私
-
-规范文本不含任何个人信息。`expert/avatars/expert.png` 为本仓库自制素材。唯一的个人信息是 `LICENSE` 与 `THIRD-PARTY.md` 中的著作权人署名 `ntars`，属必要署名。
-
-### 13.5 局限
-
-| 项 | 说明 |
-|---|---|
-| 无签名验证 | `optimize --fix` 写入的文件无校验和，依赖 `.bak` 与 git |
-| CI Action 未钉 SHA | 用 `@v4` / `@v5` 标签而非 commit SHA，理论上存在标签被改写的风险 |
-| 术语检查是字面量 | `termcheck` 靠字符串匹配，无法识别同义替换 |
+**There is no throughput comparison against other documentation checkers.** Reason: `markdownlint`, `vale`, and similar tools check **typesetting and style**, while this repository checks **cross-file structural consistency** (orphans, index counts, cross-language mapping). Different tasks; a comparison would be meaningless.
 
 ---
 
-## 十四、兼容性说明
+## 13. Security and Privacy
 
-### 14.1 平台
+### 13.1 Data
 
-| 平台 | 状态 |
+| Item | Status |
 |---|---|
-| macOS（Apple Silicon / Intel） | ✅ 实测 |
-| Linux x86_64 | ✅ CI 实测（ubuntu-24.04 / ubuntu-latest） |
-| Windows | 🟡 理论可用（纯标准库、`pathlib` 处理路径），未实测 |
-| 任意平台 + Python 3.8+ | 🟡 应可用 |
+| User data collection | **None** |
+| Telemetry / reporting | **None** |
+| Network requests | **None**. CLI and MCP server run fully offline; `grep -rn "urllib\|requests\|socket\|http" cli mcp` returns nothing |
+| Read scope | Only `locales/**/*.md` under the `--path` directory |
+| Write scope | Only files inside `locales/`, only with `optimize --fix`, and `--backup` writes `.bak` first |
 
-### 14.2 Python 版本
+### 13.2 Path traversal protection
 
-见 §6.4。**最低 3.8，已在 CI 验证。**
+`get_spec(lang, name)` in `mcp/server.py`:
 
-### 14.3 文档格式
+1. Resolves symlinks with `os.path.realpath()` (defeats `symlink → /etc/passwd`)
+2. Prefix-compares against the real path of `locales/<lang>/`
+3. On mismatch returns "illegal file name" without reading the file
 
-| 格式 | 支持 |
+**CI has a dedicated test**: pass `../../etc/passwd`, assert the output contains no `root:` and does contain a rejection message.
+
+### 13.3 Supply chain
+
+| Item | Status |
 |---|---|
-| Markdown（CommonMark） | ✅ |
-| GFM 表格与任务列表 | ✅（`xcheck` 统计表格数） |
-| 围栏代码块（反引号 / 波浪线） | ✅ 两种都识别 |
-| MDX / 自定义语法扩展 | ❌ 不支持，会干扰围栏解析 |
-| HTML 块 | 🟡 可读但不参与结构统计 |
+| Third-party runtime packages | None |
+| CI Actions | 2 official Actions (`checkout@v4`, `setup-python@v5`) |
+| `pip install` | **Absent from CI** |
+| Lock file | Not needed (no dependencies) |
 
-### 14.4 目录约定（硬要求）
+### 13.4 Privacy
 
-`check` 与 `xcheck` 假定以下结构：
+Specification text contains no personal information. `expert/avatars/expert.png` is an asset made for this repository. The only personal information is the copyright holder name `ntars` in `LICENSE` and `THIRD-PARTY.md`, which is a required attribution.
+
+### 13.5 Limitations
+
+| Item | Notes |
+|---|---|
+| No signature verification | Files written by `optimize --fix` carry no checksum; relies on `.bak` and git |
+| CI Actions not pinned to SHA | Uses `@v4` / `@v5` tags rather than commit SHAs, so tag rewriting is theoretically possible |
+| Term checks are literal | `termcheck` relies on string matching and cannot detect synonym substitution |
+
+---
+
+## 14. Compatibility
+
+### 14.1 Platforms
+
+| Platform | Status |
+|---|---|
+| macOS (Apple Silicon / Intel) | ✅ Measured |
+| Linux x86_64 | ✅ Measured in CI (ubuntu-24.04 / ubuntu-latest) |
+| Windows | 🟡 Theoretically works (pure standard library, `pathlib` for paths), not measured |
+| Any platform + Python 3.8+ | 🟡 Should work |
+
+### 14.2 Python versions
+
+See §6.4. **Minimum 3.8, verified in CI.**
+
+### 14.3 Document formats
+
+| Format | Support |
+|---|---|
+| Markdown (CommonMark) | ✅ |
+| GFM tables and task lists | ✅ (`xcheck` counts tables) |
+| Fenced code blocks (backticks / tildes) | ✅ Both recognised |
+| MDX / custom syntax extensions | ❌ Not supported; interferes with fence parsing |
+| HTML blocks | 🟡 Readable but excluded from structural statistics |
+
+### 14.4 Directory convention (hard requirement)
+
+`check` and `xcheck` assume the following structure:
 
 ```
 <path>/
 └── locales/
-    └── <lang-code>/          # 如 zh-CN、en-US
-        ├── README.md         # 索引页（xcheck 靠它的链接顺序建立映射）
-        └── *.md              # 规范文件
+    └── <lang-code>/          # e.g. en-US, zh-CN
+        ├── README.md         # index page (xcheck builds the mapping from its link order)
+        └── *.md              # specification files
 ```
 
-**不符合此结构的仓库无法直接使用**。若你的仓库是单语言且无 `locales/`，需先按 [`多语言规范`](./locales/zh-CN/多语言规范.md) 建立目录（哪怕只有一种语言）。
+**Repositories that do not follow this structure cannot use the tools directly.** If your repository is single-language with no `locales/`, first create the directories per the [multilingual specification](./locales/en-US/multilingual-specification.md), even if there is only one language.
 
-### 14.5 与其他工具的共存
+### 14.5 Coexistence with other tools
 
-| 工具 | 共存 |
+| Tool | Coexistence |
 |---|---|
-| `markdownlint` | ✅ 互补，检查排版而非结构 |
-| `vale` / `textlint` | ✅ 互补，检查文风 |
-| 静态站点生成器（Hugo / VitePress） | ✅ 纯 Markdown，可作内容源 |
-| pre-commit | ✅ 全部检查 3 秒内完成 |
+| `markdownlint` | ✅ Complementary; checks typesetting, not structure |
+| `vale` / `textlint` | ✅ Complementary; checks style |
+| Static site generators (Hugo / VitePress) | ✅ Plain Markdown works as a content source |
+| pre-commit | ✅ All checks complete within 3 seconds |
 
 ---
 
-## 十五、已知问题与限制
+## 15. Known Issues and Limitations
 
-### 15.1 已知问题
+### 15.1 Known issues
 
-| # | 问题 | 影响 | 状态 |
+| # | Issue | Impact | Status |
 |---|---|---|---|
-| 1 | **`has_related` 曾长期误报 759 处** | CI 从 2026-11-29 起为红。根因是只匹配中文「相关文件」与英文小写 `Related files`，而实际标题是 `Related Files` / `相關檔案` / `関連ファイル` 等 | ✅ **已修复**（结构判定），补 6 条回归测试 |
-| 2 | **`filenames` 子命令输出误导** | 它把各语言的不同文件名视为「缺失」。实际是多语言项目**应该**用本语言文件名 | ⚠️ 工具可用但输出口径需调整；当前不在 CI 门禁内 |
-| 3 | **`dist/` 打包是手工步骤** | 改 `skill/SKILL.md` 后需手动重新打包 zip，容易忘 | ⚠️ 无自动化 |
-| 4 | **根目录 README 不被自身检查覆盖** | `check` 只扫 `locales/`，根 `README.md` / `README_EN.md` 不走结构校验，靠自觉 | ⚠️ 已知缺口 |
-| 5 | **`CHANGELOG.md` 版本日期是占位符** | `[1.1.0] - 2024-XX-XX` 未填实际日期 | ⚠️ 待填 |
-| 6 | **`THIRD-PARTY.md` 为本次补齐** | 此前仓库无 THIRD-PARTY.md，与本仓库自己的 `THIRD-PARTY规范` 第 1 节冲突 | ✅ **已修复** |
-| 7 | **`optimize --fix` 无幂等性断言** | CI 只验「修复预览为 0」，未验「重复执行 fix 结果不变」 | ⚠️ 未覆盖 |
+| 1 | **`has_related` long produced 759 false positives** | CI had been red since 2026-11-29. Root cause: it matched only the Chinese `相关文件` and the English lowercase `Related files`, while actual headings were `Related Files` / `相關檔案` / `関連ファイル` and so on | ✅ **Fixed** (structural detection), plus 6 regression tests |
+| 2 | **`filenames` subcommand output is misleading** | It treats differing translated file names as "missing". In a multilingual project, localised file names are **expected** | ⚠️ Tool works but the reporting semantics need rework; not part of the CI gate |
+| 3 | **`dist/` packaging is a manual step** | After editing `skill/SKILL.md` the zip must be rebuilt by hand, and is easy to forget | ⚠️ Not automated |
+| 4 | **Root READMEs are not covered by the self-check** | `check` scans only `locales/`; the root `README.md` / `README.zh-CN.md` are not structurally verified and rely on discipline | ⚠️ Known gap |
+| 5 | **`CHANGELOG.md` version dates are placeholders** | `[1.1.0] - 2024-XX-XX` has no real date | ⚠️ To be filled |
+| 6 | **`THIRD-PARTY.md` was added in this round** | The repository previously had no THIRD-PARTY.md, contradicting section 1 of its own `third-party-specification.md` | ✅ **Fixed** |
+| 7 | **`optimize --fix` has no idempotency assertion** | CI verifies "fix preview is zero" but not "running fix twice changes nothing" | ⚠️ Not covered |
 
-### 15.2 内容性局限
+### 15.2 Content limitations
 
-| 项 | 说明 |
+| Item | Notes |
 |---|---|
-| 不含可执行校验脚本 | 规范是方法论模板，不提供业务逻辑的检查工具 |
-| 示例参数需替换 | 所有示例中的项目名、版本号、路径均为占位，须按实际替换 |
-| 法律文本仅供参考 | LICENSE / THIRD-PARTY.md / 免责声明的中译仅供参考，以英文原文为准 |
-| 无 `manifest.json` | 机器可读清单以规范与示例形式提供，程序化接入时需按示例生成 |
-| 语义级校对仍靠人工 | 自动检查只覆盖结构，措辞质量、逻辑一致性无法自动判断 |
-| 英文译文漂移 | 结构校验通过，但英文表达的自然度未经母语者逐篇审校 |
+| No executable validation scripts | The specifications are methodology templates; they provide no business-logic checking tools |
+| Sample parameters must be replaced | Every project name, version, and path in examples is a placeholder and must be substituted |
+| Legal text is reference only | Translations of LICENSE / THIRD-PARTY.md / disclaimer are for reference; the English original prevails |
+| No `manifest.json` | The machine-readable manifest is provided as specification and example; generate it from the example for programmatic access |
+| Semantic proofreading remains manual | Automated checks cover structure only; wording quality and logical consistency cannot be judged automatically |
+| English translation drift | Structural checks pass, but naturalness has not been reviewed by a native speaker line by line |
 
-### 15.3 未实现功能
+### 15.3 Unimplemented features
 
-| 功能 | 说明 |
+| Feature | Notes |
 |---|---|
-| `manifest.json` 生成器 | 从 `locales/` 自动产出机器可读清单 |
-| 语义级检查 | 检测「同一概念用了两种说法」 |
-| 单语言模式 | 无 `locales/` 结构的扁平仓库直接检查 |
-| 增量检查 | 只检查 git diff 涉及的文件（当前全量扫描，但已够快） |
-| Skill 自动打包 | 改源文件后自动更新 `dist/*.zip` |
+| `manifest.json` generator | Auto-produce a machine-readable manifest from `locales/` |
+| Semantic-level checks | Detect "one concept, two phrasings" |
+| Single-language mode | Check flat repositories with no `locales/` structure |
+| Incremental checking | Check only files touched by `git diff` (currently full scan, but already fast enough) |
+| Automatic Skill packaging | Rebuild `dist/*.zip` after source edits |
 
-### 15.4 不做什么
+### 15.4 What this project does not do
 
-| 不做 | 原因 |
+| Not doing | Reason |
 |---|---|
-| 代码风格检查 | 那是 linter 的职责，本仓库只谈「团队约定写在哪」 |
-| 自动翻译 | 译文质量要求高，机器翻译会破坏结构指纹 |
-| 生成项目脚手架 | 只有 9 份可复制模板，不做代码生成器 |
-| 合规认证 | 参考开源合规要求，但不构成法律意见 |
-| 静态站点 | 纯 Markdown 保持可被任何渲染器读取 |
+| Code style checking | That is a linter's job; this repository only says "where the team conventions are written down" |
+| Automatic translation | Translation quality demands are high; machine translation destroys structural fingerprints |
+| Project scaffolding generation | Only nine copy-ready templates; no code generator |
+| Compliance certification | References open-source compliance requirements but constitutes no legal advice |
+| Static site | Plain Markdown stays readable by any renderer |
 
 ---
 
-## 十六、更新日志
+## 16. Changelog
 
-完整记录见 [CHANGELOG.md](./CHANGELOG.md)（Keep a Changelog 格式，语义化版本）。
+The full record is in [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog format, semantic versioning).
 
-### `2.1.0`（当前）
+### `2.1.0` (current)
 
 **Changed**
 
-- 版本管理规范引入**双通道模型**：正式版版本号为纯数字 `主.次.修`；预发布版恢复 `-alpha.N` / `-beta.N` / `-rc.N`，原「禁止预发布后缀」条款作废
-- 推送与发布规范的 tag 格式改为纯数字 `MAJOR.MINOR.PATCH`，新增预发布 tag 条款
-- 变更日志规范新增三条：`1.0.0` 小节写功能介绍、每次 release 正文即 CHANGELOG 对应小节原文、预发布条目单列
-- 全仓中英双版 34 份文档统一去除版本示例的 `v` 前缀
+- The version-management specification introduces a **two-channel model**: stable releases use plain `MAJOR.MINOR.PATCH`; prereleases restore `-alpha.N` / `-beta.N` / `-rc.N`, and the former "no prerelease suffix" clause is withdrawn
+- The push-and-release specification's tag format becomes plain `MAJOR.MINOR.PATCH`, with a new clause for prerelease tags
+- The changelog specification adds three rules: the `1.0.0` section describes features rather than fixes; each release body is the matching CHANGELOG section verbatim; prerelease entries are listed separately
+- All 34 Chinese and English documents drop the `v` prefix from version examples
 
 **Removed**
 
-- 「无后缀原则」「预发布单开仓库」等与双通道模型冲突的旧条款
+- The "no suffix" principle and "prereleases live in a separate repository" clause, both in conflict with the two-channel model
 
 ### `2.0.0`
 
-**Changed（破坏性）**
+**Changed (breaking)**
 
-- 全仓统一为单一 MIT 许可
-- 第三方声明文件统一为 `THIRD-PARTY.md`，对应规范在简体中文与英文两版中更名为 `THIRD-PARTY规范` / `third-party-specification.md`
-- `LICENSE规范` 第 3 节改为「单一许可的文件布局」，「许可决策与确认流程」整节移除
-- `THIRD-PARTY规范` 第 3 节改为「单一许可下的声明方式」
-- `开源合规规范` 第 4 节的许可兼容性改为按根 `LICENSE` 统一判定
-- `存量项目对齐检查清单` F2 改为比对根 `LICENSE` 与 `THIRD-PARTY.md` 声明
+- The whole repository is now under a single MIT licence; layered licensing is no longer supported
+- The third-party statement file is standardised as `THIRD-PARTY.md`; the matching specification is renamed in the Chinese and English editions to `THIRD-PARTY规范` / `third-party-specification.md`
+- `LICENSE specification` section 3 becomes "file layout for a single licence"; the former "layered decision and confirmation workflow" section is removed
+- `THIRD-PARTY specification` section 3 becomes "declaring a single licence"
+- `Open source compliance specification` section 4 now judges compatibility against the root `LICENSE` only
+- `Legacy project alignment checklist` F2 now compares the root `LICENSE` with the `THIRD-PARTY.md` declaration
 
 ### `1.1.0`
 
 **Added**
 
-- 中英双语本地化（`zh-CN`、`en-US`）
-- MCP 服务器，7 个工具
-- 专家包（CodeBuddy 集成）
-- CLI 核心解析单元测试（`cli/test_core.py`）
-- CI Python 版本矩阵：3.8 / 3.10 / 3.12 / 3.13
+- Localisation into Chinese and English (`zh-CN`, `en-US`)
+- MCP server with 7 tools
+- Expert package (CodeBuddy integration)
+- CLI core parsing unit tests (`cli/test_core.py`)
+- CI Python version matrix: 3.8 / 3.10 / 3.12 / 3.13
 
 **Changed**
 
-- `get_spec()` 路径穿越修复：用 `os.path.realpath()` 解析符号链接后再比对
-- `server/discover`：用标准 `serverInfo` 字段替换非标准的 `_meta.io.modelcontextprotocol/serverInfo`
+- `get_spec()` path traversal fix: resolve symlinks with `os.path.realpath()` before comparison
+- `server/discover`: replaced the non-standard `_meta.io.modelcontextprotocol/serverInfo` with the standard `serverInfo` field
 
-### 本轮（README 规范化 + 缺陷修复）
+### This round (README normalisation + defect fixes)
 
 **Fixed**
 
-- **`has_related()` 语种无关化**：原实现只认「相关文件」与 `Related files`，导致英文版共 **759 处误报**，CI 长期为红。改为结构判定（末节含本地 `.md` 链接）+ 中英双语词根兜底，并补 6 条回归测试
-- **补齐 `THIRD-PARTY.md`**：此前缺失，与本仓库自身 `THIRD-PARTY规范` 第 1 节冲突
+- **`has_related()` made language-agnostic**: the previous implementation recognised only `相关文件` and `Related files`, producing **759 false positives** in the English edition and keeping CI red indefinitely. Replaced with structural detection (a local `.md` link in the last section) plus root-word fallback for both languages, with 6 new regression tests
+- **`THIRD-PARTY.md` added**: previously missing, contradicting section 1 of this repository's own `third-party-specification.md`
 
 **Docs**
 
-- 根 `README.md` / `README_EN.md` 按 20 章规范重写，中英逐章对应
-- 首屏新增实测状态块（138 文档 / 0 问题 / 1902 行代码 / 4 版本全绿）
-- 补齐 §3 核心功能、§5 工程取舍（12 条）、§9 配置、§10 API、§12 性能、§13 安全、§14 兼容性
-- §15 集中列出 7 项已知问题（含本次修复的 759 误报根因）
+- Root `README.md` / `README.zh-CN.md` rewritten to the 20-section specification, corresponding chapter by chapter between Chinese and English
+- New measured status block on the front page (138 documents / 0 issues / 1902 lines of code / 4 versions green)
+- Completed §3 core features, §5 engineering trade-offs (12 items), §9 configuration, §10 API, §12 performance, §13 security, §14 compatibility
+- §15 now lists 7 known issues, including the root cause of the 759 false positives fixed in this round
 
-**校验结果**
+**Verification results**
 
 ```
-check --lang all      → 文档数：138，问题数：0
-xcheck                → 检查篇目：69，问题数：0
-termcheck             → 问题数：0
-optimize              → 计划修复：0
+check --lang all      → documents: 138, issues: 0
+xcheck                → items checked: 69, issues: 0
+termcheck             → issues: 0
+optimize              → planned fixes: 0
 unittest cli.test_core    → Ran 23 tests ... OK
 unittest mcp.test_server  → Ran 10 tests ... OK
 ```
 
 ---
 
-## 十七、后续路线图
+## 17. Future Roadmap
 
-**所有条目均为非承诺计划，按实际需要调整，不设交付日期。**
+**All items are non-committal plans, adjusted to actual needs, with no delivery dates.**
 
-| 优先级 | 事项 | 判据 |
+| Priority | Item | Acceptance criterion |
 |---|---|---|
-| **高** | 修正 `filenames` 子命令的输出口径 | 不再把「翻译文件名不同」报为缺失；区分「真缺失」与「已翻译」 |
-| **高** | 把根目录 README 纳入自身结构检查 | `check --include-root` 覆盖根 `README*.md` |
-| 中 | Skill 自动打包 | 无（改 `skill/` 后自动重建 `dist/*.zip`） |
-| 中 | `manifest.json` 生成器 | `python3 cli/sopbook.py manifest --out manifest.json` 产出的清单被 MCP 直接消费 |
-| 中 | `optimize --fix` 幂等性断言 | CI 中连续执行两次，第二次 `planned=0` |
-| 低 | 语义级重复检测 | 识别「同一概念两种说法」，误报率需人工抽样可接受 |
-| 低 | 单语言扁平仓库支持 | 无 `locales/` 结构的仓库可直接检查 |
-| 低 | 英文母语审校 | 结构校验通过之外，表达自然度经母语者逐篇确认 |
-| 低 | `CHANGELOG.md` 补实际日期 | `1.1.0` 的 `2024-XX-XX` 填为真实日期 |
+| **High** | Correct the `filenames` subcommand's reporting semantics | No longer reports "translated file name differs" as missing; distinguishes "genuinely missing" from "already translated" |
+| **High** | Bring the root READMEs under the self-check | `check --include-root` covers root `README*.md` |
+| Medium | Automatic Skill packaging | None (rebuild `dist/*.zip` after `skill/` changes) |
+| Medium | `manifest.json` generator | `python3 cli/sopbook.py manifest --out manifest.json` produces a manifest MCP can consume directly |
+| Medium | `optimize --fix` idempotency assertion | Two consecutive runs in CI; the second reports `planned=0` |
+| Low | Semantic duplicate detection | Identifies "one concept, two phrasings"; false-positive rate acceptable under manual sampling |
+| Low | Single-language flat repository support | Repositories without `locales/` can be checked directly |
+| Low | Native-speaker review for English | Naturalness confirmed beyond passing structural checks, document by document |
+| Low | Real dates in `CHANGELOG.md` | `2024-XX-XX` for `1.1.0` replaced with the actual date |
 
-**不做的事**
+**Things we will not do**
 
-- 不做代码 linter（职责冲突）
-- 不做自动翻译（破坏结构指纹）
-- 不做静态站点（保持纯 Markdown 可移植性）
-- 不承诺具体语言新增时间表
+- No code linter (conflict of responsibility)
+- No automatic translation (destroys structural fingerprints)
+- No static site (to keep plain Markdown portable)
+- No commitment to timelines for new languages
 
 ---
 
-## 十八、参与贡献
+## 18. Contributing
 
-### 18.1 欢迎什么
+### 18.1 What is welcome
 
-| 欢迎 | 不欢迎 |
+| Welcome | Not welcome |
 |---|---|
-| 指出某条规范的字段定义有歧义或缺字段 | 只改错别字的 PR（除非批量） |
-| 新增语言翻译（须通过 `xcheck`） | 未经 `xcheck` 验证的翻译 |
-| 指出检查器的逻辑错误（如这次的 `has_related`） | 为「让 CI 变绿」而放宽判据 |
-| 补充真实项目中的反例 | 把规范改写成某个特定技术栈的专用指南 |
-| 结构校验规则的改进建议 | 引入第三方依赖 |
+| Pointing out ambiguous or missing field definitions in a specification | Typo-only PRs (unless batch) |
+| New language translations (must pass `xcheck`) | Translations not verified by `xcheck` |
+| Pointing out checker logic errors (like the `has_related` case) | Loosening criteria just to "make CI green" |
+| Adding counter-examples from real projects | Rewriting specifications into a stack-specific guide |
+| Improvements to structural check rules | Introducing third-party dependencies |
 
-### 18.2 贡献流程
+### 18.2 Contribution flow
 
-1. 读 [`贡献指南规范`](./locales/zh-CN/贡献指南规范.md) 与 [`硬规则`](./locales/zh-CN/硬规则.md)。
-2. 改规范：在 `locales/zh-CN/` 下修改母版，然后同步全部 11 种译语种。
-3. 改代码：跑全部门禁。
+1. Read the [contribution guide specification](./locales/en-US/contribution-guide-specification.md) and [hard rules](./locales/en-US/hard-rules.md).
+2. Changing a specification: edit the master under `locales/zh-CN/`, then synchronise all 11 translated editions.
+3. Changing code: run all gates.
 
 ```bash
 python3 cli/sopbook.py check --path . --lang all
 python3 cli/sopbook.py xcheck --path . --reference zh-CN --lang all
 python3 cli/sopbook.py termcheck --path . --lang all
-python3 cli/sopbook.py optimize --path . --lang all      # 期望「计划修复：0」
+python3 cli/sopbook.py optimize --path . --lang all      # expect "planned fixes: 0"
 python3 -m unittest cli.test_core -v
 python3 -m unittest discover -s mcp -p 'test_*.py' -v
 ```
 
-4. 提交信息按 [`提交信息规范`](./locales/zh-CN/提交信息规范.md)（Conventional Commits）。
+4. Write commit messages per the [commit message specification](./locales/en-US/commit-message-specification.md) (Conventional Commits).
 
-### 18.3 新增语言的硬要求
+### 18.3 Hard requirements for a new language
 
-| 要求 | 检查方式 |
+| Requirement | How it is checked |
 |---|---|
-| 69 个文件齐备 | `ls locales/xx-XX/*.md \| wc -l` → 69 |
-| 索引页链接顺序与基准一致 | `xcheck` |
-| 术语矩阵术语保留原文 | `termcheck` |
-| 每篇有职责句 | `check` |
-| 每篇有「相关文件」末节 | `check` |
+| 69 files present | `ls locales/xx-XX/*.md \| wc -l` → 69 |
+| Index page link order matches the baseline | `xcheck` |
+| Glossary terms kept in original form | `termcheck` |
+| Every file has a responsibility statement | `check` |
+| Every file has a trailing "Related Files" section | `check` |
 
-### 18.4 行为准则与投稿入口
+### 18.4 Code of conduct and submission entry points
 
-遵循 [`行为准则规范`](./locales/zh-CN/行为准则规范.md)。技术争论可以尖锐，人身攻击不行。
+Follow the [code of conduct specification](./locales/en-US/code-of-conduct-specification.md). Technical argument may be sharp; personal attacks are not.
 
-| 文件 | 作用 |
+| File | Purpose |
 |---|---|
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | 参与方式、分支模型、提交格式、六条门禁命令与 PR 自查表 |
-| [`SECURITY.md`](./SECURITY.md) | 支持版本、私有上报入口、**攻击面界定**（哪些属于、哪些不属于安全问题） |
-| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 承诺、期望行为、四级处置与举报渠道 |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | How to take part, branch model, commit format, the six gate commands and a PR self-check list |
+| [`SECURITY.md`](./SECURITY.md) | Supported versions, private reporting entry, and an **attack-surface definition** (what counts as a security issue and what does not) |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Our pledge, expected behaviour, four enforcement levels and a reporting channel |
 
 ---
 
-## 十九、版权与许可
+## 19. License
 
 Copyright © 2026 ntars. Licensed under MIT.
 
-| 范围 | 许可 |
+| Scope | License |
 |---|---|
-| 全部内容（`locales/`、`cli/`、`mcp/`、`skill/`、`expert/`、文档） | **MIT** |
-| 项目名称、图标、商标 | **不随代码授权** |
+| All content (`locales/`, `cli/`, `mcp/`, `skill/`, `expert/`, documents) | **MIT** |
+| Project name, icons, trademarks | **Not licensed with the code** |
 
-全文见 [LICENSE](./LICENSE)。各语言的规范内容同样适用 MIT。
+Full text in [LICENSE](./LICENSE). Specification content in every language is equally covered by MIT.
 
-**第三方组件**：无运行时依赖。详见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
+**Third-party components**: none at runtime. See [THIRD-PARTY.md](./THIRD-PARTY.md).
 
 ---
 
-## 二十、THIRD-PARTY.md 合规声明
+## 20. THIRD-PARTY.md Compliance Statement
 
-### 20.1 第三方组件
+### 20.1 Third-party components
 
-| 组件 | 状态 |
+| Component | Status |
 |---|---|
-| 运行时第三方依赖 | **无** |
-| 构建工具依赖 | **无**（无 `pip install`、无 `package.json`） |
-| CI Action | `actions/checkout@v4`、`actions/setup-python@v5`（官方，MIT，不写入仓库） |
-| 预编译二进制 | **无** |
+| Third-party runtime dependencies | **None** |
+| Build tool dependencies | **None** (no `pip install`, no `package.json`) |
+| CI Actions | `actions/checkout@v4`, `actions/setup-python@v5` (official, MIT, not vendored) |
+| Precompiled binaries | **None** |
 
-完整声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
+Full statement in [THIRD-PARTY.md](./THIRD-PARTY.md).
 
-### 20.2 素材与数据来源
+### 20.2 Assets and data sources
 
-| 素材 | 来源 |
+| Asset | Source |
 |---|---|
-| 中英双语规范正文 | 本仓库自行撰写，非翻译自第三方文档 |
-| README 模板调研报告 | 引用的头部开源项目 README 仅作调研对象被描述与比较，未复制正文；链接指向原仓库 |
-| `expert/avatars/expert.png` | 本仓库自制 |
-| 徽章 | GitHub Actions、shields.io 生成的外部图片链接，不含在仓库内 |
+| Specification text in Chinese and English | Written in this repository, not translated from third-party documents |
+| README template research report | Leading open-source READMEs are described and compared as research subjects only; no body text is copied; links point to the original repositories |
+| `expert/avatars/expert.png` | Made for this repository |
+| Badges | External image links generated by GitHub Actions, shields.io; not stored in the repository |
 
-### 20.3 商标声明
+### 20.3 Trademark statement
 
-- `sopbook` 为项目名称
-- 不使用任何第三方商标作为项目标识
-- `GitHub`、`Python` 等名称的使用属描述性引用
+- `sopbook` is the project name
+- No third-party trademark is used as a project identifier
+- Uses of names such as `GitHub` and `Python` are descriptive references
 
-### 20.4 免责
+### 20.4 Disclaimer
 
-规范内容按「现状」提供参考，**不构成法律意见或专业咨询**。使用前应自行评估适用性并验证结果。中文免责声明见 [`locales/zh-CN/免责声明.md`](./locales/zh-CN/免责声明.md)，其余 11 种语言目录内提供对应译本。
+Specification content is provided "as is" for reference and **does not constitute legal advice or professional consulting**. Evaluate applicability and verify results before use. The English disclaimer is in [`locales/en-US/disclaimer.md`](./locales/en-US/disclaimer.md); the other 11 language directories provide corresponding translations.
 
-### 20.5 一致性要求（自查）
+### 20.5 Consistency requirements (self-check)
 
-依本仓库 [`THIRD-PARTY规范`](./locales/zh-CN/THIRD-PARTY规范.md) 第 2 节，THIRD-PARTY.md 与 README 第 6 章（技术栈与依赖）、第 19 章（版权与许可）、第 20 章（THIRD-PARTY.md 合规声明）的组件与许可证信息须完全一致：
+Per section 2 of this repository's [`third-party-specification.md`](./locales/en-US/third-party-specification.md), the component and license information in THIRD-PARTY.md must be fully consistent with README chapter 6 (tech stack and dependencies), chapter 19 (license), and chapter 20 (THIRD-PARTY.md compliance statement):
 
-| 项 | THIRD-PARTY.md | README §6 | README §19 | 一致 |
+| Item | THIRD-PARTY.md | README §6 | README §19 | Consistent |
 |---|---|---|---|---|
-| 许可证 | MIT | — | MIT | ✅ |
-| 著作权人 | ntars | — | ntars | ✅ |
-| 第三方运行时依赖 | 无 | 无 | 无 | ✅ |
+| License | MIT | — | MIT | ✅ |
+| Copyright holder | ntars | — | ntars | ✅ |
+| Third-party runtime dependencies | None | None | None | ✅ |
 
-### 20.6 再分发要求
+### 20.6 Redistribution requirements
 
-1. 保留 `LICENSE` 与 `THIRD-PARTY.md`
-2. 若修改内容，在修改处注明
-3. 不得暗示原作者为衍生作品背书
-4. 引入第三方依赖时在 `THIRD-PARTY.md` 中逐项登记
+1. Keep `LICENSE` and `THIRD-PARTY.md`
+2. If you modify the content, note the modification at the changed location
+3. Do not imply the original author endorses derivative works
+4. Register each third-party dependency in `THIRD-PARTY.md` when one is introduced
 
 ---
 
-## 相关文件
+## Related Files
 
-- 简体中文入口（68 篇规范索引）：[`locales/zh-CN/README.md`](./locales/zh-CN/README.md)
-- 规范选用指南（先读这篇定裁剪范围）：[`locales/zh-CN/规范选用指南.md`](./locales/zh-CN/规范选用指南.md)
-- 生命周期映射表（按阶段定位规范）：[`locales/zh-CN/生命周期映射表.md`](./locales/zh-CN/生命周期映射表.md)
-- README 20 章标准模板：[`locales/zh-CN/README标准模板.md`](./locales/zh-CN/README标准模板.md)
-- 参与贡献（分支、提交、六条门禁、PR 自查）：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
-- 安全漏洞私有上报与攻击面界定：[`SECURITY.md`](./SECURITY.md)
-- 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
-- 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
-- 第三方与素材声明：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
+- English entry (index of 68 specifications): [`locales/en-US/README.md`](./locales/en-US/README.md)
+- Specification selection guide (read first to scope the set): [`locales/en-US/specification-selection-guide.md`](./locales/en-US/specification-selection-guide.md)
+- Lifecycle mapping table (locate specifications by stage): [`locales/en-US/lifecycle-mapping-table.md`](./locales/en-US/lifecycle-mapping-table.md)
+- README 20-section standard template: [`locales/en-US/readme-standard-template.md`](./locales/en-US/readme-standard-template.md)
+- Contributing (branches, commits, six gates, PR self-check): [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- Private vulnerability reporting and attack-surface definition: [`SECURITY.md`](./SECURITY.md)
+- Community code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
+- Changelog: [`CHANGELOG.md`](./CHANGELOG.md)
+- Third-party and asset statement: [`THIRD-PARTY.md`](./THIRD-PARTY.md)

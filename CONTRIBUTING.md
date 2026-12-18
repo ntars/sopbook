@@ -58,7 +58,7 @@ fix(cli): has_related 改为结构判定，消除 759 处误报
 - [ ] 本地执行下方「测试要求」的全部六条命令且全部通过。
 - [ ] 改规范时：先改 `locales/zh-CN/` 母版，再同步全部 11 种译语种，`xcheck` 无差异。
 - [ ] 改判据时：附一条能复现原误报的最小样例，并补回归测试。
-- [ ] 文档随代码同步更新（`README.md` 与 `README_EN.md` 两版章节标题须一一对应）。
+- [ ] 文档随代码同步更新（`README.md` 与 `README.zh-CN.md` 两版章节标题须一一对应）。
 - [ ] 未引入密钥、私钥或敏感信息。
 - [ ] 描述中说明变更内容、原因与验证方式。
 
@@ -92,7 +92,7 @@ fix(cli): has_related 改为结构判定，消除 759 处误报
 
 ## 相关文件
 
-- 本仓库对外说明：[`README.md`](./README.md)、[`README_EN.md`](./README_EN.md)
+- 本仓库对外说明：[`README.md`](./README.md)、[`README.zh-CN.md`](./README.zh-CN.md)
 - 安全漏洞上报：[`SECURITY.md`](./SECURITY.md)
 - 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - 第三方与素材声明：[`THIRD-PARTY.md`](./THIRD-PARTY.md)

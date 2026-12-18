@@ -66,7 +66,7 @@
 
 ## 相关文件
 
-- 本仓库对外说明：[`README.md`](./README.md)、[`README_EN.md`](./README_EN.md)
+- 本仓库对外说明：[`README.md`](./README.md)、[`README.zh-CN.md`](./README.zh-CN.md)
 - 贡献流程：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
 - 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - 安全规则依据：[`locales/zh-CN/安全与隐私规范.md`](./locales/zh-CN/安全与隐私规范.md)

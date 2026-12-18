@@ -133,5 +133,5 @@ The seven domains contain 68 specifications in total.
 
 ## Related Files
 
-- Return to the repository front page: [../../README.md](../../README_EN.md)
+- Return to the repository front page: [../../README.md](../../README.md)
 - License: [../../LICENSE](../../LICENSE)
