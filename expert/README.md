@@ -31,7 +31,7 @@ Agent 型（单个 AI 专家）
 将专家包目录放到专家目录下：
 
 ```
-/Users/ntars/.workbuddy/plugins/marketplaces/my-experts/plugins/sopbook-docs-optimizer/
+~/.workbuddy/plugins/marketplaces/my-experts/plugins/sopbook-docs-optimizer/
 ```
 
 然后运行注册命令使其可见：
