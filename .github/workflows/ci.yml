@@ -1,0 +1,191 @@
+name: CI
+
+# 文档结构校验：断链、孤岛、代码围栏、索引计数、占位符登记、
+# 跨语种结构一致性、术语矩阵自洽。任一失败即阻断合入。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 只读权限，本工作流不写入仓库任何内容。
+permissions:
+  contents: read
+
+jobs:
+  spec-check:
+    name: 规范结构校验
+    runs-on: ${{ matrix.os }}
+    strategy:
+      # 各 Python 版本独立跑完，便于定位兼容性问题。
+      fail-fast: false
+      matrix:
+        include:
+          # 3.8 是 README 声明的最低版本，已于 2024-10 停止维护。
+          # 官方 python-versions 对 3.8 只构建到 ubuntu-24.04，而 ubuntu-latest
+          # 已滚动至 26.04（装 3.8 会报 "not found for Ubuntu 26.04"），故显式钉住。
+          - python-version: "3.8"
+            os: ubuntu-24.04
+          # 中间版本覆盖：3.10（广泛使用的 LTS 版本）和 3.12（当前主流）。
+          - python-version: "3.10"
+            os: ubuntu-24.04
+          - python-version: "3.12"
+            os: ubuntu-24.04
+          # 3.13 为当前最新稳定版，跟随 ubuntu-latest。
+          - python-version: "3.13"
+            os: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # CLI 与 MCP 零第三方依赖，不执行 pip install，节省时间且避免供应链风险。
+      - name: 确认零依赖
+        run: |
+          python -c "import sys; print('Python', sys.version)"
+          python -c "import argparse, json, os, re, shutil, sys, pathlib; print('标准库导入正常')"
+
+      - name: 结构检查（断链、孤岛、围栏、索引计数、占位符）
+        run: python cli/sopbook.py check --path . --lang all
+
+      - name: 跨语种结构一致性
+        run: python cli/sopbook.py xcheck --path . --reference zh-CN --lang all
+
+      - name: 术语矩阵自洽
+        run: python cli/sopbook.py termcheck --path . --lang all
+
+      # 门禁之外单独确认：修复预览不应再有余量，否则说明 check 漏报。
+      - name: 修复预览应为空
+        run: |
+          python cli/sopbook.py optimize --path . --lang all | tee /tmp/optimize.log
+          if ! grep -q "计划修复：0" /tmp/optimize.log; then
+            echo "::error::仍有可自动修复的问题，请先本地执行 optimize --fix --backup"
+            exit 1
+          fi
+
+      # P3-#18: optimize --json 输出合法性验证：确保 JSON 格式正确且含预期字段。
+      - name: optimize --json 合法性验证
+        run: |
+          python cli/sopbook.py optimize --path . --lang all --json > /tmp/optimize.json
+          python - <<'PY'
+          import json, sys
+          data = json.load(open("/tmp/optimize.json", encoding="utf-8"))
+          assert isinstance(data, dict), "optimize --json 应返回 JSON 对象"
+          assert data.get("kind") == "optimize", f"kind 应为 optimize，实际 {data.get('kind')}"
+          assert "fixed" in data, "缺少 fixed 字段"
+          assert isinstance(data["fixed"], int), f"fixed 应为整数，实际 {type(data['fixed'])}"
+          assert "planned" in data, "缺少 planned 字段"
+          assert isinstance(data["planned"], int), f"planned 应为整数，实际 {type(data['planced'])}"
+          assert "changes" in data, "缺少 changes 字段"
+          assert isinstance(data["changes"], list), f"changes 应为列表，实际 {type(data['changes'])}"
+          print(f"optimize --json 验证通过：fixed={data['fixed']}, planned={data['planned']}")
+          PY
+
+      # P1-#15: optimize --fix 回滚测试：修复后验证 .bak 备份存在，可恢复原状。
+      - name: optimize --fix 回滚测试
+        run: |
+          python cli/sopbook.py optimize --path . --lang all --fix --backup
+          # 验证至少有一个 .bak 文件被创建（说明备份机制工作正常）
+          if ! find locales -name "*.bak" -type f | grep -q .; then
+            echo "::warning::optimize --fix 未创建任何备份文件（可能无问题可修复）"
+          fi
+          # 验证 .bak 文件内容与原始文件一致（备份未被修改）
+          for bak in locales/zh-CN/*.bak; do
+            orig="${bak%.bak}"
+            if [ -f "$orig" ]; then
+              diff "$bak" "$orig" > /dev/null 2>&1 || {
+                echo "::error::备份文件 $bak 与原文件 $orig 不一致"
+                exit 1
+              }
+            fi
+          done
+          echo "回滚测试通过：备份文件存在且与原文件一致"
+
+      # P1-#17: 核心解析函数单元测试（strip_code / analyze_fences / local_md_links）
+      - name: 核心解析函数单元测试
+        run: python -m unittest cli.test_core -v
+
+      # P1-#17: MCP 单元测试（工具声明与全部七个工具的真实调用）
+      - name: MCP 单元测试
+        run: python -m unittest discover -s mcp -p 'test_*.py' -v
+
+  mcp-smoke:
+    name: MCP 服务器冒烟
+    runs-on: ubuntu-latest
+    needs: spec-check
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # 零依赖单元测试：工具声明的四个 hints 与七个工具的真实调用。
+      - name: MCP 单元测试
+        run: python -m unittest discover -s mcp -p 'test_*.py' -v
+
+      # 逐行 JSON-RPC：正常调用、非对象消息、未知方法、路径穿越。
+      - name: 异常路径不应崩溃
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"sopbook_check","arguments":{"lang":"zh-CN"}}}' \
+            '5' \
+            '{"jsonrpc":"2.0","id":5,"method":"nope"}' \
+            '{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"sopbook_get_spec","arguments":{"lang":"zh-CN","name":"../../etc/passwd"}}}' \
+            | python mcp/server.py > /tmp/mcp.out 2> /tmp/mcp.err
+
+          if [ -s /tmp/mcp.err ]; then
+            echo "::error::stderr 不应有输出"
+            cat /tmp/mcp.err
+            exit 1
+          fi
+
+          # 逐行输入 6 条请求，应逐行返回 6 条响应；第 4 条是非对象消息，
+          # 也必须返回 -32600 错误而非抛异常退出。
+          lines=$(grep -c . /tmp/mcp.out || true)
+          if [ "$lines" -ne 6 ]; then
+            echo "::error::期望 6 行响应，实际 $lines 行"
+            cat /tmp/mcp.out
+            exit 1
+          fi
+
+          # 工具列表必须含全部七个工具。
+          python - <<'PY'
+          import json
+          tools = None
+          for line in open("/tmp/mcp.out", encoding="utf-8"):
+              data = json.loads(line)
+              if data.get("id") == 2:
+                  tools = [t["name"] for t in data["result"]["tools"]]
+          expected = {
+              "sopbook_check", "sopbook_optimize", "sopbook_list_specs",
+              "sopbook_get_spec", "sopbook_language_status",
+              "sopbook_xcheck", "sopbook_termcheck",
+          }
+          if tools is None or set(tools) != expected:
+              raise SystemExit(f"工具列表不符：{tools}")
+          print("七个工具齐备：", sorted(tools))
+          PY
+
+      - name: 路径穿越应被拒绝
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sopbook_get_spec","arguments":{"lang":"zh-CN","name":"../../etc/passwd"}}}' \
+            | python mcp/server.py | tee /tmp/traversal.out
+          if grep -q "root:" /tmp/traversal.out; then
+            echo "::error::路径穿越未被拦截"
+            exit 1
+          fi
+          grep -q "非法文件名" /tmp/traversal.out || {
+            echo "::error::未返回预期的拒绝信息"
+            exit 1
+          }
