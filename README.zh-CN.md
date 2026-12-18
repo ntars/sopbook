@@ -6,7 +6,7 @@
 
 > **仓库描述 / Description**
 >
-> `sopbook: an engineering SOP handbook — how to finish a project in 68 lifecycle SOPs, Chinese and English, with a zero-dependency CLI, MCP server and Skill. | sopbook：工程 SOP 手册——68 篇 SOP 讲清「项目如何做完」，覆盖全生命周期，中英双语，附零依赖 CLI、MCP 服务器与 Skill。`
+> `An engineering SOP handbook: 68 lifecycle SOPs in Chinese and English, with a zero-dependency CLI, MCP server and Skill. | 工程 SOP 手册：68 篇 SOP 讲清「项目如何做完」，中英双语，附零依赖 CLI、MCP 服务器与 Skill。`
 >
 > **话题标签 / Topics**（20 个，仅英文）
 >
@@ -992,4 +992,6 @@ Copyright © 2026 ntars. Licensed under MIT.
 - 安全漏洞私有上报与攻击面界定：[`SECURITY.md`](./SECURITY.md)
 - 社区行为准则：[`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - 变更记录：[`CHANGELOG.md`](./CHANGELOG.md)
+- 架构说明：[`docs/architecture.md`](./docs/architecture.md) · API 与模块参考：[`docs/api.md`](./docs/api.md)
+- 命名规范：[`docs/naming.md`](./docs/naming.md) · 发布策略：[`docs/release.md`](./docs/release.md)
 - 第三方与素材声明：[`THIRD-PARTY.md`](./THIRD-PARTY.md)

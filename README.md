@@ -6,7 +6,7 @@
 
 > **Repository Description**
 >
-> `sopbook: an engineering SOP handbook — how to finish a project in 68 lifecycle SOPs, Chinese and English, with a zero-dependency CLI, MCP server and Skill. | sopbook：工程 SOP 手册——68 篇 SOP 讲清「项目如何做完」，覆盖全生命周期，中英双语，附零依赖 CLI、MCP 服务器与 Skill。`
+> `An engineering SOP handbook: 68 lifecycle SOPs in Chinese and English, with a zero-dependency CLI, MCP server and Skill. | 工程 SOP 手册：68 篇 SOP 讲清「项目如何做完」，中英双语，附零依赖 CLI、MCP 服务器与 Skill。`
 >
 > **Topics** (20, English only)
 >
@@ -993,4 +993,6 @@ Per section 2 of this repository's [`third-party-specification.md`](./locales/en
 - Private vulnerability reporting and attack-surface definition: [`SECURITY.md`](./SECURITY.md)
 - Community code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md)
 - Changelog: [`CHANGELOG.md`](./CHANGELOG.md)
+- Architecture: [`docs/architecture.md`](./docs/architecture.md) · API and module reference: [`docs/api.md`](./docs/api.md)
+- Naming: [`docs/naming.md`](./docs/naming.md) · Release policy: [`docs/release.md`](./docs/release.md)
 - Third-party and asset statement: [`THIRD-PARTY.md`](./THIRD-PARTY.md)
